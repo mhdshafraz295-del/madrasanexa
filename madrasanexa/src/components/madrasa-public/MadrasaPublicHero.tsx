@@ -52,37 +52,41 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
   return (
     <section
-      className="relative overflow-hidden w-full text-white py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden overflow-x-hidden w-full text-white py-14 sm:py-24 lg:py-32"
       style={{ backgroundColor: overlayColor }}
     >
-      {/* Background Hero Image (Luminous & High-Clarity) */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 scale-102"
-        style={{ backgroundImage: `url(${effectiveHeroImage})` }}
-      />
+      {/* Background Hero Image (Sharp, High-Clarity Architecture via object-cover object-center) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <img
+          src={effectiveHeroImage}
+          alt={madrasaName}
+          className="w-full h-full object-cover object-center select-none"
+          loading="eager"
+        />
+      </div>
 
-      {/* Luminous Directional Scrim Overlay: rich contrast on text left, open & bright on architecture right */}
+      {/* Luminous Scrim Overlay: balanced gradient letting mosque architecture show clearly without washing out */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0B3B2C]/85 via-[#0B3B2C]/45 to-black/25 lg:from-[#0B3B2C]/80 lg:via-[#0B3B2C]/30 lg:to-transparent"
+        className="absolute inset-0 bg-gradient-to-b from-[#0B3B2C]/75 via-[#0B3B2C]/40 to-[#0B3B2C]/70 sm:bg-gradient-to-r sm:from-[#0B3B2C]/80 sm:via-[#0B3B2C]/35 sm:to-black/20 pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(circle at 75% 35%, rgba(212, 175, 55, 0.15) 0%, transparent 55%), linear-gradient(to right, rgba(11, 59, 44, 0.82) 0%, rgba(11, 59, 44, 0.35) 60%, rgba(0, 0, 0, 0.15) 100%)`,
+          backgroundImage: `radial-gradient(circle at 75% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 60%)`,
         }}
       />
 
-      {/* Subtle Geometric Diamond Pattern Texture Blend */}
+      {/* Subtle Geometric Diamond Pattern Texture Blend (Low opacity to keep image sharp) */}
       <div
-        className="absolute inset-0 bg-islamic-diamond-pattern pointer-events-none opacity-15"
+        className="absolute inset-0 bg-islamic-diamond-pattern pointer-events-none opacity-5 sm:opacity-10"
         aria-hidden="true"
       />
 
       {/* Hero Content Container */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-x-hidden sm:overflow-visible">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left Column: Editorial Headline & Actions */}
-          <div className="lg:col-span-7 xl:col-span-8 text-center lg:text-left">
+          <div className="lg:col-span-7 xl:col-span-8 text-center lg:text-left min-w-0">
             {/* Institutional Accreditation / Excellence Badge */}
-            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-[#C5A059]/40 backdrop-blur-md text-[#F5F5F1] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-6 shadow-[0_0_16px_rgba(197,160,89,0.25)] max-w-full">
+            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/15 border border-[#C5A059]/40 backdrop-blur-md text-[#F5F5F1] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5 sm:mb-6 shadow-[0_0_16px_rgba(197,160,89,0.25)] max-w-full">
               <Sparkles className="w-3.5 h-3.5 text-[#E5D7B7] shrink-0" />
               <span className="text-center">Established Arabic & Islamic College</span>
               <span className="w-1 h-1 rounded-full bg-white/60 hidden sm:inline-block" />
@@ -91,7 +95,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
             {/* Institution Title / Headline in Serif */}
             <h1
-              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-[1.16] mb-6 drop-shadow-xs break-words"
+              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-[1.18] mb-5 sm:mb-6 drop-shadow-md break-words"
               style={{ color: theme.heroTextColor || '#FFFFFF' }}
             >
               {heroTitle || `Welcome to ${madrasaName}`}
@@ -99,14 +103,14 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
             {/* Subtitle / Institutional Mission Tagline */}
             <p
-              className="text-sm sm:text-base lg:text-lg max-w-2xl font-normal leading-relaxed text-[#F5F5F1]/90 mb-8 text-balance break-words mx-auto lg:mx-0"
+              className="text-sm sm:text-base lg:text-lg max-w-2xl font-normal leading-relaxed text-[#F5F5F1] mb-7 sm:mb-8 text-balance break-words mx-auto lg:mx-0 drop-shadow-xs"
             >
               {heroSubtitle ||
                 'Nurturing faithful hearts, scholarly intellects, and exemplary Islamic character through authentic classical learning and holistic moral development.'}
             </p>
 
             {/* Primary and Secondary Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 max-w-full">
               {hasActiveAdmissions ? (
                 <Link
                   to={`/madrasa/${slug}/admissions?apply=true`}
@@ -139,7 +143,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
             {/* Active Admissions Callout Pill */}
             {hasActiveAdmissions && activeIntakeName ? (
-              <div className="mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-[#C5A059]/50 shadow-[0_0_16px_rgba(197,160,89,0.28)] text-white max-w-full">
+              <div className="mt-5 sm:mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-[#C5A059]/50 shadow-[0_0_16px_rgba(197,160,89,0.28)] text-white max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#E5C178] animate-ping shrink-0" />
                 <span className="truncate">
                   Now Enrolling: {activeIntakeName} {activeAcademicYear ? `(${activeAcademicYear})` : ''}
@@ -149,8 +153,8 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
           </div>
 
           {/* Right Column: Floating Spotlight Card (Editorial reference inspired) */}
-          <div className="lg:col-span-5 xl:col-span-4 mt-4 lg:mt-0">
-            <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_12px_40px_rgba(0,0,0,0.18)] border-0 text-left relative overflow-hidden">
+          <div className="lg:col-span-5 xl:col-span-4 mt-4 lg:mt-0 max-w-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_12px_40px_rgba(0,0,0,0.18)] border-0 text-left relative overflow-hidden max-w-full">
               <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/40 flex items-center justify-center text-[#0B3B2C] mb-4 shadow-2xs">
                 <Sparkles className="w-6 h-6 text-[#C5A059]" />
               </div>

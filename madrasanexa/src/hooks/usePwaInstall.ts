@@ -9,9 +9,18 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
-// Global cached reference to capture beforeinstallprompt regardless of mount timing
+export type PwaInstallResult = 'accepted' | 'dismissed' | 'manual_instructions';
+
+// Shared global key, also written by the early inline capture script in index.html
+// (runs before React mounts so the event is never missed).
+const GLOBAL_PROMPT_KEY = '__mnxInstallPrompt';
+const EARLY_CAPTURE_EVENT = 'mnx:installprompt';
+
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let isDismissedGlobal = false;
+let justInstalledGlobal = false;
+// Armed when the user clicks Install before the browser has emitted beforeinstallprompt.
+let pendingAutoPrompt = false;
 const listeners = new Set<() => void>();
 
 const notifyListeners = () => {
@@ -20,6 +29,20 @@ const notifyListeners = () => {
       listener();
     } catch {}
   });
+};
+
+const readGlobalPrompt = (): BeforeInstallPromptEvent | null => {
+  if (typeof window === 'undefined') return null;
+  return ((window as any)[GLOBAL_PROMPT_KEY] as BeforeInstallPromptEvent | null) || null;
+};
+
+const getStoredPrompt = (): BeforeInstallPromptEvent | null => deferredPrompt || readGlobalPrompt();
+
+const storePrompt = (evt: BeforeInstallPromptEvent | null) => {
+  deferredPrompt = evt;
+  if (typeof window !== 'undefined') {
+    (window as any)[GLOBAL_PROMPT_KEY] = evt;
+  }
 };
 
 const checkStandalone = (): boolean => {
@@ -31,22 +54,62 @@ const checkStandalone = (): boolean => {
   );
 };
 
+// Shows the native browser install dialog for a captured event.
+const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInstallResult> => {
+  // A BeforeInstallPromptEvent can only be prompted once.
+  storePrompt(null);
+  notifyListeners();
+  try {
+    await promptEvent.prompt();
+    const choiceResult = await promptEvent.userChoice;
+    return choiceResult && choiceResult.outcome === 'accepted' ? 'accepted' : 'dismissed';
+  } catch (err) {
+    console.warn('[PWA] Prompt installation error:', err);
+    // Browser refused (e.g. no user gesture): keep the event so the next click can use it.
+    if (err instanceof DOMException && err.name === 'NotAllowedError') {
+      storePrompt(promptEvent);
+      notifyListeners();
+    }
+    return 'manual_instructions';
+  }
+};
+
+// Guards against the same event being handled twice (inline script + module listener).
+let lastHandledEvent: BeforeInstallPromptEvent | null = null;
+
+const handleCapturedPrompt = (evt: BeforeInstallPromptEvent) => {
+  if (evt === lastHandledEvent) return;
+  lastHandledEvent = evt;
+  storePrompt(evt);
+  notifyListeners();
+  if (pendingAutoPrompt) {
+    pendingAutoPrompt = false;
+    void runPrompt(evt);
+  }
+};
+
 if (typeof window !== 'undefined') {
-  if ((window as any).__mnx_deferredPrompt) {
-    deferredPrompt = (window as any).__mnx_deferredPrompt;
+  // Pick up an event captured by the inline script before this module loaded.
+  const early = readGlobalPrompt();
+  if (early) {
+    deferredPrompt = early;
+    lastHandledEvent = early;
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent default mini-infobar on load so we manage non-intrusive triggers
     e.preventDefault();
-    deferredPrompt = e as BeforeInstallPromptEvent;
-    (window as any).__mnx_deferredPrompt = e;
-    notifyListeners();
+    handleCapturedPrompt(e as BeforeInstallPromptEvent);
+  });
+
+  window.addEventListener(EARLY_CAPTURE_EVENT, () => {
+    const evt = readGlobalPrompt();
+    if (evt) handleCapturedPrompt(evt);
   });
 
   window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    (window as any).__mnx_deferredPrompt = null;
+    storePrompt(null);
+    pendingAutoPrompt = false;
+    justInstalledGlobal = true;
     notifyListeners();
   });
 
@@ -77,94 +140,39 @@ if (typeof window !== 'undefined') {
 
 export function usePwaInstall() {
   const [isStandalone, setIsStandalone] = useState<boolean>(checkStandalone());
-  const [hasPrompt, setHasPrompt] = useState<boolean>(
-    deferredPrompt !== null || (typeof window !== 'undefined' && (window as any).__mnx_deferredPrompt != null)
-  );
+  const [hasPrompt, setHasPrompt] = useState<boolean>(getStoredPrompt() !== null);
   const [isDismissed, setIsDismissed] = useState<boolean>(isDismissedGlobal);
+  const [justInstalled, setJustInstalled] = useState<boolean>(justInstalledGlobal);
 
   useEffect(() => {
-    const handleBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      deferredPrompt = e as BeforeInstallPromptEvent;
-      if (typeof window !== 'undefined') {
-        (window as any).__mnx_deferredPrompt = e;
-      }
-      setHasPrompt(true);
-      notifyListeners();
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-
     const updateState = () => {
-      const standalone = checkStandalone();
-      setIsStandalone(standalone);
-      const currentPrompt =
-        deferredPrompt || (typeof window !== 'undefined' ? (window as any).__mnx_deferredPrompt : null);
-      setHasPrompt(currentPrompt !== null);
+      setIsStandalone(checkStandalone());
+      setHasPrompt(getStoredPrompt() !== null);
       setIsDismissed(isDismissedGlobal);
+      setJustInstalled(justInstalledGlobal);
     };
 
     listeners.add(updateState);
     updateState();
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       listeners.delete(updateState);
     };
   }, []);
 
-  const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'manual_instructions'> => {
-    // 1. Check immediate prompt reference
-    let promptEvent =
-      deferredPrompt || (typeof window !== 'undefined' ? (window as any).__mnx_deferredPrompt : null);
-
-    // 2. If not yet captured, listen briefly for beforeinstallprompt in case browser is still firing it
-    if (!promptEvent && typeof window !== 'undefined') {
-      promptEvent = await new Promise<BeforeInstallPromptEvent | null>((resolve) => {
-        let timer: ReturnType<typeof setTimeout> | null = null;
-        const handler = (e: Event) => {
-          e.preventDefault();
-          if (timer) clearTimeout(timer);
-          window.removeEventListener('beforeinstallprompt', handler);
-          resolve(e as BeforeInstallPromptEvent);
-        };
-        window.addEventListener('beforeinstallprompt', handler);
-        timer = setTimeout(() => {
-          window.removeEventListener('beforeinstallprompt', handler);
-          resolve(
-            deferredPrompt || (typeof window !== 'undefined' ? (window as any).__mnx_deferredPrompt : null)
-          );
-        }, 750);
-      });
-    }
-
+  const promptInstall = useCallback(async (): Promise<PwaInstallResult> => {
+    // Check the shared global/module prompt first and prompt immediately (inside the click gesture).
+    const promptEvent = getStoredPrompt();
     if (promptEvent) {
-      try {
-        deferredPrompt = null;
-        if (typeof window !== 'undefined') {
-          (window as any).__mnx_deferredPrompt = null;
-        }
-        notifyListeners();
-
-        await promptEvent.prompt();
-        const choiceResult = await promptEvent.userChoice;
-        if (choiceResult && choiceResult.outcome === 'accepted') {
-          return 'accepted';
-        }
-        return 'dismissed';
-      } catch (err) {
-        console.warn('[PWA] Prompt installation error:', err);
-        deferredPrompt = null;
-        if (typeof window !== 'undefined') {
-          (window as any).__mnx_deferredPrompt = null;
-        }
-        notifyListeners();
-        return 'manual_instructions';
-      }
+      pendingAutoPrompt = false;
+      return runPrompt(promptEvent);
     }
 
+    // Not emitted yet: arm a one-time auto-prompt for the moment the browser emits it,
+    // and let the caller show the browser install guide right away.
+    pendingAutoPrompt = true;
     return 'manual_instructions';
-  };
+  }, []);
 
   const dismissToast = useCallback(() => {
     isDismissedGlobal = true;
@@ -173,9 +181,10 @@ export function usePwaInstall() {
   }, []);
 
   return {
-    canInstall: !isStandalone,
+    canInstall: !isStandalone && !justInstalled,
     isStandalone,
-    isInstalled: isStandalone,
+    isInstalled: isStandalone || justInstalled,
+    justInstalled,
     hasPrompt,
     isDismissed,
     dismissToast,

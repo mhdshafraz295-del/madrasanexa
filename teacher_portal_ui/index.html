@@ -27,6 +27,14 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      // Early PWA install prompt capture (before React mounts) so beforeinstallprompt is never missed.
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__mnxInstallPrompt = e;
+        try { window.dispatchEvent(new Event('mnx:installprompt')); } catch (err) {}
+      });
+    </script>
   </head>
   <body class="bg-[#F8FAFC] dark:bg-[#0B0D11] text-[#0F172A] dark:text-[#F9FAFB] antialiased selection:bg-[#84CC16]/20 selection:text-[#F9FAFB]">
     <div id="root"></div>

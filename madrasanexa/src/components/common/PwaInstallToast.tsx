@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Download, X, CheckCircle2, Info } from 'lucide-react';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 
@@ -11,12 +11,22 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   appTitle = 'MadrasaNexa Portal',
   appDescription = 'Install as a standalone app for fast, distraction-free workspace access.',
 }) => {
-  const { canInstall, isDismissed, dismissToast, promptInstall } = usePwaInstall();
+  const { canInstall, isDismissed, justInstalled, dismissToast, promptInstall } = usePwaInstall();
   const [installing, setInstalling] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [guideHighlighted, setGuideHighlighted] = useState(false);
   const [helperStatus, setHelperStatus] = useState<string | null>(null);
+
+  // Install completed via the armed auto-prompt (or browser UI): show success feedback.
+  useEffect(() => {
+    if (!justInstalled || isDismissed) return;
+    setShowGuide(false);
+    setGuideHighlighted(false);
+    setInstalledSuccess(true);
+    const timer = setTimeout(() => setInstalledSuccess(false), 3500);
+    return () => clearTimeout(timer);
+  }, [justInstalled, isDismissed]);
 
   // Strictly render nothing if already running in standalone window or dismissed for this page view
   if (!canInstall || isDismissed) {
@@ -41,10 +51,9 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
         setHelperStatus('Installation cancelled.');
         setTimeout(() => setHelperStatus(null), 3000);
       } else {
-        // Native prompt not yet supported/available on current browser: show clear address bar / menu instructions
+        // Prompt not emitted yet: auto-prompt is armed in the hook; keep the browser guide highlighted.
         setShowGuide(true);
         setGuideHighlighted(true);
-        setTimeout(() => setGuideHighlighted(false), 2500);
       }
     } catch (err) {
       console.warn('[PwaInstallToast] Install error:', err);

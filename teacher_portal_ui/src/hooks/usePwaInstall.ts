@@ -18,8 +18,6 @@ const EARLY_CAPTURE_EVENT = 'mnx:installprompt';
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let isDismissedGlobal = false;
 let justInstalledGlobal = false;
-let pendingAutoPrompt = false;
-let lastHandledEvent: BeforeInstallPromptEvent | null = null;
 
 const listeners = new Set<() => void>();
 
@@ -57,10 +55,10 @@ const checkStandalone = (): boolean => {
 // Directly opens the native browser install dialog for a captured beforeinstallprompt event
 const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInstallResult> => {
   try {
-    await promptEvent.prompt();
-    const choiceResult = await promptEvent.userChoice;
     storePrompt(null);
     notifyListeners();
+    await promptEvent.prompt();
+    const choiceResult = await promptEvent.userChoice;
     if (choiceResult && choiceResult.outcome === 'accepted') {
       justInstalledGlobal = true;
       notifyListeners();
@@ -72,23 +70,15 @@ const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInst
     return 'dismissed';
   } catch (err) {
     console.warn('[PWA] Prompt installation error:', err);
-    storePrompt(null);
     notifyListeners();
     return 'unsupported';
   }
 };
 
 const handleCapturedPrompt = (evt: BeforeInstallPromptEvent) => {
-  if (evt === lastHandledEvent) return;
-  lastHandledEvent = evt;
+  if (deferredPrompt === evt) return;
   storePrompt(evt);
   notifyListeners();
-
-  // If user previously clicked Install App while waiting for beforeinstallprompt, trigger immediately
-  if (pendingAutoPrompt) {
-    pendingAutoPrompt = false;
-    void runPrompt(evt);
-  }
 };
 
 if (typeof window !== 'undefined') {
@@ -96,14 +86,16 @@ if (typeof window !== 'undefined') {
   const early = readGlobalPrompt();
   if (early) {
     deferredPrompt = early;
-    lastHandledEvent = early;
   }
 
-  // 2. Global window listeners for beforeinstallprompt
-  window.addEventListener('beforeinstallprompt', (e) => {
+  // 2. Global window & document listeners for beforeinstallprompt
+  const capturePromptListener = (e: Event) => {
     e.preventDefault();
     handleCapturedPrompt(e as BeforeInstallPromptEvent);
-  });
+  };
+
+  window.addEventListener('beforeinstallprompt', capturePromptListener);
+  document.addEventListener('beforeinstallprompt', capturePromptListener);
 
   window.addEventListener(EARLY_CAPTURE_EVENT, () => {
     const evt = readGlobalPrompt();
@@ -112,7 +104,6 @@ if (typeof window !== 'undefined') {
 
   window.addEventListener('appinstalled', () => {
     storePrompt(null);
-    pendingAutoPrompt = false;
     justInstalledGlobal = true;
     notifyListeners();
   });
@@ -167,51 +158,58 @@ export function usePwaInstall() {
     // 1. If beforeinstallprompt is already stored, immediately trigger prompt()
     const promptEvent = getStoredPrompt();
     if (promptEvent) {
-      pendingAutoPrompt = false;
       return runPrompt(promptEvent);
     }
 
     // 2. If not yet captured at click time, listen and trigger immediately the moment it arrives
-    pendingAutoPrompt = true;
-
     return new Promise<PwaInstallResult>((resolve) => {
       let resolved = false;
 
-      const trigger = async (evt: BeforeInstallPromptEvent) => {
+      const finish = (res: PwaInstallResult) => {
         if (resolved) return;
         resolved = true;
-        pendingAutoPrompt = false;
-        const res = await runPrompt(evt);
+        cleanup();
         resolve(res);
       };
 
-      const handler = (e: Event) => {
+      const trigger = async (evt: BeforeInstallPromptEvent) => {
+        const res = await runPrompt(evt);
+        finish(res);
+      };
+
+      const onPromptEvent = (e: Event) => {
         e.preventDefault();
-        window.removeEventListener('beforeinstallprompt', handler);
         void trigger(e as BeforeInstallPromptEvent);
       };
 
-      window.addEventListener('beforeinstallprompt', handler, { once: true });
+      const onEarlyCapture = () => {
+        const stored = getStoredPrompt();
+        if (stored) void trigger(stored);
+      };
+
+      const cleanup = () => {
+        window.removeEventListener('beforeinstallprompt', onPromptEvent);
+        document.removeEventListener('beforeinstallprompt', onPromptEvent);
+        window.removeEventListener(EARLY_CAPTURE_EVENT, onEarlyCapture);
+        clearInterval(poll);
+        clearTimeout(timeoutId);
+      };
+
+      window.addEventListener('beforeinstallprompt', onPromptEvent, { once: true });
+      document.addEventListener('beforeinstallprompt', onPromptEvent, { once: true });
+      window.addEventListener(EARLY_CAPTURE_EVENT, onEarlyCapture, { once: true });
 
       // Check stored prompt in fast intervals in case another listener captured it
       const poll = setInterval(() => {
         const stored = getStoredPrompt();
-        if (stored && !resolved) {
-          clearInterval(poll);
-          window.removeEventListener('beforeinstallprompt', handler);
+        if (stored) {
           void trigger(stored);
         }
       }, 50);
 
       // Timeout after 2.5s if browser never emits event
-      setTimeout(() => {
-        if (!resolved) {
-          resolved = true;
-          pendingAutoPrompt = false;
-          clearInterval(poll);
-          window.removeEventListener('beforeinstallprompt', handler);
-          resolve('waiting');
-        }
+      const timeoutId = setTimeout(() => {
+        finish('waiting');
       }, 2500);
     });
   }, []);

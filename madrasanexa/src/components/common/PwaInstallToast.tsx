@@ -55,7 +55,30 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
 
   if (installedSuccess) {
     return (
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 shadow-xl p-4 flex items-center gap-3 animate-in fade-in slide-in-from-bottom duration-300 print:hidden">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 shadow-xl p-4 flex items-center gap-3 animate-mnx-toast-in print:hidden">
+        <style>{`
+          @keyframes mnxToastSlideIn {
+            0% {
+              opacity: 0;
+              transform: translate3d(36px, 16px, 0) scale(0.96);
+            }
+            100% {
+              opacity: 1;
+              transform: translate3d(0, 0, 0) scale(1);
+            }
+          }
+          .animate-mnx-toast-in {
+            animation: mnxToastSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .animate-mnx-toast-in {
+              animation: none !important;
+              transform: none !important;
+              opacity: 1 !important;
+            }
+          }
+        `}</style>
         <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/80">
           <CheckCircle2 className="w-5 h-5" />
         </div>
@@ -70,8 +93,31 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   return (
     <aside
       aria-label="Install MadrasaNexa App"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm sm:max-w-md w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-[#E5E0D5] dark:border-[#242936] shadow-[0_12px_36px_rgba(0,0,0,0.16)] p-3.5 sm:p-4 animate-in fade-in slide-in-from-bottom duration-300 print:hidden"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm sm:max-w-md w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-[#E5E0D5] dark:border-[#242936] shadow-[0_12px_36px_rgba(0,0,0,0.16)] p-3.5 sm:p-4 animate-mnx-toast-in print:hidden"
     >
+      <style>{`
+        @keyframes mnxToastSlideIn {
+          0% {
+            opacity: 0;
+            transform: translate3d(36px, 16px, 0) scale(0.96);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .animate-mnx-toast-in {
+          animation: mnxToastSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-mnx-toast-in {
+            animation: none !important;
+            transform: none !important;
+            opacity: 1 !important;
+          }
+        }
+      `}</style>
       <div className="flex items-start gap-3">
         {/* Solid White App Icon Badge */}
         <div className="w-11 h-11 rounded-xl bg-white border border-[#E7E9EE] p-1 shadow-2xs shrink-0 flex items-center justify-center overflow-hidden">

@@ -33,8 +33,8 @@ export const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
         setInstalledSuccess(true);
         setTimeout(() => setInstalledSuccess(false), 4000);
       } else if (result === 'manual_instructions') {
-        // Prompt not emitted yet: auto-prompt is armed in the hook; keep the browser guide visible.
         setShowGuide(true);
+        setTimeout(() => setShowGuide(false), 5000);
       }
     } catch (err) {
       console.warn('[PwaInstallButton] Install error:', err);

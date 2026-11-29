@@ -11,16 +11,16 @@ interface BeforeInstallPromptEvent extends Event {
 
 export type PwaInstallResult = 'accepted' | 'dismissed' | 'manual_instructions';
 
-// Shared global key, also written by the early inline capture script in index.html
-// (runs before React mounts so the event is never missed).
+// Shared global key captured early in index.html before React mounts
 const GLOBAL_PROMPT_KEY = '__mnxInstallPrompt';
 const EARLY_CAPTURE_EVENT = 'mnx:installprompt';
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let isDismissedGlobal = false;
 let justInstalledGlobal = false;
-// Armed when the user clicks Install before the browser has emitted beforeinstallprompt.
 let pendingAutoPrompt = false;
+let lastHandledEvent: BeforeInstallPromptEvent | null = null;
+
 const listeners = new Set<() => void>();
 
 const notifyListeners = () => {
@@ -54,19 +54,23 @@ const checkStandalone = (): boolean => {
   );
 };
 
-// Shows the native browser install dialog for a captured event.
+// Directly opens the native browser install dialog for a captured beforeinstallprompt event
 const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInstallResult> => {
-  // A BeforeInstallPromptEvent can only be prompted once.
   storePrompt(null);
   notifyListeners();
   try {
     await promptEvent.prompt();
     const choiceResult = await promptEvent.userChoice;
-    return choiceResult && choiceResult.outcome === 'accepted' ? 'accepted' : 'dismissed';
+    if (choiceResult && choiceResult.outcome === 'accepted') {
+      justInstalledGlobal = true;
+      notifyListeners();
+      return 'accepted';
+    }
+    return 'dismissed';
   } catch (err) {
     console.warn('[PWA] Prompt installation error:', err);
-    // Browser refused (e.g. no user gesture): keep the event so the next click can use it.
     if (err instanceof DOMException && err.name === 'NotAllowedError') {
+      // If user gesture expired, keep prompt for next immediate click
       storePrompt(promptEvent);
       notifyListeners();
     }
@@ -74,14 +78,13 @@ const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInst
   }
 };
 
-// Guards against the same event being handled twice (inline script + module listener).
-let lastHandledEvent: BeforeInstallPromptEvent | null = null;
-
 const handleCapturedPrompt = (evt: BeforeInstallPromptEvent) => {
   if (evt === lastHandledEvent) return;
   lastHandledEvent = evt;
   storePrompt(evt);
   notifyListeners();
+
+  // If user previously clicked Install App while waiting for beforeinstallprompt, trigger immediately
   if (pendingAutoPrompt) {
     pendingAutoPrompt = false;
     void runPrompt(evt);
@@ -89,13 +92,14 @@ const handleCapturedPrompt = (evt: BeforeInstallPromptEvent) => {
 };
 
 if (typeof window !== 'undefined') {
-  // Pick up an event captured by the inline script before this module loaded.
+  // 1. Pick up any event captured by index.html before this module was executed
   const early = readGlobalPrompt();
   if (early) {
     deferredPrompt = early;
     lastHandledEvent = early;
   }
 
+  // 2. Global window listeners for beforeinstallprompt
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     handleCapturedPrompt(e as BeforeInstallPromptEvent);
@@ -113,7 +117,6 @@ if (typeof window !== 'undefined') {
     notifyListeners();
   });
 
-  // Re-check standalone & installable status dynamically on tab focus & visibility change
   window.addEventListener('focus', () => {
     notifyListeners();
   });
@@ -161,16 +164,39 @@ export function usePwaInstall() {
   }, []);
 
   const promptInstall = useCallback(async (): Promise<PwaInstallResult> => {
-    // Check the shared global/module prompt first and prompt immediately (inside the click gesture).
+    // 1. If beforeinstallprompt is already stored, immediately trigger prompt()
     const promptEvent = getStoredPrompt();
     if (promptEvent) {
       pendingAutoPrompt = false;
       return runPrompt(promptEvent);
     }
 
-    // Not emitted yet: arm a one-time auto-prompt for the moment the browser emits it,
-    // and let the caller show the browser install guide right away.
+    // 2. If not yet fired, listen for beforeinstallprompt and prompt the moment it arrives
     pendingAutoPrompt = true;
+
+    const arrivedEvent = await new Promise<BeforeInstallPromptEvent | null>((resolve) => {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      const handler = (e: Event) => {
+        e.preventDefault();
+        if (timer) clearTimeout(timer);
+        window.removeEventListener('beforeinstallprompt', handler);
+        resolve(e as BeforeInstallPromptEvent);
+      };
+
+      window.addEventListener('beforeinstallprompt', handler, { once: true });
+      timer = setTimeout(() => {
+        window.removeEventListener('beforeinstallprompt', handler);
+        resolve(getStoredPrompt());
+      }, 2000);
+    });
+
+    if (arrivedEvent) {
+      pendingAutoPrompt = false;
+      return runPrompt(arrivedEvent);
+    }
+
+    // 3. If browser did not emit beforeinstallprompt (e.g. desktop Chrome already showed it or Safari/Firefox),
+    // return manual_instructions so UI can show clear address bar hint without getting stuck.
     return 'manual_instructions';
   }, []);
 

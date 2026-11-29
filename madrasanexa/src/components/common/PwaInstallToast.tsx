@@ -15,14 +15,12 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   const [installing, setInstalling] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
-  const [guideHighlighted, setGuideHighlighted] = useState(false);
   const [helperStatus, setHelperStatus] = useState<string | null>(null);
 
-  // Install completed via the armed auto-prompt (or browser UI): show success feedback.
+  // If install completed via prompt or browser action, show success feedback
   useEffect(() => {
     if (!justInstalled || isDismissed) return;
     setShowGuide(false);
-    setGuideHighlighted(false);
     setInstalledSuccess(true);
     const timer = setTimeout(() => setInstalledSuccess(false), 3500);
     return () => clearTimeout(timer);
@@ -40,6 +38,7 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
 
     setInstalling(true);
     setHelperStatus(null);
+    setShowGuide(false);
 
     try {
       const result = await promptInstall();
@@ -51,14 +50,12 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
         setHelperStatus('Installation cancelled.');
         setTimeout(() => setHelperStatus(null), 3000);
       } else {
-        // Prompt not emitted yet: auto-prompt is armed in the hook; keep the browser guide highlighted.
+        // Only if browser did not fire beforeinstallprompt: show non-blocking guide that auto-dismisses
         setShowGuide(true);
-        setGuideHighlighted(true);
+        setTimeout(() => setShowGuide(false), 6000);
       }
     } catch (err) {
       console.warn('[PwaInstallToast] Install error:', err);
-      setShowGuide(true);
-      setGuideHighlighted(true);
     } finally {
       setInstalling(false);
     }
@@ -108,21 +105,24 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
             {appDescription}
           </p>
 
-          {/* Browser Address Bar / Menu Instructions Box */}
+          {/* Browser Address Bar / Menu Instructions Box (Non-blocking with close button) */}
           {showGuide && (
-            <div
-              className={`mb-3 p-2.5 rounded-xl border text-xs transition-all duration-300 ${
-                guideHighlighted
-                  ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-400 dark:border-amber-500 text-amber-900 dark:text-amber-200 ring-2 ring-amber-400/50 shadow-md scale-[1.01]'
-                  : 'bg-[#FAF8F3] dark:bg-[#141820] border-[#DFC076]/50 text-[#0B3B2C] dark:text-[#DFC076]'
-              }`}
-            >
-              <div className="flex items-start gap-2">
-                <Info className="w-4 h-4 shrink-0 text-[#C5A059] mt-0.5" />
-                <div className="leading-snug">
-                  <span className="font-bold block mb-0.5">Install via Browser:</span>
-                  <span>Click the <strong>Install (⊕)</strong> icon in your address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
+            <div className="mb-3 p-2.5 rounded-xl border border-[#DFC076]/50 bg-[#FAF8F3] dark:bg-[#141820] text-xs text-[#0B3B2C] dark:text-[#DFC076] relative animate-in fade-in">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2">
+                  <Info className="w-4 h-4 shrink-0 text-[#C5A059] mt-0.5" />
+                  <div className="leading-snug">
+                    <span className="font-bold block mb-0.5">Install via Browser:</span>
+                    <span>Click the <strong>Install (⊕)</strong> icon in your address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setShowGuide(false)}
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-0.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           )}

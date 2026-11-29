@@ -44,67 +44,94 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
           return (
             <div
               key={notice.id}
-              className={`bg-white rounded-2xl overflow-hidden p-6 sm:p-7 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group relative border-0 ${
-                isUrgent ? 'bg-amber-50/25 ring-1 ring-amber-400/40' : ''
+              className={`bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group relative border-0 ${
+                isUrgent ? 'bg-amber-50/20 ring-1 ring-amber-400/40' : ''
               }`}
             >
               <div>
-                {/* Header Metadata: Category + Date */}
-                <div className="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-[#FAF6EE]">
-                  {isUrgent ? (
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border-0">
-                      <AlertCircle className="w-3.5 h-3.5 text-amber-700" />
-                      <span>Urgent Notice</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF8F3] text-[#0B3B2C] border-0 shadow-2xs">
-                      <FileText className="w-3.5 h-3.5 text-[#C5A059]" />
-                      <span>Official Bulletin</span>
-                    </span>
-                  )}
-
-                  <span className="text-xs text-slate-500 font-medium flex items-center space-x-1.5 shrink-0">
-                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                    <span>{notice.postedAt}</span>
-                  </span>
-                </div>
-
-                {/* Optional Notice Image Poster with Error Handling (Clean borderless) */}
+                {/* Full-width Image Poster at Top with Badge & Date Over the Image (No Separate Header Box) */}
                 {notice.posterUrl ? (
-                  <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-slate-50 border-0 shadow-2xs mb-4">
+                  <div className="relative w-full aspect-[16/9] sm:aspect-[16/10] overflow-hidden bg-slate-50 border-0 group/poster">
                     <img
                       src={notice.posterUrl}
                       alt={notice.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
                       loading="lazy"
                       onError={(e) => {
                         const parent = e.currentTarget.parentElement;
                         if (parent) parent.style.display = 'none';
                       }}
                     />
+
+                    {/* Badge + Date Over Image without separate header box */}
+                    <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                      {isUrgent ? (
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/95 text-white backdrop-blur-md shadow-xs pointer-events-auto">
+                          <AlertCircle className="w-3.5 h-3.5 text-white" />
+                          <span>Urgent Notice</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0B3B2C]/90 text-[#DFC076] backdrop-blur-md shadow-xs pointer-events-auto">
+                          <FileText className="w-3.5 h-3.5 text-[#DFC076]" />
+                          <span>Official Bulletin</span>
+                        </span>
+                      )}
+
+                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white backdrop-blur-md shadow-xs pointer-events-auto">
+                        <Calendar className="w-3 h-3 text-[#DFC076]" />
+                        <span>{notice.postedAt}</span>
+                      </span>
+                    </div>
                   </div>
                 ) : null}
 
-                {/* Notice Title */}
-                <h3 className="text-base sm:text-lg font-serif font-bold text-[#1C2826] group-hover:text-[#0B3B2C] transition-colors mb-2.5 leading-snug line-clamp-2">
-                  {notice.title}
-                </h3>
+                {/* Content Container Below Image */}
+                <div className="p-6 sm:p-7 pb-3">
+                  {/* If no image was provided, display badge + date cleanly at top without header box */}
+                  {!notice.posterUrl && (
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      {isUrgent ? (
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border-0">
+                          <AlertCircle className="w-3.5 h-3.5 text-amber-700" />
+                          <span>Urgent Notice</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF8F3] text-[#0B3B2C] border-0 shadow-2xs">
+                          <FileText className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <span>Official Bulletin</span>
+                        </span>
+                      )}
 
-                {/* Notice Content Snippet */}
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal whitespace-pre-line line-clamp-4 mb-4">
-                  {notice.content}
-                </p>
+                      <span className="text-xs text-slate-500 font-medium flex items-center space-x-1.5 shrink-0">
+                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{notice.postedAt}</span>
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Notice Title */}
+                  <h3 className="text-base sm:text-lg font-serif font-bold text-[#1C2826] group-hover:text-[#0B3B2C] transition-colors mb-2.5 leading-snug line-clamp-2">
+                    {notice.title}
+                  </h3>
+
+                  {/* Notice Content Snippet */}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal whitespace-pre-line line-clamp-4">
+                    {notice.content}
+                  </p>
+                </div>
               </div>
 
-              {/* Read Full Notice Trigger */}
-              <button
-                type="button"
-                onClick={() => setSelectedNotice(notice)}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2C] group-hover:text-[#C5A059] transition-colors pt-3 border-t border-[#FAF6EE] w-full text-left cursor-pointer"
-              >
-                <span>Read Full Circular</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
+              {/* Read Full Circular Trigger */}
+              <div className="px-6 sm:px-7 pb-6 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedNotice(notice)}
+                  className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2C] group-hover:text-[#C5A059] transition-colors pt-3 border-t border-[#FAF6EE] w-full text-left cursor-pointer"
+                >
+                  <span>Read Full Circular</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
             </div>
           );
         })}

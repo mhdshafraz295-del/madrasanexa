@@ -27,6 +27,7 @@ import { TEACHER_NAV_ITEMS, type TeacherNavItem as NavItem } from '../components
 import NotificationDrawer from '../components/notifications/NotificationDrawer';
 import ThemeToggle from '../components/common/ThemeToggle';
 import { PwaInstallButton } from '../components/common/PwaInstallButton';
+import { PwaInstallToast } from '../components/common/PwaInstallToast';
 import AiRobotMascot from '../components/ai/AiRobotMascot';
 import GlobalAiCopilotDrawer from '../components/ai/GlobalAiCopilotDrawer';
 
@@ -459,6 +460,9 @@ export default function TeacherLayout() {
 
       {/* Global Persistent Slide-Over AI Copilot Side Drawer */}
       <GlobalAiCopilotDrawer />
+
+      {/* Non-intrusive bottom PWA install card/toast (portal-only) */}
+      <PwaInstallToast appTitle="MadrasaNexa Ustadh Portal" />
     </div>
   );
 }

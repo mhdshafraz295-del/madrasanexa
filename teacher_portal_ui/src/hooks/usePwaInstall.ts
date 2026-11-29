@@ -45,6 +45,14 @@ export function usePwaInstall() {
 
   const [isInstalled, setIsInstalled] = useState<boolean>(isRunningStandalone());
   const [canInstall, setCanInstall] = useState<boolean>(!isRunningStandalone() && deferredPrompt !== null);
+  const [isDismissed, setIsDismissed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return sessionStorage.getItem('mnx_teacher_pwa_dismissed') === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const updateState = () => {
@@ -83,9 +91,18 @@ export function usePwaInstall() {
     }
   };
 
+  const dismissToast = useCallback(() => {
+    setIsDismissed(true);
+    try {
+      sessionStorage.setItem('mnx_teacher_pwa_dismissed', 'true');
+    } catch {}
+  }, []);
+
   return {
     canInstall,
     isInstalled,
+    isDismissed,
+    dismissToast,
     promptInstall,
   };
 }

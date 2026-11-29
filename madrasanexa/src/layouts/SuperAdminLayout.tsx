@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import logoUrl from '../assets/logo/madrasanexa-logo.png';
 import ThemeToggle from '../components/common/ThemeToggle';
 import { PwaInstallButton } from '../components/common/PwaInstallButton';
+import { PwaInstallToast } from '../components/common/PwaInstallToast';
 import {
   LayoutDashboard,
   ClipboardList,
@@ -172,6 +173,9 @@ export default function SuperAdminLayout() {
           MadrasaNexa &copy; {new Date().getFullYear()} &bull; Multi-Tenant Platform Administration
         </footer>
       </main>
+
+      {/* Non-intrusive bottom PWA install card/toast (portal-only) */}
+      <PwaInstallToast appTitle="MadrasaNexa Super Admin" />
     </div>
   );
 }

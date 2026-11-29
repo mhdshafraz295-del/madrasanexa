@@ -38,6 +38,7 @@ import {
 import AnnouncementBell from '../components/announcement/AnnouncementBell';
 import ThemeToggle from '../components/common/ThemeToggle';
 import { PwaInstallButton } from '../components/common/PwaInstallButton';
+import { PwaInstallToast } from '../components/common/PwaInstallToast';
 import { aiService } from '../services/ai.service';
 import AiRobotMascot from '../components/ai/AiRobotMascot';
 import GlobalAiCopilotDrawer from '../components/ai/GlobalAiCopilotDrawer';
@@ -385,6 +386,9 @@ export default function MadrasaAdminLayout() {
 
       {/* Global Persistent Slide-Over AI Copilot Side Drawer */}
       <GlobalAiCopilotDrawer />
+
+      {/* Non-intrusive bottom PWA install card/toast (portal-only) */}
+      <PwaInstallToast />
     </div>
   );
 }

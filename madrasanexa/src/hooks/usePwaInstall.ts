@@ -23,7 +23,7 @@ const notifyListeners = () => {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent default mini-infobar or automatic popups on page load
+    // Prevent default mini-infobar or automatic browser banners on page load
     e.preventDefault();
     deferredPrompt = e as BeforeInstallPromptEvent;
     notifyListeners();
@@ -47,6 +47,14 @@ export function usePwaInstall() {
 
   const [isInstalled, setIsInstalled] = useState<boolean>(isRunningStandalone());
   const [canInstall, setCanInstall] = useState<boolean>(!isRunningStandalone() && deferredPrompt !== null);
+  const [isDismissed, setIsDismissed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return sessionStorage.getItem('mnx_pwa_toast_dismissed') === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const updateState = () => {
@@ -85,9 +93,18 @@ export function usePwaInstall() {
     }
   };
 
+  const dismissToast = useCallback(() => {
+    setIsDismissed(true);
+    try {
+      sessionStorage.setItem('mnx_pwa_toast_dismissed', 'true');
+    } catch {}
+  }, []);
+
   return {
     canInstall,
     isInstalled,
+    isDismissed,
+    dismissToast,
     promptInstall,
   };
 }

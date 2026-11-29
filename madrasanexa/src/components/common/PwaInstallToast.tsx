@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import { Download, X, CheckCircle2 } from 'lucide-react';
+import { usePwaInstall } from '../../hooks/usePwaInstall';
+
+interface PwaInstallToastProps {
+  appTitle?: string;
+  appDescription?: string;
+}
+
+export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
+  appTitle = 'MadrasaNexa Portal',
+  appDescription = 'Install as a standalone app for fast, distraction-free workspace access.',
+}) => {
+  const { canInstall, isDismissed, dismissToast, promptInstall } = usePwaInstall();
+  const [installing, setInstalling] = useState(false);
+  const [installedSuccess, setInstalledSuccess] = useState(false);
+
+  // Strictly render nothing if not installable or dismissed by the user
+  if (!canInstall || isDismissed) {
+    if (!installedSuccess) return null;
+  }
+
+  const handleInstall = async () => {
+    setInstalling(true);
+    try {
+      const success = await promptInstall();
+      if (success) {
+        setInstalledSuccess(true);
+        setTimeout(() => setInstalledSuccess(false), 3500);
+      }
+    } finally {
+      setInstalling(false);
+    }
+  };
+
+  if (installedSuccess) {
+    return (
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 shadow-xl p-4 flex items-center gap-3 animate-in fade-in slide-in-from-bottom duration-300 print:hidden">
+        <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/80">
+          <CheckCircle2 className="w-5 h-5" />
+        </div>
+        <div className="text-xs">
+          <div className="font-bold text-[#0F172A] dark:text-white">App Installed Successfully</div>
+          <div className="text-slate-500 dark:text-slate-400">MadrasaNexa is now ready on your home screen or desktop.</div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <aside
+      aria-label="Install MadrasaNexa App"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-sm sm:max-w-md w-[calc(100%-2rem)] sm:w-auto bg-white dark:bg-[#1C222D] rounded-2xl border border-[#E5E0D5] dark:border-[#242936] shadow-[0_12px_36px_rgba(0,0,0,0.16)] p-3.5 sm:p-4 animate-in fade-in slide-in-from-bottom duration-300 print:hidden"
+    >
+      <div className="flex items-start gap-3">
+        {/* Solid White App Icon Badge */}
+        <div className="w-11 h-11 rounded-xl bg-white border border-[#E7E9EE] p-1 shadow-2xs shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            src="/icons/icon-192x192.png"
+            alt="MadrasaNexa Logo"
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* Message Content */}
+        <div className="flex-1 min-w-0 pr-1">
+          <div className="flex items-center justify-between gap-1 mb-0.5">
+            <h4 className="text-xs sm:text-sm font-bold text-[#1C2826] dark:text-white truncate">
+              {appTitle}
+            </h4>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C5A059] bg-[#FAF8F3] dark:bg-[#141820] border border-[#DFC076]/30 px-1.5 py-0.5 rounded shrink-0">
+              PWA
+            </span>
+          </div>
+
+          <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-snug line-clamp-2 mb-3">
+            {appDescription}
+          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleInstall}
+              disabled={installing}
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#0B3B2C] hover:bg-[#07281D] active:scale-98 transition shadow-xs cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#DFC076]" />
+              <span>{installing ? 'Installing...' : 'Install App'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={dismissToast}
+              className="text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white px-2 py-1 rounded-lg transition cursor-pointer"
+            >
+              Not now
+            </button>
+          </div>
+        </div>
+
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={dismissToast}
+          className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer"
+          aria-label="Dismiss installation prompt"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+    </aside>
+  );
+};

@@ -88,7 +88,7 @@ export const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
       title="Install MadrasaNexa as a standalone desktop or mobile application"
     >
       <Download className="w-3.5 h-3.5 text-[#C5A059]" />
-      <span>Install App</span>
+      <span>{installing ? 'Opening Prompt...' : 'Install App'}</span>
     </button>
   );
 };

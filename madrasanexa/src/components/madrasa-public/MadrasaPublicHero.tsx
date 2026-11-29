@@ -65,11 +65,11 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
         />
       </div>
 
-      {/* Luminous Scrim Overlay: balanced gradient letting mosque architecture show clearly without washing out */}
+      {/* Luminous Scrim Overlay: stronger on left/text zone, smooth roll-off towards architecture highlights */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0B3B2C]/75 via-[#0B3B2C]/40 to-[#0B3B2C]/70 sm:bg-gradient-to-r sm:from-[#0B3B2C]/80 sm:via-[#0B3B2C]/35 sm:to-black/20 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#0B3B2C]/90 via-[#0B3B2C]/65 to-[#0B3B2C]/50 sm:bg-gradient-to-r sm:from-[#0B3B2C]/92 sm:via-[#0B3B2C]/75 sm:via-55% sm:to-[#0B3B2C]/25 sm:to-90% pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(circle at 75% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 60%)`,
+          backgroundImage: `radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.15) 0%, transparent 60%)`,
         }}
       />
 
@@ -86,16 +86,16 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
           {/* Left Column: Editorial Headline & Actions */}
           <div className="lg:col-span-7 xl:col-span-8 text-center lg:text-left min-w-0">
             {/* Institutional Accreditation / Excellence Badge */}
-            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/15 border border-[#C5A059]/40 backdrop-blur-md text-[#F5F5F1] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5 sm:mb-6 shadow-[0_0_16px_rgba(197,160,89,0.25)] max-w-full">
-              <Sparkles className="w-3.5 h-3.5 text-[#E5D7B7] shrink-0" />
-              <span className="text-center">Established Arabic & Islamic College</span>
-              <span className="w-1 h-1 rounded-full bg-white/60 hidden sm:inline-block" />
-              <ShieldCheck className="w-3.5 h-3.5 text-[#E5D7B7] shrink-0 hidden sm:inline-block" />
+            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#07281D]/75 border border-[#DFC076]/60 backdrop-blur-md text-[#F5F5F1] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5 sm:mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.35)] max-w-full">
+              <Sparkles className="w-3.5 h-3.5 text-[#DFC076] shrink-0" />
+              <span className="text-center drop-shadow-xs">Established Arabic & Islamic College</span>
+              <span className="w-1 h-1 rounded-full bg-[#DFC076]/80 hidden sm:inline-block" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#DFC076] shrink-0 hidden sm:inline-block" />
             </div>
 
             {/* Institution Title / Headline in Serif */}
             <h1
-              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-[1.18] mb-5 sm:mb-6 drop-shadow-md break-words"
+              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-[1.18] mb-5 sm:mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] [text-shadow:_0_2px_8px_rgba(0,0,0,0.8)] break-words"
               style={{ color: theme.heroTextColor || '#FFFFFF' }}
             >
               {heroTitle || `Welcome to ${madrasaName}`}
@@ -103,7 +103,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
             {/* Subtitle / Institutional Mission Tagline */}
             <p
-              className="text-sm sm:text-base lg:text-lg max-w-2xl font-normal leading-relaxed text-[#F5F5F1] mb-7 sm:mb-8 text-balance break-words mx-auto lg:mx-0 drop-shadow-xs"
+              className="text-sm sm:text-base lg:text-lg max-w-2xl font-normal leading-relaxed text-[#F8F8F5] mb-7 sm:mb-8 text-balance break-words mx-auto lg:mx-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)] [text-shadow:_0_1px_4px_rgba(0,0,0,0.7)]"
             >
               {heroSubtitle ||
                 'Nurturing faithful hearts, scholarly intellects, and exemplary Islamic character through authentic classical learning and holistic moral development.'}
@@ -134,18 +134,18 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
               <a
                 href="#curriculum"
                 onClick={(e) => handleScrollToSection(e, '#curriculum')}
-                className="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-white/15 backdrop-blur-md border border-[#C5A059]/40 hover:bg-white/25 hover:border-[#C5A059]/70 shadow-[0_0_15px_rgba(197,160,89,0.22)] transition-all cursor-pointer"
+                className="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#07281D]/60 hover:bg-[#07281D]/85 backdrop-blur-md border border-[#DFC076]/60 hover:border-[#DFC076] shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_18px_rgba(197,160,89,0.25)] transition-all cursor-pointer"
               >
                 <span>Academic Curriculum</span>
-                <ChevronRight className="w-4 h-4 text-white/80" />
+                <ChevronRight className="w-4 h-4 text-white/90" />
               </a>
             </div>
 
             {/* Active Admissions Callout Pill */}
             {hasActiveAdmissions && activeIntakeName ? (
-              <div className="mt-5 sm:mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-[#C5A059]/50 shadow-[0_0_16px_rgba(197,160,89,0.28)] text-white max-w-full">
+              <div className="mt-5 sm:mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-[#07281D]/75 backdrop-blur-md border border-[#DFC076]/60 shadow-[0_2px_12px_rgba(0,0,0,0.35)] text-white max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#E5C178] animate-ping shrink-0" />
-                <span className="truncate">
+                <span className="truncate drop-shadow-xs">
                   Now Enrolling: {activeIntakeName} {activeAcademicYear ? `(${activeAcademicYear})` : ''}
                 </span>
               </div>

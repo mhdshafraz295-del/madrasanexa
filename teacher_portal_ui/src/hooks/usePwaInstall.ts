@@ -32,14 +32,20 @@ const checkStandalone = (): boolean => {
 };
 
 if (typeof window !== 'undefined') {
+  if ((window as any).__mnx_teacher_deferredPrompt) {
+    deferredPrompt = (window as any).__mnx_teacher_deferredPrompt;
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e as BeforeInstallPromptEvent;
+    (window as any).__mnx_teacher_deferredPrompt = e;
     notifyListeners();
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
+    (window as any).__mnx_teacher_deferredPrompt = null;
     notifyListeners();
   });
 
@@ -70,14 +76,32 @@ if (typeof window !== 'undefined') {
 
 export function usePwaInstall() {
   const [isStandalone, setIsStandalone] = useState<boolean>(checkStandalone());
-  const [hasPrompt, setHasPrompt] = useState<boolean>(deferredPrompt !== null);
+  const [hasPrompt, setHasPrompt] = useState<boolean>(
+    deferredPrompt !== null ||
+      (typeof window !== 'undefined' && (window as any).__mnx_teacher_deferredPrompt != null)
+  );
   const [isDismissed, setIsDismissed] = useState<boolean>(isDismissedGlobal);
 
   useEffect(() => {
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      deferredPrompt = e as BeforeInstallPromptEvent;
+      if (typeof window !== 'undefined') {
+        (window as any).__mnx_teacher_deferredPrompt = e;
+      }
+      setHasPrompt(true);
+      notifyListeners();
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+
     const updateState = () => {
       const standalone = checkStandalone();
       setIsStandalone(standalone);
-      setHasPrompt(deferredPrompt !== null);
+      const currentPrompt =
+        deferredPrompt ||
+        (typeof window !== 'undefined' ? (window as any).__mnx_teacher_deferredPrompt : null);
+      setHasPrompt(currentPrompt !== null);
       setIsDismissed(isDismissedGlobal);
     };
 
@@ -85,15 +109,44 @@ export function usePwaInstall() {
     updateState();
 
     return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       listeners.delete(updateState);
     };
   }, []);
 
   const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'manual_instructions'> => {
-    if (deferredPrompt) {
+    // 1. Check immediate prompt reference
+    let promptEvent =
+      deferredPrompt ||
+      (typeof window !== 'undefined' ? (window as any).__mnx_teacher_deferredPrompt : null);
+
+    // 2. If not yet captured, listen briefly for beforeinstallprompt in case browser is still firing it
+    if (!promptEvent && typeof window !== 'undefined') {
+      promptEvent = await new Promise<BeforeInstallPromptEvent | null>((resolve) => {
+        let timer: ReturnType<typeof setTimeout> | null = null;
+        const handler = (e: Event) => {
+          e.preventDefault();
+          if (timer) clearTimeout(timer);
+          window.removeEventListener('beforeinstallprompt', handler);
+          resolve(e as BeforeInstallPromptEvent);
+        };
+        window.addEventListener('beforeinstallprompt', handler);
+        timer = setTimeout(() => {
+          window.removeEventListener('beforeinstallprompt', handler);
+          resolve(
+            deferredPrompt ||
+              (typeof window !== 'undefined' ? (window as any).__mnx_teacher_deferredPrompt : null)
+          );
+        }, 750);
+      });
+    }
+
+    if (promptEvent) {
       try {
-        const promptEvent = deferredPrompt;
         deferredPrompt = null;
+        if (typeof window !== 'undefined') {
+          (window as any).__mnx_teacher_deferredPrompt = null;
+        }
         notifyListeners();
 
         await promptEvent.prompt();
@@ -105,10 +158,14 @@ export function usePwaInstall() {
       } catch (err) {
         console.warn('[PWA] Prompt installation error:', err);
         deferredPrompt = null;
+        if (typeof window !== 'undefined') {
+          (window as any).__mnx_teacher_deferredPrompt = null;
+        }
         notifyListeners();
         return 'manual_instructions';
       }
     }
+
     return 'manual_instructions';
   };
 

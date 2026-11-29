@@ -129,7 +129,7 @@ export const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
         title="Install MadrasaNexa Ustadh Portal as a standalone app"
       >
         <Download className="w-3.5 h-3.5 text-[#C5A059]" />
-        <span>{installing ? 'Opening Prompt...' : 'Install App'}</span>
+        <span>{installing ? 'Opening Install...' : 'Install App'}</span>
       </button>
 
       {showGuide && (

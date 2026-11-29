@@ -38,10 +38,10 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
         setShowGuide(false);
         setTimeout(() => setInstalledSuccess(false), 3500);
       } else if (result === 'dismissed') {
-        setHelperStatus('Installation cancelled. You can install anytime.');
-        setTimeout(() => setHelperStatus(null), 4000);
+        setHelperStatus('Installation cancelled.');
+        setTimeout(() => setHelperStatus(null), 3000);
       } else {
-        // 'manual_instructions' - native prompt not captured yet or browser address bar install
+        // Native prompt not yet supported/available on current browser: show clear address bar / menu instructions
         setShowGuide(true);
         setGuideHighlighted(true);
         setTimeout(() => setGuideHighlighted(false), 2500);
@@ -63,7 +63,7 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
         </div>
         <div className="text-xs">
           <div className="font-bold text-[#0F172A] dark:text-white">Portal App Installed</div>
-          <div className="text-slate-500 dark:text-slate-400">Ustadh portal is now available on your device home screen.</div>
+          <div className="text-slate-500 dark:text-slate-400">Ustadh portal is now available on your device.</div>
         </div>
       </div>
     );
@@ -99,7 +99,7 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
             {appDescription}
           </p>
 
-          {/* Interactive/Highlighted Guidance Box */}
+          {/* Browser Address Bar / Menu Instructions Box */}
           {showGuide && (
             <div
               className={`mb-3 p-2.5 rounded-xl border text-xs transition-all duration-300 ${
@@ -111,14 +111,14 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
               <div className="flex items-start gap-2">
                 <Info className="w-4 h-4 shrink-0 text-[#C5A059] mt-0.5" />
                 <div className="leading-snug">
-                  <span className="font-bold block mb-0.5">Browser Install Action:</span>
-                  <span>Click the <strong>Install (⊕)</strong> icon in your browser address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
+                  <span className="font-bold block mb-0.5">Install via Browser:</span>
+                  <span>Click the <strong>Install (⊕)</strong> icon in your address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Status Message */}
+          {/* Status Feedback */}
           {helperStatus && !showGuide && (
             <div className="mb-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
               {helperStatus}
@@ -130,12 +130,10 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
               type="button"
               onClick={handleInstall}
               disabled={installing}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#0B3B2C] hover:bg-[#07281D] active:scale-98 transition shadow-xs cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#0B3B2C] hover:bg-[#07281D] active:scale-98 transition shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#DFC076]" />
-              <span>
-                {installing ? 'Opening...' : showGuide ? 'Follow Steps Above' : 'Install App'}
-              </span>
+              <span>{installing ? 'Opening Install...' : 'Install App'}</span>
             </button>
 
             <button

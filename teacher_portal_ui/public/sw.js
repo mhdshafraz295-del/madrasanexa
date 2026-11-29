@@ -1,7 +1,7 @@
 // MadrasaNexa Teacher Portal Lightweight PWA Service Worker
 // Enforces 100% strict tenant isolation: Never caches dynamic backend API calls
 
-const CACHE_NAME = 'mnx-teacher-shell-v1';
+const CACHE_NAME = 'mnx-teacher-shell-v2';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',

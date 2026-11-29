@@ -135,7 +135,7 @@ export default function MySalaryPage() {
       {/* 1. Header Banner */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
             <Coins className="w-4 h-4" />
             <span>Faculty Compensation & Remuneration</span>
           </div>
@@ -150,9 +150,9 @@ export default function MySalaryPage() {
         <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
           <NavLink
             to="/salary/payslips"
-            className="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-xs"
+            className="px-4 py-2 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-1.5 transition shadow-xs"
           >
-            <FileText className="w-3.5 h-3.5 text-[#37C6A3]" />
+            <FileText className="w-3.5 h-3.5 text-[#DFC076]" />
             <span>View Payslips</span>
           </NavLink>
           <NavLink
@@ -166,7 +166,7 @@ export default function MySalaryPage() {
 
       {/* Institutional Payroll Notice */}
       <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex items-start gap-3 text-xs text-slate-700">
-        <ShieldCheck className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+        <ShieldCheck className="w-4 h-4 text-[#0B3B2C] shrink-0 mt-0.5" />
         <div>
           <span className="font-bold text-slate-900">Institutional Payroll & Statutory Statement:</span> Official compensation metrics, Central Bank statutory EPF/ETF allocations, and banking disbursements recorded directly from the institution's finance registry.
         </div>
@@ -194,7 +194,7 @@ export default function MySalaryPage() {
             <span>Monthly Allowances</span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">{allowancesPercentage}</span>
           </div>
-          <div className="text-2xl font-black text-[#0D9488] mt-1">
+          <div className="text-2xl font-black text-[#0B3B2C] mt-1">
             {formatLKR(displayAllowances)}
           </div>
           <p className="text-[11px] text-slate-500 mt-1 truncate" title={allowancesDescription}>
@@ -220,8 +220,8 @@ export default function MySalaryPage() {
         <div className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
-              <span className="text-[#37C6A3]">Net Payable Salary</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#37C6A3] font-bold">
+              <span className="text-[#DFC076]">Net Payable Salary</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#DFC076] font-bold">
                 {displayStatus}
               </span>
             </div>
@@ -239,7 +239,7 @@ export default function MySalaryPage() {
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center font-bold text-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#0B3B2C] flex items-center justify-center font-bold text-sm shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
@@ -278,7 +278,7 @@ export default function MySalaryPage() {
           </div>
           <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-100">
             <span className="text-slate-500 text-[11px] block">Statutory EPF Number</span>
-            <strong className="text-[#0D9488] font-mono font-bold block mt-0.5">{salaryData.epfNumber || 'Not Registered'}</strong>
+            <strong className="text-[#0B3B2C] font-mono font-bold block mt-0.5">{salaryData.epfNumber || 'Not Registered'}</strong>
             <span className="text-slate-400 text-[10px]">Central Bank of Sri Lanka</span>
           </div>
         </div>
@@ -302,7 +302,7 @@ export default function MySalaryPage() {
             <select
               value={selectedMonthCode}
               onChange={(e) => setSelectedMonthCode(e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
             >
               {salaryData.monthlyTrends && salaryData.monthlyTrends.length > 0 ? (
                 salaryData.monthlyTrends.map((t, idx) => (
@@ -401,7 +401,7 @@ export default function MySalaryPage() {
                   <span className="font-mono text-rose-300">- {formatLKR(displayDeductions)}</span>
                 </div>
                 <div className="pt-2 border-t border-slate-700 flex justify-between text-sm font-bold">
-                  <span className="text-[#37C6A3]">Net Payable Amount:</span>
+                  <span className="text-[#DFC076]">Net Payable Amount:</span>
                   <span className="font-mono text-white text-base font-black">{formatLKR(displayNet)}</span>
                 </div>
                 <div className="text-[11px] text-slate-400 italic pt-1 text-right">
@@ -425,7 +425,7 @@ export default function MySalaryPage() {
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#0D9488]" />
+              <TrendingUp className="w-4 h-4 text-[#0B3B2C]" />
               <span>Recent 6-Month Compensation Trajectory</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -434,7 +434,7 @@ export default function MySalaryPage() {
           </div>
           <NavLink
             to="/salary/history"
-            className="text-xs font-semibold text-[#0D9488] hover:text-[#0F766E] flex items-center gap-1"
+            className="text-xs font-semibold text-[#0B3B2C] hover:text-[#0F766E] flex items-center gap-1"
           >
             <span>Full History Archive</span>
             <ChevronRight className="w-3.5 h-3.5" />

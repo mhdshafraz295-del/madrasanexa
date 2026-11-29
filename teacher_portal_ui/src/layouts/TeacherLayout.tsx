@@ -204,7 +204,7 @@ export default function TeacherLayout() {
               />
             </div>
           ) : (
-            <div className="h-8 w-8 rounded-lg bg-[#0F172A] text-[#37C6A3] font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+            <div className="h-8 w-8 rounded-lg bg-[#0B3B2C] text-[#DFC076] font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
               {madrasaInitials}
             </div>
           )}
@@ -234,7 +234,7 @@ export default function TeacherLayout() {
               </span>
             )}
           </button>
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#37C6A3]/15 text-[#0F172A] border border-[#37C6A3]/30">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40">
             TEACHER
           </span>
           <button
@@ -267,7 +267,7 @@ export default function TeacherLayout() {
                   />
                 </div>
               ) : (
-                <div className="h-10 w-10 rounded-xl bg-[#0F172A] text-[#37C6A3] font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                <div className="h-10 w-10 rounded-xl bg-[#0B3B2C] text-[#DFC076] font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                   {madrasaInitials}
                 </div>
               )}
@@ -276,7 +276,7 @@ export default function TeacherLayout() {
                   {madrasaName}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#7C8A9A]">
-                  <Building2 className="w-3 h-3 text-[#37C6A3]" />
+                  <Building2 className="w-3 h-3 text-[#C5A059]" />
                   <span className="font-mono">{madrasaCode}</span>
                 </div>
               </div>
@@ -303,8 +303,8 @@ export default function TeacherLayout() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                       isActive
-                        ? 'bg-[#0F172A] text-white shadow-xs'
-                        : 'text-[#7C8A9A] hover:text-[#0F172A] hover:bg-[#F7F6F1]'
+                        ? 'bg-[#0B3B2C] text-white shadow-xs'
+                        : 'text-[#7C8A9A] hover:text-[#0B3B2C] hover:bg-[#FAF8F3]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -339,7 +339,7 @@ export default function TeacherLayout() {
                 className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F6F1] transition border border-transparent hover:border-[#E7E9EE] cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 overflow-hidden text-left">
-                  <div className="w-8 h-8 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
+                  <div className="w-8 h-8 rounded-full bg-[#0B3B2C] text-[#DFC076] border border-[#DFC076]/30 flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
                     {resolvedPhotoUrl && !photoError ? (
                       <img
                         src={resolvedPhotoUrl}
@@ -432,7 +432,7 @@ export default function TeacherLayout() {
                 </span>
               )}
             </button>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#37C6A3]/15 text-[#0F172A] border border-[#37C6A3]/30 shrink-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 shrink-0">
               USTADH / TEACHER
             </span>
           </div>

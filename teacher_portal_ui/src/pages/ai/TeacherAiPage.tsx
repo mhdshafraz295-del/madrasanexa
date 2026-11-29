@@ -80,7 +80,7 @@ function AiSparkleLoader({
     <div className="py-12 px-4 flex flex-col items-center justify-center text-center">
       {/* 3D Thinking AI Robot Mascot with Pulsing Emerald Aura */}
       <div className="relative mb-5 flex flex-col items-center">
-        <div className="absolute -inset-4 rounded-full bg-[#37C6A3]/20 blur-xl animate-pulse pointer-events-none" />
+        <div className="absolute -inset-4 rounded-full bg-[#FAF8F3] blur-xl animate-pulse pointer-events-none" />
         <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
           <AiRobotMascot variant="thinking" className="w-full h-full drop-shadow-xl" />
         </div>
@@ -163,7 +163,7 @@ function AiStreamedText({
               setDisplayedLength(text.length);
               onFinished?.();
             }}
-            className="px-3 py-1.5 min-h-[36px] text-xs font-bold bg-[#0F172A] text-white rounded-xl shadow-md hover:bg-[#1E293B] flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3 py-1.5 min-h-[36px] text-xs font-bold bg-[#0B3B2C] text-white rounded-xl shadow-md hover:bg-[#1E293B] flex items-center gap-1.5 transition cursor-pointer"
           >
             <span>⏩ Skip to Full Output</span>
           </button>
@@ -567,7 +567,7 @@ export default function TeacherAiPage() {
   ];
 
   const modeLabels: Record<ToolMode, { label: string; icon: React.ReactNode }> = {
-    auto: { label: '✨ Auto Copilot', icon: <Sparkles className="w-3.5 h-3.5 text-[#37C6A3]" /> },
+    auto: { label: '✨ Auto Copilot', icon: <Sparkles className="w-3.5 h-3.5 text-[#DFC076]" /> },
     exam: { label: '📄 PDF Exam Paper', icon: <FileText className="w-3.5 h-3.5 text-emerald-400" /> },
     lesson: { label: '⏱️ 30-Min Lesson Plan', icon: <Clock className="w-3.5 h-3.5 text-teal-400" /> },
     poster: { label: '🎨 Event Poster (Flux)', icon: <ImageIcon className="w-3.5 h-3.5 text-cyan-400" /> },
@@ -581,7 +581,7 @@ export default function TeacherAiPage() {
   if (initialLoading && !statusData) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[450px] space-y-3">
-        <RefreshCw className="w-8 h-8 text-[#37C6A3] animate-spin" />
+        <RefreshCw className="w-8 h-8 text-[#DFC076] animate-spin" />
         <span className="text-xs font-semibold text-[#7C8A9A]">Loading Ustadh Smart AI Assistant...</span>
       </div>
     );
@@ -595,7 +595,7 @@ export default function TeacherAiPage() {
         <p className="text-xs text-[#7C8A9A] mt-1.5">{error || 'Unable to retrieve AI Assistant status.'}</p>
         <button
           onClick={() => loadStatus(false)}
-          className="mt-5 px-5 py-2.5 min-h-[44px] text-xs font-bold text-white bg-[#0F172A] rounded-xl hover:bg-[#1E293B] transition cursor-pointer inline-flex items-center justify-center"
+          className="mt-5 px-5 py-2.5 min-h-[44px] text-xs font-bold text-white bg-[#0B3B2C] rounded-xl hover:bg-[#07281D] transition cursor-pointer inline-flex items-center justify-center"
         >
           Try Again
         </button>
@@ -728,7 +728,7 @@ export default function TeacherAiPage() {
         {/* Hero with Ambient Islamic Geometric Animation */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0A0F1D] text-white p-6 sm:p-10 border border-slate-800 shadow-xl">
           {/* Breathing Emerald Glow Orbs */}
-          <div className="absolute -top-20 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#37C6A3]/15 blur-3xl pointer-events-none animate-hero-pulse" />
+          <div className="absolute -top-20 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#FAF8F3] blur-3xl pointer-events-none animate-hero-pulse" />
           <div
             className="absolute top-1/2 right-20 w-56 h-56 rounded-full bg-teal-500/10 blur-2xl pointer-events-none animate-hero-pulse"
             style={{ animationDelay: '3s' }}
@@ -739,7 +739,7 @@ export default function TeacherAiPage() {
             <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
               {/* Outer Reverse Rotating Dashed Halo Ring */}
               <div className="absolute inset-0 flex items-center justify-center animate-hero-reverse">
-                <svg viewBox="0 0 240 240" className="w-full h-full text-[#37C6A3]/50 stroke-current fill-none">
+                <svg viewBox="0 0 240 240" className="w-full h-full text-[#DFC076]/50 stroke-current fill-none">
                   <circle cx="120" cy="120" r="112" strokeWidth="1" strokeDasharray="6 8" />
                   <circle cx="120" cy="120" r="100" strokeWidth="0.8" strokeDasharray="3 5" opacity="0.6" />
                 </svg>
@@ -747,7 +747,7 @@ export default function TeacherAiPage() {
 
               {/* Primary Rotating Islamic 8-Point Geometric Star */}
               <div className="absolute inset-4 sm:inset-6 flex items-center justify-center animate-hero-spin">
-                <svg viewBox="0 0 200 200" className="w-full h-full text-[#37C6A3] stroke-current fill-none">
+                <svg viewBox="0 0 200 200" className="w-full h-full text-[#DFC076] stroke-current fill-none">
                   <circle cx="100" cy="100" r="90" strokeWidth="1.2" opacity="0.35" />
                   <rect x="35" y="35" width="130" height="130" rx="3" strokeWidth="1.6" opacity="0.5" />
                   <rect
@@ -768,7 +768,7 @@ export default function TeacherAiPage() {
 
               {/* Floating Twinkle Sparkle Particles */}
               <span
-                className="absolute top-6 left-12 text-[#37C6A3] text-sm animate-sparkle"
+                className="absolute top-6 left-12 text-[#DFC076] text-sm animate-sparkle"
                 style={{ animationDelay: '0s' }}
               >
                 ✦
@@ -780,7 +780,7 @@ export default function TeacherAiPage() {
                 ✧
               </span>
               <span
-                className="absolute top-1/2 right-4 text-[#37C6A3] text-base animate-sparkle"
+                className="absolute top-1/2 right-4 text-[#DFC076] text-base animate-sparkle"
                 style={{ animationDelay: '2.8s' }}
               >
                 ✦
@@ -792,7 +792,7 @@ export default function TeacherAiPage() {
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="w-full md:max-w-xl lg:max-w-2xl flex-1">
               {/* Shimmer Sweep Badge */}
-              <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#37C6A3]/20 border border-[#37C6A3]/30 text-[#37C6A3] text-xs font-semibold mb-4 shadow-xs">
+              <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#DFC076]/40 text-[#DFC076] text-xs font-semibold mb-4 shadow-xs">
                 <span className="absolute inset-0 -translate-x-full animate-badge-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
                 <Sparkles className="w-3.5 h-3.5 shrink-0 relative z-10" />
                 <span className="relative z-10">MadrasaNexa Ustadh Smart AI</span>
@@ -804,7 +804,7 @@ export default function TeacherAiPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                Your Islamic Teaching & Exam Preparation <span className="text-[#37C6A3]">Copilot</span>
+                Your Islamic Teaching & Exam Preparation <span className="text-[#DFC076]">Copilot</span>
               </h1>
 
               <p className="mt-3 text-sm text-slate-300 leading-relaxed">
@@ -855,7 +855,7 @@ export default function TeacherAiPage() {
       <div className={`bg-white dark:bg-[#121614] rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-[#E7E9EE] dark:border-[#222925] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 shrink-0 mb-2 sm:mb-3 ${isExpanded ? 'max-w-5xl w-full mx-auto' : ''}`}>
         {/* Row 1: Bot Avatar + Title + Active Tenant Badge */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#0F172A] dark:bg-[#1A1F1C] text-[#37C6A3] dark:text-[#10B981] flex items-center justify-center font-bold shadow-xs shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#0B3B2C] dark:bg-[#1A1F1C] text-[#DFC076] dark:text-[#10B981] flex items-center justify-center font-bold shadow-xs shrink-0">
             <AiRobotMascot variant="avatar" size={24} />
           </div>
           <div className="min-w-0 flex-1">
@@ -934,7 +934,7 @@ export default function TeacherAiPage() {
         {messages.length === 0 ? (
           <div className="my-auto py-6 sm:py-10 flex flex-col items-center text-center px-4 space-y-6">
             <div className="relative">
-              <div className="absolute -inset-4 rounded-full bg-[#37C6A3]/15 blur-2xl pointer-events-none" />
+              <div className="absolute -inset-4 rounded-full bg-[#FAF8F3] blur-2xl pointer-events-none" />
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
                 <AiRobotMascot variant="wave" className="w-full h-full drop-shadow-xl" />
               </div>
@@ -980,7 +980,7 @@ export default function TeacherAiPage() {
                 <div className="bg-[#0F172A] dark:bg-[#1A1F1C] text-white dark:text-gray-100 rounded-3xl rounded-tr-md p-4 sm:p-5 max-w-[85%] sm:max-w-[78%] shadow-md space-y-2 text-left border border-transparent dark:border-[#2A332E]">
                   {msg.file && (
                     <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-emerald-300">
-                      <FileText className="w-3.5 h-3.5 text-[#37C6A3]" />
+                      <FileText className="w-3.5 h-3.5 text-[#DFC076]" />
                       <span className="font-mono truncate max-w-[200px]">{msg.file.name}</span>
                     </div>
                   )}
@@ -1058,7 +1058,7 @@ export default function TeacherAiPage() {
           {isGenerating && (
             <div className="w-full flex items-center gap-3 text-left animate-fade-in py-1">
               <div className="relative shrink-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-[#0F172A] dark:bg-[#1A1F1C] border border-[#37C6A3]/50 flex items-center justify-center shadow-md p-1">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-[#0F172A] dark:bg-[#1A1F1C] border border-[#DFC076]/50 flex items-center justify-center shadow-md p-1">
                   <AiRobotMascot variant="thinking" size={24} />
                 </div>
                 <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
@@ -1069,7 +1069,7 @@ export default function TeacherAiPage() {
 
               <div className="flex items-center gap-1.5">
                 <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">Thinking</span>
-                <span className="inline-flex gap-1 text-[#37C6A3] text-sm font-extrabold animate-pulse">
+                <span className="inline-flex gap-1 text-[#DFC076] text-sm font-extrabold animate-pulse">
                   <span>.</span><span>.</span><span>.</span>
                 </span>
               </div>
@@ -1085,7 +1085,7 @@ export default function TeacherAiPage() {
       {/* 3. PERMANENTLY PINNED BOTTOM CHAT INPUT COMPOSER BOX                       */}
       {/* ========================================================================= */}
       <div className={`shrink-0 pt-2 z-20 bg-gradient-to-t from-white dark:from-[#0A0D0C] via-white dark:via-[#0A0D0C] to-transparent ${isExpanded ? 'max-w-5xl w-full mx-auto' : ''}`}>
-          <div className="bg-white dark:bg-[#121614] rounded-3xl p-3 sm:p-4 border-2 border-slate-200 dark:border-[#222925] focus-within:border-[#37C6A3] dark:focus-within:border-[#10B981] focus-within:ring-4 focus-within:ring-[#37C6A3]/15 dark:focus-within:ring-[#10B981]/20 shadow-xl transition-all">
+          <div className="bg-white dark:bg-[#121614] rounded-3xl p-3 sm:p-4 border-2 border-slate-200 dark:border-[#222925] focus-within:border-[#0B3B2C] dark:focus-within:border-[#10B981] focus-within:ring-4 focus-within:ring-[#0B3B2C]/15 dark:focus-within:ring-[#10B981]/20 shadow-xl transition-all">
             {attachedFile && (
               <div className="mb-2 p-2 sm:p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2 text-xs text-emerald-900 dark:text-emerald-200 shadow-2xs">
                 <div className="flex items-center gap-2 truncate min-w-0">
@@ -1164,14 +1164,14 @@ export default function TeacherAiPage() {
                   }`}
                   title="Attach PDF"
                 >
-                  <Paperclip className="w-3.5 h-3.5 text-[#37C6A3] shrink-0" />
+                  <Paperclip className="w-3.5 h-3.5 text-[#DFC076] shrink-0" />
                   <span className="hidden sm:inline">Attach PDF</span>
                 </button>
 
                 <select
                   value={toolMode}
                   onChange={(e) => setToolMode(e.target.value as ToolMode)}
-                  className="h-8 px-1.5 sm:px-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-[#2A332E] bg-slate-50 dark:bg-[#1A1F1C] hover:bg-slate-100 dark:hover:bg-[#222925] text-[#0F172A] dark:text-white focus:outline-hidden focus:border-[#37C6A3] dark:focus:border-[#10B981] shrink-0 max-w-[100px] sm:max-w-none truncate"
+                  className="h-8 px-1.5 sm:px-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-[#2A332E] bg-slate-50 dark:bg-[#1A1F1C] hover:bg-slate-100 dark:hover:bg-[#222925] text-[#0F172A] dark:text-white focus:outline-hidden focus:border-[#0B3B2C] dark:focus:border-[#10B981] shrink-0 max-w-[100px] sm:max-w-none truncate"
                 >
                   <option value="auto">✨ Auto</option>
                   <option value="exam">📄 Exam</option>
@@ -1213,10 +1213,10 @@ export default function TeacherAiPage() {
                   type="button"
                   disabled={(!inputPrompt.trim() && !attachedFile) || isGenerating}
                   onClick={() => handleSubmitPrompt()}
-                  className="w-8 h-8 sm:w-9 sm:h-9 min-h-[32px] min-w-[32px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-[#37C6A3] border border-emerald-500/40 shadow-md flex items-center justify-center transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed group shrink-0"
+                  className="w-8 h-8 sm:w-9 sm:h-9 min-h-[32px] min-w-[32px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-[#DFC076] border border-emerald-500/40 shadow-md flex items-center justify-center transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed group shrink-0"
                   title="Send Prompt (Enter)"
                 >
-                  <ArrowUp className="w-4 h-4 text-[#37C6A3] group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUp className="w-4 h-4 text-[#DFC076] group-hover:-translate-y-0.5 transition-transform" />
                 </button>
               </div>
             </div>

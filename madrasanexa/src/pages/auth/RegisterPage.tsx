@@ -91,7 +91,7 @@ export default function RegisterPage() {
         {isSubmitted ? (
           /* Submission Confirmation Card */
           <div className="space-y-6 text-center py-4">
-            <div className="w-16 h-16 bg-[#37C6A3]/10 text-[#37C6A3] rounded-full flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 bg-[#0B3B2C]/10 text-[#0B3B2C] rounded-full flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <div className="space-y-2">
@@ -109,7 +109,7 @@ export default function RegisterPage() {
             </div>
             <Link
               to="/login"
-              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] active:scale-[0.99] transition shadow-sm hover:shadow cursor-pointer"
+              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#DFC076] hover:bg-[#C5A059] text-[#0B3B2C] active:scale-[0.99] transition shadow-sm hover:shadow cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Sign In</span>
@@ -296,7 +296,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] active:scale-[0.99] transition shadow-sm hover:shadow disabled:opacity-60 cursor-pointer"
+                className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#0B3B2C] hover:bg-[#07281D] text-white active:scale-[0.99] transition shadow-sm hover:shadow disabled:opacity-60 cursor-pointer"
               >
                 {isLoading ? (
                   <>

@@ -4,41 +4,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-app-bg: #F5F5F1;
+  --color-app-bg: #F7F6F1;
   --color-card-bg: #FFFFFF;
   --color-navy: #0F172A;
-  --color-mint: #85845C;
-  --color-mint-hover: #6B6A45;
-  --color-gold: #A5A477;
-  --color-secondary-text: #666666;
-  --color-app-border: #E5E5DF;
+  --color-mint: #0B3B2C;
+  --color-mint-hover: #07281D;
+  --color-gold: #C5A059;
+  --color-secondary-text: #64748B;
+  --color-app-border: #E5E0D5;
 
-  /* ACJU Olive & White Institutional Palette */
-  --color-olive-primary: #A5A477;
-  --color-olive-dark: #85845C;
-  --color-olive-deep: #504F34;
-  --color-soft-ivory: #F5F5F1;
-  --color-terracotta: #E56A45;
-  --color-charcoal: #252525;
-  --color-muted-text: #666666;
-  --color-soft-border: #E5E5DF;
+  /* Standardized Option 1 Institutional Palette: Deep Forest Green + Warm Gold + Crisp Neutrals */
+  --color-forest-primary: #0B3B2C;
+  --color-forest-hover: #07281D;
+  --color-forest-deep: #052017;
+  --color-gold-warm: #C5A059;
+  --color-gold-light: #DFC076;
+  --color-gold-hover: #B58D3D;
+  --color-olive-primary: #0B3B2C;
+  --color-olive-dark: #07281D;
+  --color-olive-deep: #052017;
+  --color-soft-ivory: #FAF8F3;
+  --color-terracotta: #C5A059;
+  --color-charcoal: #0F172A;
+  --color-muted-text: #64748B;
+  --color-soft-border: #E5E0D5;
 
   --font-serif: "Playfair Display", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
-  --bg-app: #F5F5F1;
+  --bg-app: #F7F6F1;
   --bg-card: #FFFFFF;
-  --text-navy: #252525;
-  --brand-olive: #A5A477;
-  --brand-olive-dark: #85845C;
-  --brand-olive-deep: #504F34;
-  --brand-ivory: #F5F5F1;
-  --brand-terracotta: #E56A45;
-  --brand-charcoal: #252525;
-  --text-secondary: #666666;
-  --border-subtle: #E5E5DF;
+  --text-navy: #0F172A;
+  --brand-forest: #0B3B2C;
+  --brand-forest-hover: #07281D;
+  --brand-forest-deep: #052017;
+  --brand-gold: #C5A059;
+  --brand-gold-light: #DFC076;
+  --brand-olive: #0B3B2C;
+  --brand-olive-dark: #07281D;
+  --brand-olive-deep: #052017;
+  --brand-ivory: #FAF8F3;
+  --brand-terracotta: #C5A059;
+  --brand-charcoal: #0F172A;
+  --text-secondary: #64748B;
+  --border-subtle: #E5E0D5;
 }
 
 html.dark {
@@ -679,11 +690,11 @@ html.dark body {
 
 /* Interactive Filter Pills (All Disciplines, Hifz, Aalim, etc.) */
 .glass-pill-active {
-  background: linear-gradient(135deg, #6B6A45 0%, #85845C 50%, #B58D3D 100%) !important;
+  background: linear-gradient(135deg, #0B3B2C 0%, #134E39 50%, #C5A059 100%) !important;
   color: #FFFFFF !important;
   border: 1px solid rgba(223, 192, 118, 0.75) !important;
   box-shadow: 
-    0 4px 14px rgba(107, 106, 69, 0.32),
+    0 4px 14px rgba(11, 59, 44, 0.32),
     0 0 15px rgba(197, 160, 89, 0.38) !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
@@ -692,7 +703,7 @@ html.dark body {
   background: rgba(255, 255, 255, 0.76) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-  color: #3D3929 !important;
+  color: #0F172A !important;
   border: 1px solid rgba(197, 160, 89, 0.30) !important;
   box-shadow: 
     0 2px 8px rgba(60, 50, 30, 0.04),
@@ -702,7 +713,7 @@ html.dark body {
 
 .glass-pill-inactive:hover {
   background: rgba(255, 255, 255, 0.96) !important;
-  color: #1F1B0E !important;
+  color: #0B3B2C !important;
   border-color: rgba(197, 160, 89, 0.60) !important;
   box-shadow: 
     0 4px 14px rgba(60, 50, 30, 0.08),
@@ -712,18 +723,18 @@ html.dark body {
 
 /* Admissions Luminous Glass Button */
 .glass-btn-admissions {
-  background: linear-gradient(135deg, #85845C 0%, #6B6A45 45%, #B58D3D 100%) !important;
+  background: linear-gradient(135deg, #0B3B2C 0%, #07281D 45%, #C5A059 100%) !important;
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.40) !important;
   box-shadow: 
-    0 6px 20px rgba(107, 106, 69, 0.35),
+    0 6px 20px rgba(11, 59, 44, 0.35),
     0 0 20px rgba(212, 175, 55, 0.45) !important;
   transition: all 250ms ease !important;
 }
 
 .glass-btn-admissions:hover {
   box-shadow: 
-    0 8px 26px rgba(107, 106, 69, 0.45),
+    0 8px 26px rgba(11, 59, 44, 0.45),
     0 0 28px rgba(212, 175, 55, 0.65) !important;
   transform: translateY(-1px);
 }
@@ -746,7 +757,7 @@ html.dark body {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: #A5A477;
+  background-color: #0B3B2C;
   background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l10 10-10 10-10-10L20 0zm0 20l10 10-10 10-10-10 10-10z' fill='%23FFFFFF' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
   background-repeat: repeat;
   transform-origin: bottom left;
@@ -785,8 +796,8 @@ html.dark body {
 
   .acju-card:hover,
   .public-card:hover {
-    border-color: #A5A477 !important;
-    box-shadow: 0 10px 28px -4px rgba(133, 132, 92, 0.22);
+    border-color: #0B3B2C !important;
+    box-shadow: 0 10px 28px -4px rgba(11, 59, 44, 0.22);
   }
 
   .acju-card:hover .acju-card-content {
@@ -817,7 +828,7 @@ html.dark body {
     border-color: rgba(255, 255, 255, 0.25) !important;
   }
 
-  /* PRESERVE the white circular icon badge and its Dark Olive (#85845C) icon */
+  /* PRESERVE the white circular icon badge and its Deep Forest Green (#0B3B2C) icon */
   .acju-icon-badge,
   .acju-card:hover .acju-icon-badge,
   .public-card:hover .acju-icon-badge,
@@ -825,8 +836,8 @@ html.dark body {
   .group:hover .acju-hover-br .acju-icon-badge,
   .acju-hover-br:hover .acju-icon-badge {
     background-color: #ffffff !important;
-    color: #85845C !important;
-    border-color: #E5E5DF !important;
+    color: #0B3B2C !important;
+    border-color: #E5E0D5 !important;
   }
 
   .acju-icon-badge svg,
@@ -835,48 +846,52 @@ html.dark body {
   .group:hover .acju-icon-badge svg,
   .group:hover .acju-hover-br .acju-icon-badge svg,
   .acju-hover-br:hover .acju-icon-badge svg {
-    color: #85845C !important;
-    stroke: #85845C !important;
+    color: #0B3B2C !important;
+    stroke: #0B3B2C !important;
   }
 }
 
 .acju-badge-icon {
   background-color: #ffffff;
-  color: #85845C;
+  color: #0B3B2C;
   box-shadow: 0 2px 8px rgba(37, 37, 37, 0.08);
 }
 
-.btn-olive-primary {
-  background-color: #85845C;
+.btn-olive-primary,
+.btn-forest-primary {
+  background-color: #0B3B2C;
   color: #ffffff;
   font-weight: 600;
   border-radius: 0.75rem;
   transition: background-color 200ms ease, box-shadow 200ms ease, transform 150ms ease;
-  box-shadow: 0 2px 6px rgba(133, 132, 92, 0.2);
+  box-shadow: 0 2px 6px rgba(11, 59, 44, 0.2);
 }
 
-.btn-olive-primary:hover {
-  background-color: #6B6A45;
-  box-shadow: 0 4px 14px rgba(133, 132, 92, 0.3);
+.btn-olive-primary:hover,
+.btn-forest-primary:hover {
+  background-color: #07281D;
+  box-shadow: 0 4px 14px rgba(11, 59, 44, 0.3);
 }
 
-.btn-olive-secondary {
+.btn-olive-secondary,
+.btn-forest-secondary {
   background-color: #ffffff;
-  color: #85845C;
-  border: 1px solid #A5A477;
+  color: #0B3B2C;
+  border: 1px solid #DFC076;
   font-weight: 600;
   border-radius: 0.75rem;
   transition: all 200ms ease;
 }
 
-.btn-olive-secondary:hover {
-  background-color: #85845C;
+.btn-olive-secondary:hover,
+.btn-forest-secondary:hover {
+  background-color: #0B3B2C;
   color: #ffffff;
-  border-color: #85845C;
+  border-color: #0B3B2C;
 }
 
 .acju-read-more {
-  color: #E56A45;
+  color: #C5A059;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -895,7 +910,7 @@ html.dark body {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: #A5A477;
+  background-color: #0B3B2C;
   background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l10 10-10 10-10-10L20 0zm0 20l10 10-10 10-10-10 10-10z' fill='%23FFFFFF' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
   background-repeat: repeat;
   transform-origin: bottom left;
@@ -914,9 +929,13 @@ html.dark body {
 }
 
 .public-btn-primary {
-  background-color: #85845C;
+  background-color: #0B3B2C;
   color: #ffffff;
   transition: background-color 200ms ease, box-shadow 200ms ease, transform 150ms ease;
+}
+
+.public-btn-primary:hover {
+  background-color: #07281D;
 }
 
 .public-btn-primary:hover {

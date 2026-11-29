@@ -305,8 +305,8 @@ export default function TimetablePage() {
         {/* 1. Header & Controls Card */}
         <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
-            <CalendarDays className="w-4 h-4" />
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
+            <CalendarDays className="w-4 h-4 text-[#C5A059]" />
             <span>Faculty Academic Roster</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -371,14 +371,14 @@ export default function TimetablePage() {
                 onClick={() => setSelectedDay(day)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'bg-[#0B3B2C] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#0B3B2C] hover:bg-[#FAF8F3]'
                 }`}
               >
                 <span>{day}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                    isSelected ? 'bg-[#37C6A3] text-[#0F172A]' : 'bg-slate-200 text-slate-700'
+                    isSelected ? 'bg-[#DFC076] text-[#0B3B2C]' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {count}

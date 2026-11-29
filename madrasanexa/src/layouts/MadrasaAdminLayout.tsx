@@ -116,7 +116,7 @@ export default function MadrasaAdminLayout() {
               className="h-8 w-8 rounded-lg object-contain bg-white border border-[#E7E9EE] shrink-0 p-0.5"
             />
           ) : (
-            <div className="h-8 w-8 rounded-lg bg-[#0F172A] text-[#37C6A3] font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+            <div className="h-8 w-8 rounded-lg bg-[#0B3B2C] text-[#DFC076] font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
               {madrasaInitials}
             </div>
           )}
@@ -167,7 +167,7 @@ export default function MadrasaAdminLayout() {
                   className="h-10 w-10 rounded-xl object-contain bg-white border border-[#E7E9EE] shrink-0 p-1 shadow-xs"
                 />
               ) : (
-                <div className="h-10 w-10 rounded-xl bg-[#0F172A] text-[#37C6A3] font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                <div className="h-10 w-10 rounded-xl bg-[#0B3B2C] text-[#DFC076] font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                   {madrasaInitials}
                 </div>
               )}
@@ -176,7 +176,7 @@ export default function MadrasaAdminLayout() {
                   {madrasaName}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#7C8A9A]">
-                  <Building2 className="w-3 h-3 text-[#37C6A3]" />
+                  <Building2 className="w-3 h-3 text-[#C5A059]" />
                   <span className="font-mono">{user?.madrasa?.code || 'WORKSPACE'}</span>
                 </div>
               </div>
@@ -211,8 +211,8 @@ export default function MadrasaAdminLayout() {
                     className={({ isActive }) =>
                       `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                         isActive
-                          ? 'bg-[#0F172A] text-white shadow-xs'
-                          : 'text-[#7C8A9A] hover:text-[#0F172A] hover:bg-[#F7F6F1]'
+                          ? 'bg-[#0B3B2C] text-white shadow-xs'
+                          : 'text-[#7C8A9A] hover:text-[#0B3B2C] hover:bg-[#FAF8F3] dark:hover:bg-[#1C222D] dark:hover:text-[#DFC076]'
                       }`
                     }
                   >
@@ -256,8 +256,8 @@ export default function MadrasaAdminLayout() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                         isActive
-                          ? 'bg-[#0F172A] text-white shadow-xs'
-                          : 'text-[#7C8A9A] hover:text-[#0F172A] hover:bg-[#F7F6F1]'
+                          ? 'bg-[#0B3B2C] text-white shadow-xs'
+                          : 'text-[#7C8A9A] hover:text-[#0B3B2C] hover:bg-[#FAF8F3] dark:hover:bg-[#1C222D] dark:hover:text-[#DFC076]'
                       }`
                     }
                   >
@@ -304,7 +304,7 @@ export default function MadrasaAdminLayout() {
                 className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F6F1] dark:hover:bg-[#1C222D] transition border border-transparent dark:border-[#242936] cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 overflow-hidden text-left">
-                  <div className="w-8 h-8 rounded-full bg-[#0F172A] dark:bg-[#242936] text-white dark:text-[#84CC16] border dark:border-white/10 flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#0B3B2C] dark:bg-[#134E39] text-[#DFC076] dark:text-[#DFC076] border border-[#DFC076]/30 flex items-center justify-center font-bold text-xs shrink-0">
                     {user?.name?.[0]?.toUpperCase() || 'A'}
                   </div>
                   <div className="overflow-hidden">
@@ -368,7 +368,7 @@ export default function MadrasaAdminLayout() {
                 <span>Expires in {daysRemaining} days</span>
               </div>
             )}
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#37C6A3]/15 text-[#0F172A] border border-[#37C6A3]/30 shrink-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#FAF8F3] dark:bg-[#1C222D] text-[#0B3B2C] dark:text-[#DFC076] border border-[#DFC076]/40 dark:border-[#DFC076]/30 shrink-0">
               MADRASA_ADMIN
             </span>
           </div>

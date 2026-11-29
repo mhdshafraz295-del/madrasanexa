@@ -124,7 +124,7 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               disabled={isSubmitting}
               placeholder="admin@madrasanexa.com"
-              className="w-full px-4 py-3 text-sm text-[#0F172A] bg-[#F7F6F1] border border-[#E7E9EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#37C6A3] focus:border-transparent focus:bg-white transition placeholder-[#7C8A9A]/60"
+              className="w-full px-4 py-3 text-sm text-[#0F172A] bg-[#F7F6F1] border border-[#E7E9EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] focus:border-transparent focus:bg-white transition placeholder-[#7C8A9A]/60"
             />
           </div>
 
@@ -147,7 +147,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isSubmitting}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-3 pr-11 text-sm text-[#0F172A] bg-[#F7F6F1] border border-[#E7E9EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#37C6A3] focus:border-transparent focus:bg-white transition placeholder-[#7C8A9A]/60"
+                className="w-full px-4 py-3 pr-11 text-sm text-[#0F172A] bg-[#F7F6F1] border border-[#E7E9EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] focus:border-transparent focus:bg-white transition placeholder-[#7C8A9A]/60"
               />
               <button
                 type="button"
@@ -164,11 +164,11 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 mt-2 flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] active:scale-[0.99] transition shadow-sm hover:shadow cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full h-12 mt-2 flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#DFC076] hover:bg-[#C5A059] text-[#0B3B2C] active:scale-[0.99] transition shadow-sm hover:shadow cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#0F172A]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#0B3B2C]" />
                 <span>Signing in...</span>
               </>
             ) : (

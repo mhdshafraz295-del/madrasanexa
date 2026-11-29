@@ -145,7 +145,7 @@ export default function SettingsPage() {
       {/* 1. Header Card */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
             <Settings className="w-4 h-4" />
             <span>Faculty Preferences & Security</span>
           </div>
@@ -195,7 +195,7 @@ export default function SettingsPage() {
           {/* Language Selection */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-              <Globe className="w-4 h-4 text-[#0D9488]" />
+              <Globe className="w-4 h-4 text-[#0B3B2C]" />
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Language & Localization
               </h2>
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                       name="language"
                       checked={selectedLanguage === lang.code}
                       onChange={() => setSelectedLanguage(lang.code as any)}
-                      className="text-[#0D9488] focus:ring-[#0D9488]"
+                      className="text-[#0B3B2C] focus:ring-[#0B3B2C]"
                     />
                     <div>
                       <div className="text-xs font-bold text-slate-900">{lang.label}</div>
@@ -228,7 +228,7 @@ export default function SettingsPage() {
                     </div>
                   </div>
                   {selectedLanguage === lang.code && (
-                    <span className="text-[10px] font-bold text-[#0D9488] bg-teal-100 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-[#0B3B2C] bg-teal-100 px-2 py-0.5 rounded-full">
                       Active
                     </span>
                   )}
@@ -240,7 +240,7 @@ export default function SettingsPage() {
           {/* Communication & Alert Preferences */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-              <Bell className="w-4 h-4 text-[#0D9488]" />
+              <Bell className="w-4 h-4 text-[#0B3B2C]" />
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Notification Channels
               </h2>
@@ -255,7 +255,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={emailNotifs}
                   onChange={(e) => setEmailNotifs(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-[#0D9488] rounded border-slate-300 focus:ring-[#0D9488]"
+                  className="w-4 h-4 mt-0.5 text-[#0B3B2C] rounded border-slate-300 focus:ring-[#0B3B2C]"
                 />
               </label>
 
@@ -268,7 +268,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={smsUrgent}
                   onChange={(e) => setSmsUrgent(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-[#0D9488] rounded border-slate-300 focus:ring-[#0D9488]"
+                  className="w-4 h-4 mt-0.5 text-[#0B3B2C] rounded border-slate-300 focus:ring-[#0B3B2C]"
                 />
               </label>
 
@@ -281,7 +281,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={studentAbsenceAlerts}
                   onChange={(e) => setStudentAbsenceAlerts(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-[#0D9488] rounded border-slate-300 focus:ring-[#0D9488]"
+                  className="w-4 h-4 mt-0.5 text-[#0B3B2C] rounded border-slate-300 focus:ring-[#0B3B2C]"
                 />
               </label>
 
@@ -294,7 +294,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={salaryNotifs}
                   onChange={(e) => setSalaryNotifs(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-[#0D9488] rounded border-slate-300 focus:ring-[#0D9488]"
+                  className="w-4 h-4 mt-0.5 text-[#0B3B2C] rounded border-slate-300 focus:ring-[#0B3B2C]"
                 />
               </label>
             </div>
@@ -304,7 +304,7 @@ export default function SettingsPage() {
                 type="button"
                 onClick={handleSaveSettings}
                 disabled={savingPrefs}
-                className="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
               >
                 {savingPrefs ? 'Saving Preferences...' : 'Save Preferences'}
               </button>
@@ -317,7 +317,7 @@ export default function SettingsPage() {
           {/* Password Change */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-              <Lock className="w-4 h-4 text-[#0D9488]" />
+              <Lock className="w-4 h-4 text-[#0B3B2C]" />
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Security & Password Update
               </h2>
@@ -360,7 +360,7 @@ export default function SettingsPage() {
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Enter current faculty password"
-                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                   <button
                     type="button"
@@ -382,7 +382,7 @@ export default function SettingsPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 8 characters with numbers"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -396,7 +396,7 @@ export default function SettingsPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -404,7 +404,7 @@ export default function SettingsPage() {
                 <button
                   type="submit"
                   disabled={updatingPassword}
-                  className="w-full py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
                 >
                   {updatingPassword ? 'Updating Password...' : 'Update Faculty Password'}
                 </button>
@@ -416,7 +416,7 @@ export default function SettingsPage() {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#0D9488]" />
+                <ShieldCheck className="w-4 h-4 text-[#0B3B2C]" />
                 <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                   Active Verified Sessions
                 </h2>

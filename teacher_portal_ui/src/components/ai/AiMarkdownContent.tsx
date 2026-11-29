@@ -281,7 +281,7 @@ export default function AiMarkdownContent({ content }: { content: string }) {
           key={`h3-ascii-${i}`}
           className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-white mt-3.5 mb-1 flex items-center gap-1.5"
         >
-          <span className="w-1.5 h-3.5 bg-[#37C6A3] dark:bg-[#10B981] rounded-full inline-block shrink-0" />
+          <span className="w-1.5 h-3.5 bg-[#0B3B2C] dark:bg-[#DFC076] rounded-full inline-block shrink-0" />
           <span>{renderInlineMarkdown(asciiHeadingMatch[1].trim())}</span>
         </h3>
       );
@@ -297,7 +297,7 @@ export default function AiMarkdownContent({ content }: { content: string }) {
           key={`h4-${i}`}
           className="text-xs font-bold text-slate-800 dark:text-emerald-400 mt-3 mb-1 flex items-center gap-1.5 uppercase tracking-wide"
         >
-          <span className="w-1.5 h-1.5 bg-[#37C6A3] dark:bg-[#10B981] rounded-full inline-block shrink-0" />
+          <span className="w-1.5 h-1.5 bg-[#0B3B2C] dark:bg-[#DFC076] rounded-full inline-block shrink-0" />
           <span>{renderInlineMarkdown(trimmed.slice(5))}</span>
         </h4>
       );
@@ -313,7 +313,7 @@ export default function AiMarkdownContent({ content }: { content: string }) {
           key={`h3-${i}`}
           className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-white mt-3.5 mb-1 flex items-center gap-1.5"
         >
-          <span className="w-1.5 h-3.5 bg-[#37C6A3] dark:bg-[#10B981] rounded-full inline-block shrink-0" />
+          <span className="w-1.5 h-3.5 bg-[#0B3B2C] dark:bg-[#DFC076] rounded-full inline-block shrink-0" />
           <span>{renderInlineMarkdown(trimmed.slice(4))}</span>
         </h3>
       );
@@ -342,7 +342,7 @@ export default function AiMarkdownContent({ content }: { content: string }) {
       elements.push(
         <h1
           key={`h1-${i}`}
-          className="text-base sm:text-lg font-black text-[#0F172A] dark:text-white border-b-2 border-[#37C6A3]/40 dark:border-[#10B981]/40 pb-1.5 mt-4 mb-2"
+          className="text-base sm:text-lg font-black text-[#0F172A] dark:text-white border-b-2 border-[#0B3B2C]/40 dark:border-[#DFC076]/40 pb-1.5 mt-4 mb-2"
         >
           {renderInlineMarkdown(trimmed.slice(2))}
         </h1>
@@ -357,7 +357,7 @@ export default function AiMarkdownContent({ content }: { content: string }) {
       elements.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-2.5 pl-3.5 py-2 border-l-3 border-[#37C6A3] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-r-xl text-xs sm:text-sm text-slate-800 dark:text-gray-200 italic leading-relaxed"
+          className="my-2.5 pl-3.5 py-2 border-l-3 border-[#0B3B2C] dark:border-[#DFC076] bg-emerald-50/70 dark:bg-emerald-950/30 rounded-r-xl text-xs sm:text-sm text-slate-800 dark:text-gray-200 italic leading-relaxed"
         >
           {renderInlineMarkdown(trimmed.replace(/^>\s*/, ''))}
         </blockquote>

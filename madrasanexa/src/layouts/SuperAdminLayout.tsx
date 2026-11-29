@@ -57,7 +57,7 @@ export default function SuperAdminLayout() {
       <header className="md:hidden bg-white border-b border-[#E7E9EE] px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm print:hidden">
         <div className="flex items-center gap-2.5">
           <img src={logoUrl} alt="MadrasaNexa" className="h-8 w-auto object-contain" />
-          <span className="text-xs font-bold uppercase tracking-wider bg-[#0F172A] text-white px-2 py-0.5 rounded">
+          <span className="text-xs font-bold uppercase tracking-wider bg-[#0B3B2C] text-[#DFC076] px-2 py-0.5 rounded">
             Super Admin
           </span>
         </div>
@@ -84,8 +84,8 @@ export default function SuperAdminLayout() {
             <img src={logoUrl} alt="MadrasaNexa" className="h-10 w-auto object-contain" />
             <div>
               <div className="text-sm font-bold tracking-tight text-[#0F172A]">MadrasaNexa</div>
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-[#37C6A3]">
-                <Shield className="w-3 h-3" />
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-[#C5A059]">
+                <Shield className="w-3 h-3 text-[#C5A059]" />
                 <span>Super Admin</span>
               </div>
             </div>
@@ -104,8 +104,8 @@ export default function SuperAdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                       isActive
-                        ? 'bg-[#0F172A] text-white shadow-sm'
-                        : 'text-[#7C8A9A] hover:text-[#0F172A] hover:bg-[#F7F6F1]'
+                        ? 'bg-[#0B3B2C] text-white shadow-sm'
+                        : 'text-[#7C8A9A] hover:text-[#0B3B2C] hover:bg-[#FAF8F3]'
                     }`
                   }
                 >
@@ -120,7 +120,7 @@ export default function SuperAdminLayout() {
         {/* User Session & Logout Footer */}
         <div className="p-4 border-t border-[#E7E9EE] bg-[#FAFAF8] space-y-3">
           <div className="p-2.5 rounded-xl bg-white border border-[#E7E9EE] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#0F172A]/10 text-[#0F172A] flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-full bg-[#0B3B2C]/10 text-[#0B3B2C] flex items-center justify-center font-bold text-xs">
               {user?.name?.charAt(0) || 'A'}
             </div>
             <div className="min-w-0 flex-1">
@@ -160,7 +160,7 @@ export default function SuperAdminLayout() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap justify-end">
             <PwaInstallButton variant="header" />
             <ThemeToggle />
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#0F172A] text-white shrink-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 shrink-0">
               SUPER_ADMIN
             </span>
           </div>

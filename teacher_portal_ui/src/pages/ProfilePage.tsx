@@ -460,7 +460,7 @@ export default function ProfilePage() {
       <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs max-w-3xl mx-auto text-center">
         {/* Top Centered Circular Profile Avatar with Floating Camera Upload Badge */}
         <div className="relative inline-block mx-auto">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0F172A] text-[#37C6A3] font-bold text-3xl flex items-center justify-center border-4 border-white ring-4 ring-emerald-500/20 shadow-md overflow-hidden shrink-0">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0B3B2C] text-[#DFC076] font-bold text-3xl flex items-center justify-center border-4 border-white ring-4 ring-emerald-500/20 shadow-md overflow-hidden shrink-0">
             {resolvedPhotoUrl && !photoError ? (
               <img
                 src={resolvedPhotoUrl}
@@ -477,7 +477,7 @@ export default function ProfilePage() {
             type="button"
             disabled={isUploadingPhoto}
             onClick={() => fileInputRef.current?.click()}
-            className="absolute bottom-0 right-0 p-2 rounded-full bg-[#0D9488] text-white hover:bg-[#0F766E] shadow-md border-2 border-white transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
+            className="absolute bottom-0 right-0 p-2 rounded-full bg-[#0B3B2C] text-white hover:bg-[#0F766E] shadow-md border-2 border-white transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
             title="Upload / Change Profile Photo"
           >
             {isUploadingPhoto ? (
@@ -531,9 +531,9 @@ export default function ProfilePage() {
                 setSearchParams({});
               }
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer shadow-xs min-h-[40px]"
+            className="px-5 py-2.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer shadow-xs min-h-[40px]"
           >
-            <User className="w-3.5 h-3.5 text-[#37C6A3]" />
+            <User className="w-3.5 h-3.5 text-[#DFC076]" />
             <span>{isEditing ? 'Close Profile Editor' : 'Edit Profile'}</span>
           </button>
           <button
@@ -542,7 +542,7 @@ export default function ProfilePage() {
             onClick={() => fileInputRef.current?.click()}
             className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs min-h-[40px]"
           >
-            <Camera className="w-3.5 h-3.5 text-[#0D9488]" />
+            <Camera className="w-3.5 h-3.5 text-[#0B3B2C]" />
             <span>{isUploadingPhoto ? 'Uploading...' : 'Change Photo'}</span>
           </button>
         </div>
@@ -572,7 +572,7 @@ export default function ProfilePage() {
           </div>
           <div className="w-full sm:w-44 bg-slate-200 rounded-full h-2 overflow-hidden shrink-0">
             <div
-              className="bg-[#0D9488] h-2 rounded-full transition-all duration-500"
+              className="bg-[#0B3B2C] h-2 rounded-full transition-all duration-500"
               style={{ width: `${profile.profileCompletionPercentage}%` }}
             />
           </div>
@@ -676,11 +676,11 @@ export default function ProfilePage() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 ${
                     isActive
-                      ? 'bg-[#0F172A] text-white shadow-xs'
+                      ? 'bg-[#0B3B2C] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#37C6A3]' : 'text-slate-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#DFC076]' : 'text-slate-400'}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -706,7 +706,7 @@ export default function ProfilePage() {
                 onClick={() => setDegreeModalOpen(true)}
                 className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
-                <Plus className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Plus className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Add Degree</span>
               </button>
             </div>
@@ -745,7 +745,7 @@ export default function ProfilePage() {
                 onClick={() => setSanadModalOpen(true)}
                 className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
-                <Plus className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Plus className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Add Sanad</span>
               </button>
             </div>
@@ -796,7 +796,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.fullName}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -809,7 +809,7 @@ export default function ProfilePage() {
                   dir="rtl"
                   value={profile.arabicName}
                   onChange={(e) => handleInputChange('arabicName', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-arabic text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-arabic text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -821,7 +821,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.nicPassport}
                   onChange={(e) => handleInputChange('nicPassport', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -833,7 +833,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.dateOfBirth}
                   onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -844,7 +844,7 @@ export default function ProfilePage() {
                 <select
                   value={profile.gender}
                   onChange={(e) => handleInputChange('gender', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488] bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] bg-white"
                 >
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -858,7 +858,7 @@ export default function ProfilePage() {
                 <select
                   value={profile.bloodGroup}
                   onChange={(e) => handleInputChange('bloodGroup', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488] bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] bg-white"
                 >
                   <option value="A+">A+</option>
                   <option value="A-">A-</option>
@@ -895,7 +895,7 @@ export default function ProfilePage() {
                   type="email"
                   value={profile.email}
                   onChange={(e) => handleInputChange('email', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -907,7 +907,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -919,7 +919,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.whatsapp}
                   onChange={(e) => handleInputChange('whatsapp', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
             </div>
@@ -937,7 +937,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profile.emergencyContact?.name || ''}
                     onChange={(e) => handleEmergencyChange('name', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
                 <div>
@@ -948,7 +948,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profile.emergencyContact?.relationship || ''}
                     onChange={(e) => handleEmergencyChange('relationship', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
                 <div>
@@ -959,7 +959,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profile.emergencyContact?.phone || ''}
                     onChange={(e) => handleEmergencyChange('phone', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
               </div>
@@ -988,7 +988,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.residentialAddress}
                   onChange={(e) => handleInputChange('residentialAddress', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1000,7 +1000,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.district}
                   onChange={(e) => handleInputChange('district', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1012,7 +1012,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.postalCode}
                   onChange={(e) => handleInputChange('postalCode', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1024,7 +1024,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profile.country}
                   onChange={(e) => handleInputChange('country', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
             </div>
@@ -1046,9 +1046,9 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setDegreeModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Plus className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Add Qualification</span>
               </button>
             </div>
@@ -1067,7 +1067,7 @@ export default function ProfilePage() {
                     className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start justify-between gap-4"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-teal-100 text-[#0D9488] flex items-center justify-center font-bold text-sm shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-teal-100 text-[#0B3B2C] flex items-center justify-center font-bold text-sm shrink-0">
                         <GraduationCap className="w-5 h-5" />
                       </div>
                       <div>
@@ -1116,9 +1116,9 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setSanadModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Plus className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Add Sanad / Ijazah</span>
               </button>
             </div>
@@ -1190,9 +1190,9 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setExpModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Plus className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Add Experience</span>
               </button>
             </div>
@@ -1213,7 +1213,7 @@ export default function ProfilePage() {
                     <div className="flex items-start justify-between">
                       <div>
                         <h3 className="text-xs font-bold text-slate-900">{te.role}</h3>
-                        <div className="text-xs text-[#0D9488] font-semibold mt-0.5">{te.institution}</div>
+                        <div className="text-xs text-[#0B3B2C] font-semibold mt-0.5">{te.institution}</div>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">
@@ -1254,9 +1254,9 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setUploadModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center gap-1.5 transition self-start sm:self-auto cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-[#37C6A3]" />
+                <Upload className="w-3.5 h-3.5 text-[#DFC076]" />
                 <span>Upload New Document</span>
               </button>
             </div>
@@ -1336,9 +1336,9 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Save className="w-4 h-4 text-[#37C6A3]" />
+              <Save className="w-4 h-4 text-[#DFC076]" />
               <span>{isSaving ? 'Saving Changes...' : 'Save Profile Changes'}</span>
             </button>
           </div>
@@ -1365,7 +1365,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Master in Arabic Pedagogy Sanad"
                   value={newDocTitle}
                   onChange={(e) => setNewDocTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1376,7 +1376,7 @@ export default function ProfilePage() {
                 <select
                   value={newDocCategory}
                   onChange={(e) => setNewDocCategory(e.target.value as any)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488] bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] bg-white"
                 >
                   <option value="Degree">Degree / Academic Diploma</option>
                   <option value="Ijazah">Sanad / Ijazah Certificate</option>
@@ -1405,7 +1405,7 @@ export default function ProfilePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#0D9488] hover:bg-[#0F766E] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl cursor-pointer"
                 >
                   Upload & Attach
                 </button>
@@ -1420,7 +1420,7 @@ export default function ProfilePage() {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <div className="flex items-center gap-2 mb-2">
-              <GraduationCap className="w-5 h-5 text-[#0D9488]" />
+              <GraduationCap className="w-5 h-5 text-[#0B3B2C]" />
               <h3 className="text-base font-bold text-slate-900">Add Academic Degree / Diploma</h3>
             </div>
             <p className="text-xs text-slate-600 mb-4">
@@ -1437,7 +1437,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Bachelor of Arts in Islamic Studies"
                   value={degreeForm.degree}
                   onChange={(e) => setDegreeForm({ ...degreeForm, degree: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1451,7 +1451,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Jamiah Naleemiah / University of Peradeniya"
                   value={degreeForm.institution}
                   onChange={(e) => setDegreeForm({ ...degreeForm, institution: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1465,7 +1465,7 @@ export default function ProfilePage() {
                     placeholder="e.g. 2023"
                     value={degreeForm.year}
                     onChange={(e) => setDegreeForm({ ...degreeForm, year: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
                 <div>
@@ -1477,7 +1477,7 @@ export default function ProfilePage() {
                     placeholder="e.g. First Class / Distinction"
                     value={degreeForm.gradeHonor}
                     onChange={(e) => setDegreeForm({ ...degreeForm, gradeHonor: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
               </div>
@@ -1492,7 +1492,7 @@ export default function ProfilePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#0D9488] hover:bg-[#0F766E] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl cursor-pointer"
                 >
                   Save Qualification
                 </button>
@@ -1524,7 +1524,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Sanad in Hafs 'an 'Asim (Shatibiyyah)"
                   value={sanadForm.title}
                   onChange={(e) => setSanadForm({ ...sanadForm, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1538,7 +1538,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Markaz al-Qira'at / Sheikh Abdullah"
                   value={sanadForm.issuingBody}
                   onChange={(e) => setSanadForm({ ...sanadForm, issuingBody: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1552,7 +1552,7 @@ export default function ProfilePage() {
                     placeholder="e.g. 2022"
                     value={sanadForm.year}
                     onChange={(e) => setSanadForm({ ...sanadForm, year: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
                 <div>
@@ -1564,7 +1564,7 @@ export default function ProfilePage() {
                     placeholder="e.g. IJZ-8821 (Optional)"
                     value={sanadForm.credentialId}
                     onChange={(e) => setSanadForm({ ...sanadForm, credentialId: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   />
                 </div>
               </div>
@@ -1579,7 +1579,7 @@ export default function ProfilePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#0D9488] hover:bg-[#0F766E] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl cursor-pointer"
                 >
                   Save Sanad
                 </button>
@@ -1611,7 +1611,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Senior Tajweed & Qira'at Lecturer"
                   value={expForm.role}
                   onChange={(e) => setExpForm({ ...expForm, role: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1625,7 +1625,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Madrasathul Falah Arabic College"
                   value={expForm.institution}
                   onChange={(e) => setExpForm({ ...expForm, institution: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1638,7 +1638,7 @@ export default function ProfilePage() {
                   placeholder="e.g. 2020 – 2024"
                   value={expForm.period}
                   onChange={(e) => setExpForm({ ...expForm, period: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1651,7 +1651,7 @@ export default function ProfilePage() {
                   placeholder="e.g. Supervised senior Hifz curriculum and taught Qira'at al-Sab'ah."
                   value={expForm.responsibilities}
                   onChange={(e) => setExpForm({ ...expForm, responsibilities: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 />
               </div>
 
@@ -1665,7 +1665,7 @@ export default function ProfilePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#0D9488] hover:bg-[#0F766E] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl cursor-pointer"
                 >
                   Save Experience
                 </button>

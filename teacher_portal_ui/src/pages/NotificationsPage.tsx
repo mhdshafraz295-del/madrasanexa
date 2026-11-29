@@ -104,7 +104,7 @@ export default function NotificationsPage() {
       {/* 1. Header & Actions Card */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
             <Megaphone className="w-4 h-4" />
             <span>Faculty Notices & Broadcasts</span>
           </div>
@@ -121,7 +121,7 @@ export default function NotificationsPage() {
             onClick={handleMarkAllAsRead}
             className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition self-start md:self-auto cursor-pointer"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0B3B2C]" />
             <span>Mark All as Read</span>
           </button>
         )}
@@ -149,14 +149,14 @@ export default function NotificationsPage() {
                 onClick={() => setCategoryFilter(filter)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-[#0F172A] text-white shadow-xs'
+                    ? 'bg-[#0B3B2C] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
                 <span>{filter === 'All' ? 'All Notices' : filter}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                    isSelected ? 'bg-[#37C6A3] text-[#0F172A]' : 'bg-slate-200 text-slate-700'
+                    isSelected ? 'bg-[#DFC076] text-[#0B3B2C]' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {count}
@@ -209,7 +209,7 @@ export default function NotificationsPage() {
                       isUrgent
                         ? 'bg-rose-500 animate-pulse'
                         : !notif.isRead
-                        ? 'bg-[#0D9488]'
+                        ? 'bg-[#0B3B2C]'
                         : 'bg-transparent'
                     }`}
                   />
@@ -235,7 +235,7 @@ export default function NotificationsPage() {
                       <span className="text-[11px] text-slate-400">• By {notif.sender || 'Administration'}</span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-slate-900 hover:text-[#0D9488] transition">
+                    <h3 className="text-sm font-bold text-slate-900 hover:text-[#0B3B2C] transition">
                       {notif.title}
                     </h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
@@ -283,7 +283,7 @@ export default function NotificationsPage() {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B3B2C]">
                 {selectedNotif.category} Notice
               </span>
               <button
@@ -309,7 +309,7 @@ export default function NotificationsPage() {
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => setSelectedNotif(null)}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#0F172A] hover:bg-slate-800 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl"
               >
                 Done Reading
               </button>

@@ -119,7 +119,7 @@ export default function ClassesSubjectsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search class, subject, or section..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488] bg-slate-50/50 focus:bg-white"
+            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C] bg-slate-50/50 focus:bg-white"
           />
         </div>
       </div>
@@ -132,15 +132,15 @@ export default function ClassesSubjectsPage() {
             onClick={() => setActiveTabFilter('All')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
               activeTabFilter === 'All'
-                ? 'bg-[#0F172A] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#0B3B2C] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#0B3B2C] hover:bg-[#FAF8F3]'
             }`}
           >
             <span>All Assigned Classes</span>
             <span
               className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                 activeTabFilter === 'All'
-                  ? 'bg-[#37C6A3] text-[#0F172A]'
+                  ? 'bg-[#DFC076] text-[#0B3B2C]'
                   : 'bg-slate-200 text-slate-700'
               }`}
             >
@@ -161,15 +161,15 @@ export default function ClassesSubjectsPage() {
                 onClick={() => setActiveTabFilter(section)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'bg-[#0B3B2C] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#0B3B2C] hover:bg-[#FAF8F3]'
                 }`}
               >
                 <span>{section}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                     isSelected
-                      ? 'bg-[#37C6A3] text-[#0F172A]'
+                      ? 'bg-[#DFC076] text-[#0B3B2C]'
                       : 'bg-slate-200 text-slate-700'
                   }`}
                 >
@@ -202,7 +202,7 @@ export default function ClassesSubjectsPage() {
             return (
               <div
                 key={cls.id}
-                className="bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-500/50 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#DFC076]/60 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
               >
                 <div>
                   {/* Top Badges */}
@@ -212,8 +212,8 @@ export default function ClassesSubjectsPage() {
                     </span>
 
                     {hasAttendance ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0B3B2C] shrink-0" />
                         <span>{cls.attendanceRate}% Attendance</span>
                       </span>
                     ) : (
@@ -227,17 +227,17 @@ export default function ClassesSubjectsPage() {
                   {/* Class Name & Subject */}
                   <div className="space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-lg font-bold text-slate-900 tracking-tight group-hover:text-emerald-900 transition-colors">
+                      <h2 className="text-lg font-bold text-slate-900 tracking-tight group-hover:text-[#0B3B2C] transition-colors">
                         {cls.name}
                       </h2>
                       {sectionName && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50/80 text-emerald-800 border border-emerald-200/60 shrink-0">
-                          <Sparkles className="w-3 h-3 text-[#0D9488]" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 shrink-0">
+                          <Sparkles className="w-3 h-3 text-[#C5A059]" />
                           <span>{sectionName}</span>
                         </span>
                       )}
                     </div>
-                    <div className="text-sm font-bold text-[#0D9488]">
+                    <div className="text-sm font-bold text-[#0B3B2C]">
                       {cls.subjectTaught}
                     </div>
                   </div>
@@ -245,7 +245,7 @@ export default function ClassesSubjectsPage() {
                   {/* Clean Metadata Rows */}
                   <div className="mt-4 pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-6 h-6 rounded-lg bg-emerald-50 flex items-center justify-center text-[#0D9488] shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#FAF8F3] flex items-center justify-center text-[#0B3B2C] shrink-0 border border-[#DFC076]/20">
                         <Users className="w-3.5 h-3.5" />
                       </div>
                       <span className="leading-none">
@@ -254,7 +254,7 @@ export default function ClassesSubjectsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <div className="w-6 h-6 rounded-lg bg-teal-50 flex items-center justify-center text-[#0D9488] shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#FAF8F3] flex items-center justify-center text-[#0B3B2C] shrink-0 border border-[#DFC076]/20">
                         <MapPin className="w-3.5 h-3.5" />
                       </div>
                       <span className="leading-none truncate text-slate-700">
@@ -278,9 +278,9 @@ export default function ClassesSubjectsPage() {
                   <button
                     type="button"
                     onClick={() => handleSelectClass(cls)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#37C6A3]" />
+                    <Users className="w-3.5 h-3.5 text-[#DFC076]" />
                     <span>View Student Roster</span>
                   </button>
                 </div>

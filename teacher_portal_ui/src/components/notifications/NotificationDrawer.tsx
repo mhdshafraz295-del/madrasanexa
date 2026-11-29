@@ -164,7 +164,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
           <div className="p-4 sm:p-5 border-b border-[#E7E9EE] bg-[#FAFAFA]">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[#37C6A3]/15 text-[#0F172A] rounded-xl border border-[#37C6A3]/30">
+                <div className="p-2 bg-[#FAF8F3] text-[#0B3B2C] rounded-xl border border-[#DFC076]/40">
                   <Megaphone className="w-5 h-5 text-[#0F172A]" />
                 </div>
                 <div>
@@ -244,7 +244,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
           <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F7F6F1]">
             {loading ? (
               <div className="py-16 text-center">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#37C6A3] mb-2" />
+                <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#DFC076] mb-2" />
                 <p className="text-xs text-slate-500">Checking for notices...</p>
               </div>
             ) : filteredList.length === 0 ? (
@@ -335,7 +335,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                     {/* Expand toggle & sender */}
                     <div className="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-400">
                       <span>From: <strong className="text-slate-600">{item.sender}</strong></span>
-                      <div className="flex items-center gap-1 text-[#37C6A3] font-semibold">
+                      <div className="flex items-center gap-1 text-[#DFC076] font-semibold">
                         <span>{isExpanded ? 'Less' : 'More'}</span>
                         {isExpanded ? (
                           <ChevronUp className="w-3.5 h-3.5" />
@@ -360,7 +360,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 onClose();
                 navigate('/notifications');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0B3B2C] hover:bg-[#07281D] text-white rounded-xl text-xs font-semibold transition-colors"
             >
               <span>Full Notifications Center</span>
               <ExternalLink className="w-3.5 h-3.5" />

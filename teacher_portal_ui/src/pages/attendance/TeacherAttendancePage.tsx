@@ -321,7 +321,7 @@ export default function TeacherAttendancePage() {
       {/* 1. Page Header */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 min-w-0">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
             <QrCode className="w-4 h-4 shrink-0" />
             <span className="truncate">Teacher Attendance Verification</span>
           </div>
@@ -336,7 +336,7 @@ export default function TeacherAttendancePage() {
         {/* Current Colombo Time Display */}
         <div className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-left md:text-right shrink-0">
           <div className="text-xs font-mono font-bold text-slate-900 flex items-center md:justify-end gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#0D9488]" />
+            <Clock className="w-3.5 h-3.5 text-[#0B3B2C]" />
             <span>
               {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </span>
@@ -378,7 +378,7 @@ export default function TeacherAttendancePage() {
       {/* 2. Permanent Classroom QR Architectural Banner */}
       <div className="bg-gradient-to-r from-teal-50 via-slate-50 to-emerald-50 border border-teal-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="w-9 h-9 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+          <div className="w-9 h-9 rounded-xl bg-[#0B3B2C] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
             <Building2 className="w-5 h-5" />
           </div>
           <div className="text-xs text-slate-700 leading-relaxed min-w-0">
@@ -408,7 +408,7 @@ export default function TeacherAttendancePage() {
           <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
             <div className="flex flex-wrap items-center justify-between pb-3.5 border-b border-slate-100 mb-3.5 gap-2 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <QrCode className="w-4 h-4 text-[#0D9488] shrink-0" />
+                <QrCode className="w-4 h-4 text-[#0B3B2C] shrink-0" />
                 <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider truncate">
                   Classroom Plaque Scanner
                 </h2>
@@ -458,9 +458,9 @@ export default function TeacherAttendancePage() {
               <button
                 type="button"
                 onClick={() => setManualModalOpen(true)}
-                className="text-xs font-semibold text-slate-600 hover:text-[#0D9488] hover:underline transition flex items-center gap-1.5 cursor-pointer"
+                className="text-xs font-semibold text-slate-600 hover:text-[#0B3B2C] hover:underline transition flex items-center gap-1.5 cursor-pointer"
               >
-                <Keyboard className="w-3.5 h-3.5 text-[#0D9488]" />
+                <Keyboard className="w-3.5 h-3.5 text-[#0B3B2C]" />
                 <span>Camera hardware issue? Enter Plaque Code Manually &rarr;</span>
               </button>
 
@@ -473,13 +473,13 @@ export default function TeacherAttendancePage() {
             <div className="mt-4 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-2">
               <div className="flex items-center justify-between pr-2">
                 <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <HelpCircle className="w-3.5 h-3.5 text-[#0B3B2C]" />
                   <span>Prototype Evaluator State Simulator</span>
                 </span>
                 {scanState !== 'idle' && (
                   <button
                     onClick={() => setScanState('idle')}
-                    className="text-xs font-bold text-[#0D9488] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#0B3B2C] hover:underline cursor-pointer"
                   >
                     Reset
                   </button>
@@ -543,7 +543,7 @@ export default function TeacherAttendancePage() {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs min-w-0">
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
               <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#0D9488]" />
+                <Calendar className="w-4 h-4 text-[#0B3B2C]" />
                 <span>Today&apos;s Lecture Schedule</span>
               </span>
               <span className="text-xs text-slate-500 font-medium">
@@ -571,7 +571,7 @@ export default function TeacherAttendancePage() {
                         onClick={() => setSelectedSlotId(slot.id || slot.scheduleId)}
                         className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer border ${
                           isSelected
-                            ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-sm'
+                            ? 'bg-[#0B3B2C] text-white border-[#0D9488] shadow-sm'
                             : isEnded
                             ? 'bg-slate-50 hover:bg-slate-100 text-slate-500 border-slate-200'
                             : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
@@ -610,7 +610,7 @@ export default function TeacherAttendancePage() {
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Allocated Venue:</span>
-                    <span className="font-bold text-[#0D9488]">{assignedRoom.name} ({assignedRoom.code})</span>
+                    <span className="font-bold text-[#0B3B2C]">{assignedRoom.name} ({assignedRoom.code})</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Timetable Window:</span>
@@ -665,7 +665,7 @@ export default function TeacherAttendancePage() {
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-[#0D9488]" />
+            <FileCheck className="w-4 h-4 text-[#0B3B2C]" />
             <h3 className="text-sm font-bold text-slate-900">
               My Recent Attendance Logs
             </h3>
@@ -733,7 +733,7 @@ export default function TeacherAttendancePage() {
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Keyboard className="w-5 h-5 text-[#0D9488]" />
+                <Keyboard className="w-5 h-5 text-[#0B3B2C]" />
                 <h3 className="text-sm font-bold text-slate-900">
                   Manual Classroom Plaque Fallback
                 </h3>
@@ -757,7 +757,7 @@ export default function TeacherAttendancePage() {
                   value={manualRoomToken}
                   onChange={(e) => setManualRoomToken(e.target.value)}
                   placeholder={`e.g. ${assignedRoom.code} or ${assignedRoom.qrPayload}`}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                   autoFocus
                 />
               </div>
@@ -769,7 +769,7 @@ export default function TeacherAttendancePage() {
                 <select
                   value={manualReason}
                   onChange={(e) => setManualReason(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
                 >
                   <option value="Camera Hardware Fault on Faculty Device">Camera Hardware Fault on Faculty Device</option>
                   <option value="Physical Acrylic Plaque Damaged or Scratched">Physical Acrylic Plaque Damaged or Scratched</option>
@@ -789,7 +789,7 @@ export default function TeacherAttendancePage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="flex-1 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? 'Verifying...' : 'Submit Override'}
                 </button>

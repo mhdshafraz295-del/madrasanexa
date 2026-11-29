@@ -84,7 +84,7 @@ export default function DashboardPage() {
   if (isLoading && !data) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#10B981]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#0B3B2C]" />
         <p className="text-xs text-[#718096]">Loading institutional workspace analytics...</p>
       </div>
     );
@@ -169,8 +169,8 @@ export default function DashboardPage() {
                   onClick={() => setRange(opt.id)}
                   className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap ${
                     range === opt.id
-                      ? 'bg-[#111827] dark:bg-[#84CC16] text-white dark:text-[#0B0D11] font-bold shadow-xs'
-                      : 'text-[#718096] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-[#F9FAFB] hover:bg-[#F8F7F3] dark:hover:bg-[#1C222D]'
+                      ? 'bg-[#0B3B2C] dark:bg-[#DFC076] text-white dark:text-[#0B0D11] font-bold shadow-xs'
+                      : 'text-[#718096] dark:text-[#9CA3AF] hover:text-[#0B3B2C] dark:hover:text-[#F9FAFB] hover:bg-[#FAF8F3] dark:hover:bg-[#1C222D]'
                   }`}
                 >
                   {opt.label}
@@ -180,7 +180,7 @@ export default function DashboardPage() {
             <button
               onClick={() => fetchDashboard(range)}
               disabled={isLoading}
-              className="p-2 bg-white dark:bg-[#141820] border border-[#E2E8F0] dark:border-[#242936] hover:bg-[#F8F7F3] dark:hover:bg-[#1C222D] text-[#718096] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-[#F9FAFB] rounded-xl transition shadow-xs cursor-pointer"
+              className="p-2 bg-white dark:bg-[#141820] border border-[#E2E8F0] dark:border-[#242936] hover:bg-[#FAF8F3] dark:hover:bg-[#1C222D] text-[#718096] dark:text-[#9CA3AF] hover:text-[#0B3B2C] dark:hover:text-[#F9FAFB] rounded-xl transition shadow-xs cursor-pointer"
               title="Refresh dashboard data"
             >
               <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -196,8 +196,8 @@ export default function DashboardPage() {
       <div className="md:flex-1 md:overflow-y-auto space-y-6 md:pr-2 pb-6">
         {/* Expiring Soon Banner */}
       {subscription.isExpiringSoon && (
-        <div className="bg-[#FFD978]/25 border border-[#FFD978]/80 rounded-2xl p-4 sm:p-5 flex flex-wrap items-start gap-4 shadow-xs">
-          <div className="p-2.5 rounded-xl bg-[#FFD978]/60 text-amber-950 shrink-0 mt-0.5">
+        <div className="bg-[#FAF8F3] border border-[#DFC076]/40 rounded-2xl p-4 sm:p-5 flex flex-wrap items-start gap-4 shadow-xs">
+          <div className="p-2.5 rounded-xl bg-[#DFC076]/30 text-amber-950 shrink-0 mt-0.5">
             <Clock className="w-5 h-5 text-amber-900" />
           </div>
           <div className="flex-1 min-w-0 space-y-1">
@@ -205,7 +205,7 @@ export default function DashboardPage() {
               <h3 className="text-sm font-bold text-[#111827]">
                 Subscription Expiring Soon
               </h3>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FFD978] text-amber-950 uppercase tracking-wide">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#DFC076] text-[#0B3B2C] uppercase tracking-wide">
                 {subscription.daysRemaining} {subscription.daysRemaining === 1 ? 'day' : 'days'} left
               </span>
             </div>
@@ -215,7 +215,7 @@ export default function DashboardPage() {
           </div>
           <Link
             to="/madrasa-admin/subscription"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#111827] text-white rounded-xl text-xs font-semibold shrink-0 hover:bg-[#111827]/90 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0B3B2C] text-white rounded-xl text-xs font-semibold shrink-0 hover:bg-[#07281D] transition"
           >
             <span>View Subscription</span>
             <ArrowRight className="w-3 h-3" />

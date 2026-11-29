@@ -169,7 +169,7 @@ export default function AttendanceHistoryPage() {
       {/* 1. Page Header */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0B3B2C] uppercase tracking-wider mb-1">
             <History className="w-4 h-4" />
             <span>Attendance Archives & Audit</span>
           </div>
@@ -247,7 +247,7 @@ export default function AttendanceHistoryPage() {
       <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-            <Filter className="w-3.5 h-3.5 text-[#0D9488]" />
+            <Filter className="w-3.5 h-3.5 text-[#0B3B2C]" />
             <span>Filter Archive Sessions</span>
           </span>
           {(datePreset !== 'All' || classFilter !== 'All' || subjectFilter !== 'All' || searchQuery) && (
@@ -258,7 +258,7 @@ export default function AttendanceHistoryPage() {
                 setSubjectFilter('All');
                 setSearchQuery('');
               }}
-              className="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#0B3B2C] hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -272,7 +272,7 @@ export default function AttendanceHistoryPage() {
             <select
               value={datePreset}
               onChange={(e) => setDatePreset(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
             >
               <option value="All">All Historical Dates</option>
               <option value="Today">Today (16 Nov 2026)</option>
@@ -288,7 +288,7 @@ export default function AttendanceHistoryPage() {
             <select
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
             >
               <option value="All">All Classes</option>
               {assignedClasses.map((c) => (
@@ -303,7 +303,7 @@ export default function AttendanceHistoryPage() {
             <select
               value={subjectFilter}
               onChange={(e) => setSubjectFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
             >
               <option value="All">All Subjects</option>
               <option value="Hifz">Hifz & Muraja’ah</option>
@@ -323,7 +323,7 @@ export default function AttendanceHistoryPage() {
                 placeholder="Code, room, or topic..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3B2C]"
               />
             </div>
           </div>
@@ -375,7 +375,7 @@ export default function AttendanceHistoryPage() {
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="font-semibold text-slate-900">{sess.className}</div>
-                      <div className="text-[11px] text-[#0D9488] font-medium">{sess.subject}</div>
+                      <div className="text-[11px] text-[#0B3B2C] font-medium">{sess.subject}</div>
                     </td>
                     <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">
                       <div>{sess.roomName}</div>
@@ -393,7 +393,7 @@ export default function AttendanceHistoryPage() {
                         {sess.excusedCount > 0 && `${sess.excusedCount} Excused`}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-[#0D9488] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-bold text-[#0B3B2C] whitespace-nowrap">
                       {sess.attendanceRate}%
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -433,7 +433,7 @@ export default function AttendanceHistoryPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B3B2C]">
                   Archived Session Audit Record
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -459,7 +459,7 @@ export default function AttendanceHistoryPage() {
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 block">Attendance Rate</span>
-                <span className="font-bold text-[#0D9488]">{selectedSessionDetail.attendanceRate}%</span>
+                <span className="font-bold text-[#0B3B2C]">{selectedSessionDetail.attendanceRate}%</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 block">Present / Enrolled</span>
@@ -531,7 +531,7 @@ export default function AttendanceHistoryPage() {
               </span>
               <button
                 onClick={() => setSelectedSessionDetail(null)}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#0F172A] hover:bg-slate-800 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#0B3B2C] hover:bg-[#07281D] rounded-xl"
               >
                 Close Audit View
               </button>

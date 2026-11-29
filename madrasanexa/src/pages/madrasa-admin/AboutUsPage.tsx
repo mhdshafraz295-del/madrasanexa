@@ -65,7 +65,7 @@ export default function MadrasaAdminAboutUsPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-bold text-[#0F172A]">About MadrasaNexa</h1>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#37C6A3]/10 text-[#0F766E] border border-[#37C6A3]/20 uppercase tracking-wider">
+            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 uppercase tracking-wider">
               Global Platform
             </span>
           </div>
@@ -122,17 +122,17 @@ export default function MadrasaAdminAboutUsPage() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E7E9EE] bg-[#F7F6F1] hover:bg-[#E7E9EE] text-xs font-semibold text-[#0F172A] transition cursor-pointer"
             title="Refresh latest published content"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#37C6A3]' : 'text-[#7C8A9A]'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#0B3B2C]' : 'text-[#7C8A9A]'}`} />
             <span>Refresh</span>
           </button>
           <Link
             to="/about-us"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white text-xs font-bold transition shadow-xs cursor-pointer"
           >
             <span>View Public Page</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#37C6A3]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#DFC076]" />
           </Link>
         </div>
       </div>
@@ -140,7 +140,7 @@ export default function MadrasaAdminAboutUsPage() {
       {/* Main Content Area */}
       {loading ? (
         <div className="bg-white rounded-2xl border border-[#E7E9EE] p-16 flex flex-col items-center justify-center space-y-3 shadow-xs">
-          <Loader2 className="w-8 h-8 animate-spin text-[#37C6A3]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#0B3B2C]" />
           <p className="text-xs font-semibold text-[#7C8A9A]">Loading MadrasaNexa platform overview...</p>
         </div>
       ) : error ? (
@@ -150,7 +150,7 @@ export default function MadrasaAdminAboutUsPage() {
           <p className="text-xs text-[#7C8A9A] max-w-md mx-auto">{error}</p>
           <button
             onClick={() => fetchData(lang)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E293B] transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0B3B2C] text-white text-xs font-bold hover:bg-[#07281D] transition cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Try Again</span>

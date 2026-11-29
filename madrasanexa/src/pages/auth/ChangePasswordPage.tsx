@@ -228,7 +228,7 @@ export default function ChangePasswordPage() {
             <button
               type="submit"
               disabled={isLoading || !isFormValid}
-              className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] active:scale-[0.99] transition shadow-sm hover:shadow disabled:opacity-50 cursor-pointer"
+              className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-[#0B3B2C] hover:bg-[#07281D] text-white active:scale-[0.99] transition shadow-sm hover:shadow disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? (
                 <>

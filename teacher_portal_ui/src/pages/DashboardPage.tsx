@@ -120,7 +120,7 @@ export default function DashboardPage() {
       {/* 1. Welcome & Faculty Identity Header */}
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 min-w-0 flex-1">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#111827] text-[#10B981] font-bold text-xl flex items-center justify-center border-2 border-emerald-500/20 ring-4 ring-emerald-500/10 shadow-xs shrink-0 overflow-hidden">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0B3B2C] text-[#DFC076] font-bold text-xl flex items-center justify-center border-2 border-[#DFC076]/40 ring-4 ring-[#DFC076]/10 shadow-xs shrink-0 overflow-hidden">
             {resolvedPhotoUrl && !photoError ? (
               <img
                 src={resolvedPhotoUrl}
@@ -134,7 +134,7 @@ export default function DashboardPage() {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F7F2] text-[#10B981] border border-[#10B981]/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40">
                 ● Faculty Status: {profile.status}
               </span>
               <span className="text-xs text-[#718096] font-mono">
@@ -144,7 +144,7 @@ export default function DashboardPage() {
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#111827] tracking-tight min-w-0 break-words">
               Assalamu Alaikum, {profile.fullName}
             </h1>
-            <p className="text-sm font-arabic text-[#10B981] font-semibold mt-0.5">
+            <p className="text-sm font-arabic text-[#C5A059] font-semibold mt-0.5">
               {profile.arabicName || 'أستاذ معتمد لدى المنظومة'}
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-[#718096] mt-2">
@@ -162,8 +162,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Quick Date Card for Mobile/Tablet */}
-        <div className="lg:hidden p-3 bg-[#F8F7F3] rounded-xl border border-[#E2E8F0] text-xs min-w-0 text-center sm:text-left">
-          <div className="font-bold text-[#10B981] font-arabic truncate">
+        <div className="lg:hidden p-3 bg-[#FAF8F3] rounded-xl border border-[#E2E8F0] text-xs min-w-0 text-center sm:text-left">
+          <div className="font-bold text-[#0B3B2C] font-arabic truncate">
             {(profile as any).madrasa?.name || 'MadrasaNexa'}
           </div>
           <div className="text-[#718096] text-[11px] mt-0.5 min-w-0 break-words">
@@ -175,23 +175,23 @@ export default function DashboardPage() {
         <div className="flex flex-col sm:flex-row lg:flex-row flex-wrap items-stretch sm:items-center gap-2 shrink-0 w-full sm:w-auto">
           <NavLink
             to="/timetable"
-            className="px-4 py-2 rounded-xl bg-[#111827] hover:bg-black text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
+            className="px-4 py-2 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#10B981]" />
+            <Calendar className="w-3.5 h-3.5 text-[#DFC076]" />
             <span>View Full Timetable</span>
           </NavLink>
           <NavLink
             to="/classes"
-            className="px-4 py-2 rounded-xl bg-white hover:bg-[#F8F7F3] border border-[#E2E8F0] text-[#111827] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
+            className="px-4 py-2 rounded-xl bg-white hover:bg-[#FAF8F3] border border-[#E2E8F0] text-[#111827] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
           >
             <Users className="w-3.5 h-3.5 text-[#718096]" />
             <span>Manage Classes</span>
           </NavLink>
           <NavLink
             to="/profile?edit=true"
-            className="px-4 py-2 rounded-xl bg-white hover:bg-[#F8F7F3] border border-[#E2E8F0] text-[#111827] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
+            className="px-4 py-2 rounded-xl bg-white hover:bg-[#FAF8F3] border border-[#E2E8F0] text-[#111827] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-xs min-h-[40px] w-full sm:w-auto"
           >
-            <User className="w-3.5 h-3.5 text-[#10B981]" />
+            <User className="w-3.5 h-3.5 text-[#0B3B2C]" />
             <span>Edit Profile</span>
           </NavLink>
         </div>
@@ -209,15 +209,15 @@ export default function DashboardPage() {
           </button>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-6">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#10B981] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <Sparkles className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-xl bg-[#0B3B2C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Sparkles className="w-5 h-5 text-[#DFC076]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-[#111827] uppercase tracking-wide">
                     Profile Completion: {profile.profileCompletionPercentage ?? (dashboardData?.teacher as any)?.profileCompletionPercentage ?? 85}%
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40">
                     Optional
                   </span>
                 </div>
@@ -227,7 +227,7 @@ export default function DashboardPage() {
                 {/* Progress Bar */}
                 <div className="w-full sm:w-72 bg-[#E2E8F0] rounded-full h-2 mt-2.5 overflow-hidden">
                   <div
-                    className="bg-[#10B981] h-2 rounded-full transition-all duration-500"
+                    className="bg-[#0B3B2C] h-2 rounded-full transition-all duration-500"
                     style={{ width: `${profile.profileCompletionPercentage ?? (dashboardData?.teacher as any)?.profileCompletionPercentage ?? 85}%` }}
                   />
                 </div>
@@ -243,7 +243,7 @@ export default function DashboardPage() {
               </button>
               <NavLink
                 to="/profile?edit=true"
-                className="px-3.5 py-1.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold transition shadow-xs min-h-[36px] flex items-center"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white text-xs font-bold transition shadow-xs min-h-[36px] flex items-center"
               >
                 Complete Profile
               </NavLink>
@@ -270,7 +270,7 @@ export default function DashboardPage() {
               Active Cohorts
             </span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#E6F7F2] text-[#10B981] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 flex items-center justify-center shrink-0">
             <BookOpen className="w-6 h-6" />
           </div>
         </div>
@@ -284,11 +284,11 @@ export default function DashboardPage() {
             <div className="text-2xl font-black text-[#111827] mt-1">
               {stats.totalStudents}
             </div>
-            <span className="text-[11px] text-[#10B981] font-semibold mt-0.5 block">
+            <span className="text-[11px] text-[#0B3B2C] font-semibold mt-0.5 block">
               Across Assigned Classes
             </span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
           </div>
         </div>
@@ -302,12 +302,12 @@ export default function DashboardPage() {
             <div className="text-2xl font-black text-[#111827] mt-1">
               {stats.averageAttendanceRate}%
             </div>
-            <span className="text-[11px] text-[#10B981] font-semibold mt-0.5 flex items-center gap-1">
-              <TrendingUp className="w-3 h-3" />
+            <span className="text-[11px] text-[#0B3B2C] font-semibold mt-0.5 flex items-center gap-1">
+              <TrendingUp className="w-3 h-3 text-[#C5A059]" />
               Institutional Standard
             </span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#E6F7F2] text-[#10B981] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6" />
           </div>
         </div>
@@ -325,7 +325,7 @@ export default function DashboardPage() {
               Active Schedules
             </span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40 flex items-center justify-center shrink-0">
             <Clock className="w-6 h-6" />
           </div>
         </div>
@@ -338,7 +338,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
             <div>
               <h2 className="text-base font-bold text-[#111827] tracking-tight flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#10B981]" />
+                <Calendar className="w-4 h-4 text-[#C5A059]" />
                 <span>Today's Teaching Schedule</span>
               </h2>
               <p className="text-xs text-[#718096] mt-0.5">
@@ -347,7 +347,7 @@ export default function DashboardPage() {
             </div>
             <NavLink
               to="/timetable"
-              className="text-xs font-semibold text-[#10B981] hover:text-[#059669] flex items-center gap-1"
+              className="text-xs font-semibold text-[#0B3B2C] hover:text-[#07281D] flex items-center gap-1"
             >
               <span>Full Week</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -369,20 +369,20 @@ export default function DashboardPage() {
                     key={item.id}
                     className={`p-4 rounded-xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       isOngoing
-                        ? 'bg-[#E6F7F2]/60 border-[#10B981] ring-1 ring-[#10B981]/30'
+                        ? 'bg-[#FAF8F3] border-[#DFC076] ring-1 ring-[#DFC076]/40'
                         : isCompleted
                         ? 'bg-[#F8F7F3] border-[#E2E8F0] opacity-80'
-                        : 'bg-white border-[#E2E8F0] hover:border-[#10B981]/50'
+                        : 'bg-white border-[#E2E8F0] hover:border-[#DFC076]/60'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                           isOngoing
-                            ? 'bg-[#10B981] text-white animate-pulse'
+                            ? 'bg-[#0B3B2C] text-[#DFC076] animate-pulse shadow-xs'
                             : isCompleted
                             ? 'bg-[#E2E8F0] text-[#718096]'
-                            : 'bg-[#F8F7F3] text-[#111827] border border-[#E2E8F0]'
+                            : 'bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40'
                         }`}
                       >
                         P{item.period}
@@ -395,16 +395,16 @@ export default function DashboardPage() {
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                               isOngoing
-                                ? 'bg-[#E6F7F2] text-[#10B981] border border-[#10B981]/30'
+                                ? 'bg-[#0B3B2C] text-white border border-[#0B3B2C]'
                                 : isCompleted
                                 ? 'bg-[#E2E8F0] text-[#718096]'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200'
+                                : 'bg-[#FAF8F3] text-[#0B3B2C] border border-[#DFC076]/40'
                             }`}
                           >
                             {item.status}
                           </span>
                         </div>
-                        <div className="text-xs font-semibold text-[#10B981] mt-0.5">
+                        <div className="text-xs font-semibold text-[#0B3B2C] mt-0.5">
                           {item.subject}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#718096] mt-1">
@@ -426,10 +426,10 @@ export default function DashboardPage() {
                         onClick={() => navigate('/attendance/students')}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer min-h-[36px] ${
                           isOngoing
-                            ? 'bg-[#10B981] hover:bg-[#059669] text-white shadow-xs'
+                            ? 'bg-[#0B3B2C] hover:bg-[#07281D] text-white shadow-xs'
                             : isCompleted
-                            ? 'bg-[#F8F7F3] hover:bg-[#E2E8F0] text-[#111827] border border-[#E2E8F0]'
-                            : 'bg-[#F8F7F3] hover:bg-[#E2E8F0] text-[#111827] border border-[#E2E8F0]'
+                            ? 'bg-[#FAF8F3] hover:bg-[#E2E8F0] text-[#0B3B2C] border border-[#E2E8F0]'
+                            : 'bg-[#FAF8F3] hover:bg-[#E2E8F0] text-[#0B3B2C] border border-[#E2E8F0]'
                         }`}
                       >
                         {isCompleted ? 'Review Attendance' : 'Take Attendance'}

@@ -15,23 +15,41 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   const [installing, setInstalling] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [guideHighlighted, setGuideHighlighted] = useState(false);
+  const [helperStatus, setHelperStatus] = useState<string | null>(null);
 
   // Strictly render nothing if already running in standalone window or dismissed for this page view
   if (!canInstall || isDismissed) {
     if (!installedSuccess) return null;
   }
 
-  const handleInstall = async () => {
+  const handleInstall = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (installing) return;
+
     setInstalling(true);
-    setShowGuide(false);
+    setHelperStatus(null);
+
     try {
       const result = await promptInstall();
       if (result === 'accepted') {
         setInstalledSuccess(true);
+        setShowGuide(false);
         setTimeout(() => setInstalledSuccess(false), 3500);
-      } else if (result === 'manual_instructions') {
+      } else if (result === 'dismissed') {
+        setHelperStatus('Installation cancelled. You can install anytime.');
+        setTimeout(() => setHelperStatus(null), 4000);
+      } else {
+        // 'manual_instructions' - native prompt not captured yet or browser address bar install
         setShowGuide(true);
+        setGuideHighlighted(true);
+        setTimeout(() => setGuideHighlighted(false), 2500);
       }
+    } catch (err) {
+      console.warn('[PwaInstallToast] Install error:', err);
+      setShowGuide(true);
+      setGuideHighlighted(true);
     } finally {
       setInstalling(false);
     }
@@ -81,10 +99,29 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
             {appDescription}
           </p>
 
+          {/* Interactive/Highlighted Guidance Box */}
           {showGuide && (
-            <div className="mb-3 p-2 bg-[#FAF8F3] dark:bg-[#141820] rounded-xl border border-[#DFC076]/40 text-[11px] text-[#0B3B2C] dark:text-[#DFC076] flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
-              <span>Click ⊕ in address bar or menu (⋮) → &quot;Install App&quot;</span>
+            <div
+              className={`mb-3 p-2.5 rounded-xl border text-xs transition-all duration-300 ${
+                guideHighlighted
+                  ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-400 dark:border-amber-500 text-amber-900 dark:text-amber-200 ring-2 ring-amber-400/50 shadow-md scale-[1.01]'
+                  : 'bg-[#FAF8F3] dark:bg-[#141820] border-[#DFC076]/50 text-[#0B3B2C] dark:text-[#DFC076]'
+              }`}
+            >
+              <div className="flex items-start gap-2">
+                <Info className="w-4 h-4 shrink-0 text-[#C5A059] mt-0.5" />
+                <div className="leading-snug">
+                  <span className="font-bold block mb-0.5">Browser Install Action:</span>
+                  <span>Click the <strong>Install (⊕)</strong> icon in your browser address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Status Message */}
+          {helperStatus && !showGuide && (
+            <div className="mb-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              {helperStatus}
             </div>
           )}
 
@@ -96,7 +133,9 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#0B3B2C] hover:bg-[#07281D] active:scale-98 transition shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#DFC076]" />
-              <span>{installing ? 'Opening...' : 'Install App'}</span>
+              <span>
+                {installing ? 'Opening...' : showGuide ? 'Follow Steps Above' : 'Install App'}
+              </span>
             </button>
 
             <button

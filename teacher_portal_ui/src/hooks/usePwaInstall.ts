@@ -92,16 +92,21 @@ export function usePwaInstall() {
   const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'manual_instructions'> => {
     if (deferredPrompt) {
       try {
-        await deferredPrompt.prompt();
-        const choiceResult = await deferredPrompt.userChoice;
-        if (choiceResult.outcome === 'accepted') {
-          deferredPrompt = null;
-          notifyListeners();
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        notifyListeners();
+
+        await promptEvent.prompt();
+        const choiceResult = await promptEvent.userChoice;
+        if (choiceResult && choiceResult.outcome === 'accepted') {
           return 'accepted';
         }
         return 'dismissed';
       } catch (err) {
         console.warn('[PWA] Prompt installation error:', err);
+        deferredPrompt = null;
+        notifyListeners();
+        return 'manual_instructions';
       }
     }
     return 'manual_instructions';

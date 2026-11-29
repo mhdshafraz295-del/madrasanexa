@@ -24,6 +24,7 @@ export const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
   const handleInstallClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (installing) return;
     setInstalling(true);
     setShowGuide(false);
     try {
@@ -35,6 +36,9 @@ export const PwaInstallButton: React.FC<PwaInstallButtonProps> = ({
         setShowGuide(true);
         setTimeout(() => setShowGuide(false), 7000);
       }
+    } catch (err) {
+      console.warn('[PwaInstallButton] Install error:', err);
+      setShowGuide(true);
     } finally {
       setInstalling(false);
     }

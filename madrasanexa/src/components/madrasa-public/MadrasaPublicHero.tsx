@@ -65,12 +65,19 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
         />
       </div>
 
-      {/* Luminous Scrim Overlay: stronger on left/text zone, smooth roll-off towards architecture highlights */}
+      {/* Deep Forest Green Directional Scrim Overlay: rich institutional forest green gradient across hero surface */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0B3B2C]/90 via-[#0B3B2C]/65 to-[#0B3B2C]/50 sm:bg-gradient-to-r sm:from-[#0B3B2C]/92 sm:via-[#0B3B2C]/75 sm:via-55% sm:to-[#0B3B2C]/25 sm:to-90% pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#0B3B2C]/92 via-[#0B3B2C]/80 to-[#0B3B2C]/60 sm:bg-gradient-to-r sm:from-[#0B3B2C]/95 sm:via-[#0B3B2C]/82 sm:via-55% sm:to-[#0B3B2C]/45 sm:to-95% pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Subtle Warm Gold Radial Ambient Glow */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-70"
         style={{
           backgroundImage: `radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.15) 0%, transparent 60%)`,
         }}
+        aria-hidden="true"
       />
 
       {/* Subtle Geometric Diamond Pattern Texture Blend (Low opacity to keep image sharp) */}

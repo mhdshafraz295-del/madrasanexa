@@ -353,11 +353,11 @@ export const MadrasaAdmissionsPage: React.FC = () => {
           style={{ backgroundImage: `url(${effectiveHeroImage})` }}
         />
 
-        {/* Luminous Scrim Overlay: unobtrusive, keeps mosque architecture clear while ensuring readable white text */}
+        {/* Deep Forest Green Scrim Overlay: rich institutional tone with clear architecture and high text contrast */}
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 65%), linear-gradient(to bottom, rgba(11, 59, 44, 0.55) 0%, rgba(11, 59, 44, 0.72) 100%)`,
+            backgroundImage: `radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 65%), linear-gradient(to bottom, rgba(11, 59, 44, 0.68) 0%, rgba(11, 59, 44, 0.82) 100%)`,
           }}
         />
 

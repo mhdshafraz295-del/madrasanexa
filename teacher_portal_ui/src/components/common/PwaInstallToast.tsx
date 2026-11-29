@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Download, X, CheckCircle2, Info } from 'lucide-react';
+import { Download, X, CheckCircle2 } from 'lucide-react';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 
 interface PwaInstallToastProps {
@@ -14,13 +14,11 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   const { canInstall, isDismissed, justInstalled, dismissToast, promptInstall } = usePwaInstall();
   const [installing, setInstalling] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
-  const [showGuide, setShowGuide] = useState(false);
   const [helperStatus, setHelperStatus] = useState<string | null>(null);
 
   // If install completed via prompt or browser action, show success feedback
   useEffect(() => {
     if (!justInstalled || isDismissed) return;
-    setShowGuide(false);
     setInstalledSuccess(true);
     const timer = setTimeout(() => setInstalledSuccess(false), 3500);
     return () => clearTimeout(timer);
@@ -38,21 +36,15 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
 
     setInstalling(true);
     setHelperStatus(null);
-    setShowGuide(false);
 
     try {
       const result = await promptInstall();
       if (result === 'accepted') {
         setInstalledSuccess(true);
-        setShowGuide(false);
         setTimeout(() => setInstalledSuccess(false), 3500);
       } else if (result === 'dismissed') {
         setHelperStatus('Installation cancelled.');
         setTimeout(() => setHelperStatus(null), 3000);
-      } else {
-        // Only if browser did not fire beforeinstallprompt: show non-blocking guide that auto-dismisses
-        setShowGuide(true);
-        setTimeout(() => setShowGuide(false), 6000);
       }
     } catch (err) {
       console.warn('[PwaInstallToast] Install error:', err);
@@ -105,30 +97,8 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
             {appDescription}
           </p>
 
-          {/* Browser Address Bar / Menu Instructions Box (Non-blocking with close button) */}
-          {showGuide && (
-            <div className="mb-3 p-2.5 rounded-xl border border-[#DFC076]/50 bg-[#FAF8F3] dark:bg-[#141820] text-xs text-[#0B3B2C] dark:text-[#DFC076] relative animate-in fade-in">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2">
-                  <Info className="w-4 h-4 shrink-0 text-[#C5A059] mt-0.5" />
-                  <div className="leading-snug">
-                    <span className="font-bold block mb-0.5">Install via Browser:</span>
-                    <span>Click the <strong>Install (⊕)</strong> icon in your address bar, or open menu <strong>(⋮) → &quot;Install App&quot;</strong>.</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowGuide(false)}
-                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-0.5"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
-
           {/* Status Feedback */}
-          {helperStatus && !showGuide && (
+          {helperStatus && (
             <div className="mb-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
               {helperStatus}
             </div>

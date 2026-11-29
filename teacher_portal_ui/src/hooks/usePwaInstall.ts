@@ -9,7 +9,9 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
+// Global cached reference to capture beforeinstallprompt regardless of mount timing
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
+let isDismissedGlobal = false;
 const listeners = new Set<() => void>();
 
 const notifyListeners = () => {
@@ -18,6 +20,15 @@ const notifyListeners = () => {
       listener();
     } catch {}
   });
+};
+
+const checkStandalone = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as any).standalone === true ||
+    document.referrer.includes('android-app://')
+  );
 };
 
 if (typeof window !== 'undefined') {
@@ -31,34 +42,43 @@ if (typeof window !== 'undefined') {
     deferredPrompt = null;
     notifyListeners();
   });
-}
 
-export function usePwaInstall() {
-  const isRunningStandalone = useCallback(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true ||
-      document.referrer.includes('android-app://')
-    );
-  }, []);
+  // Re-check standalone & installable status dynamically on tab focus & visibility change
+  window.addEventListener('focus', () => {
+    notifyListeners();
+  });
 
-  const [isInstalled, setIsInstalled] = useState<boolean>(isRunningStandalone());
-  const [canInstall, setCanInstall] = useState<boolean>(!isRunningStandalone() && deferredPrompt !== null);
-  const [isDismissed, setIsDismissed] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      return sessionStorage.getItem('mnx_teacher_pwa_dismissed') === 'true';
-    } catch {
-      return false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      notifyListeners();
     }
   });
 
+  try {
+    const mediaQuery = window.matchMedia('(display-mode: standalone)');
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', () => {
+        notifyListeners();
+      });
+    } else if ((mediaQuery as any).addListener) {
+      (mediaQuery as any).addListener(() => {
+        notifyListeners();
+      });
+    }
+  } catch {}
+}
+
+export function usePwaInstall() {
+  const [isStandalone, setIsStandalone] = useState<boolean>(checkStandalone());
+  const [hasPrompt, setHasPrompt] = useState<boolean>(deferredPrompt !== null);
+  const [isDismissed, setIsDismissed] = useState<boolean>(isDismissedGlobal);
+
   useEffect(() => {
     const updateState = () => {
-      const standalone = isRunningStandalone();
-      setIsInstalled(standalone);
-      setCanInstall(!standalone && deferredPrompt !== null);
+      const standalone = checkStandalone();
+      setIsStandalone(standalone);
+      setHasPrompt(deferredPrompt !== null);
+      setIsDismissed(isDismissedGlobal);
     };
 
     listeners.add(updateState);
@@ -67,40 +87,37 @@ export function usePwaInstall() {
     return () => {
       listeners.delete(updateState);
     };
-  }, [isRunningStandalone]);
+  }, []);
 
-  const promptInstall = async (): Promise<boolean> => {
-    if (!deferredPrompt) {
-      return false;
-    }
-
-    try {
-      await deferredPrompt.prompt();
-      const choiceResult = await deferredPrompt.userChoice;
-      if (choiceResult.outcome === 'accepted') {
-        deferredPrompt = null;
-        setCanInstall(false);
-        setIsInstalled(true);
-        notifyListeners();
-        return true;
+  const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'manual_instructions'> => {
+    if (deferredPrompt) {
+      try {
+        await deferredPrompt.prompt();
+        const choiceResult = await deferredPrompt.userChoice;
+        if (choiceResult.outcome === 'accepted') {
+          deferredPrompt = null;
+          notifyListeners();
+          return 'accepted';
+        }
+        return 'dismissed';
+      } catch (err) {
+        console.warn('[PWA] Prompt installation error:', err);
       }
-      return false;
-    } catch (err) {
-      console.warn('[PWA] Prompt installation error:', err);
-      return false;
     }
+    return 'manual_instructions';
   };
 
   const dismissToast = useCallback(() => {
+    isDismissedGlobal = true;
     setIsDismissed(true);
-    try {
-      sessionStorage.setItem('mnx_teacher_pwa_dismissed', 'true');
-    } catch {}
+    notifyListeners();
   }, []);
 
   return {
-    canInstall,
-    isInstalled,
+    canInstall: !isStandalone,
+    isStandalone,
+    isInstalled: isStandalone,
+    hasPrompt,
     isDismissed,
     dismissToast,
     promptInstall,

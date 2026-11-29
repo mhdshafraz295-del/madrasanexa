@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, X, CheckCircle2 } from 'lucide-react';
+import { Download, X, CheckCircle2, Info } from 'lucide-react';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 
 interface PwaInstallToastProps {
@@ -14,19 +14,23 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
   const { canInstall, isDismissed, dismissToast, promptInstall } = usePwaInstall();
   const [installing, setInstalling] = useState(false);
   const [installedSuccess, setInstalledSuccess] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
 
-  // Strictly render nothing if not installable or dismissed by the user
+  // Strictly render nothing if already running in standalone window or dismissed for this page view
   if (!canInstall || isDismissed) {
     if (!installedSuccess) return null;
   }
 
   const handleInstall = async () => {
     setInstalling(true);
+    setShowGuide(false);
     try {
-      const success = await promptInstall();
-      if (success) {
+      const result = await promptInstall();
+      if (result === 'accepted') {
         setInstalledSuccess(true);
         setTimeout(() => setInstalledSuccess(false), 3500);
+      } else if (result === 'manual_instructions') {
+        setShowGuide(true);
       }
     } finally {
       setInstalling(false);
@@ -77,6 +81,13 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
             {appDescription}
           </p>
 
+          {showGuide && (
+            <div className="mb-3 p-2 bg-[#FAF8F3] dark:bg-[#141820] rounded-xl border border-[#DFC076]/40 text-[11px] text-[#0B3B2C] dark:text-[#DFC076] flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
+              <span>Click ⊕ in address bar or menu (⋮) → &quot;Install App&quot;</span>
+            </div>
+          )}
+
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -85,7 +96,7 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#0B3B2C] hover:bg-[#07281D] active:scale-98 transition shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#DFC076]" />
-              <span>{installing ? 'Installing...' : 'Install App'}</span>
+              <span>{installing ? 'Opening...' : 'Install App'}</span>
             </button>
 
             <button
@@ -98,12 +109,12 @@ export const PwaInstallToast: React.FC<PwaInstallToastProps> = ({
           </div>
         </div>
 
-        {/* Close Button */}
+        {/* Close button */}
         <button
           type="button"
           onClick={dismissToast}
-          className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer"
-          aria-label="Dismiss installation prompt"
+          aria-label="Dismiss install prompt"
+          className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg transition shrink-0 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>

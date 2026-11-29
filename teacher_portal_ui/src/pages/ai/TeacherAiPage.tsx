@@ -726,20 +726,20 @@ export default function TeacherAiPage() {
         `}</style>
 
         {/* Hero with Ambient Islamic Geometric Animation */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FAF8F3] via-[#FFFFFF] to-[#F5EFE6] dark:from-[#141A17] dark:via-[#1A221E] dark:to-[#121614] text-[#0B3B2C] dark:text-white p-6 sm:p-10 border border-[#E5E0D5] dark:border-[#242936] shadow-[0_10px_30px_rgba(11,59,44,0.06)] dark:shadow-xl transition-colors">
-          {/* Breathing Emerald & Gold Glow Orbs */}
-          <div className="absolute -top-20 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#DFC076]/15 dark:bg-[#FAF8F3]/10 blur-3xl pointer-events-none animate-hero-pulse" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0A0F1D] text-white p-6 sm:p-10 border border-slate-800 shadow-xl">
+          {/* Breathing Emerald Glow Orbs */}
+          <div className="absolute -top-20 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#FAF8F3] blur-3xl pointer-events-none animate-hero-pulse" />
           <div
-            className="absolute top-1/2 right-20 w-56 h-56 rounded-full bg-emerald-500/10 dark:bg-teal-500/10 blur-2xl pointer-events-none animate-hero-pulse"
+            className="absolute top-1/2 right-20 w-56 h-56 rounded-full bg-teal-500/10 blur-2xl pointer-events-none animate-hero-pulse"
             style={{ animationDelay: '3s' }}
           />
 
           {/* Ambient Rotating Islamic 8-Point Geometric Star Emblem */}
-          <div className="absolute -right-12 sm:right-4 top-1/2 -translate-y-1/2 pointer-events-none select-none opacity-25 sm:opacity-35 transition-opacity">
+          <div className="absolute -right-12 sm:right-4 top-1/2 -translate-y-1/2 pointer-events-none select-none opacity-20 sm:opacity-35 transition-opacity">
             <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
               {/* Outer Reverse Rotating Dashed Halo Ring */}
               <div className="absolute inset-0 flex items-center justify-center animate-hero-reverse">
-                <svg viewBox="0 0 240 240" className="w-full h-full text-[#C5A059]/50 dark:text-[#DFC076]/50 stroke-current fill-none">
+                <svg viewBox="0 0 240 240" className="w-full h-full text-[#DFC076]/50 stroke-current fill-none">
                   <circle cx="120" cy="120" r="112" strokeWidth="1" strokeDasharray="6 8" />
                   <circle cx="120" cy="120" r="100" strokeWidth="0.8" strokeDasharray="3 5" opacity="0.6" />
                 </svg>
@@ -747,7 +747,7 @@ export default function TeacherAiPage() {
 
               {/* Primary Rotating Islamic 8-Point Geometric Star */}
               <div className="absolute inset-4 sm:inset-6 flex items-center justify-center animate-hero-spin">
-                <svg viewBox="0 0 200 200" className="w-full h-full text-[#C5A059] dark:text-[#DFC076] stroke-current fill-none">
+                <svg viewBox="0 0 200 200" className="w-full h-full text-[#DFC076] stroke-current fill-none">
                   <circle cx="100" cy="100" r="90" strokeWidth="1.2" opacity="0.35" />
                   <rect x="35" y="35" width="130" height="130" rx="3" strokeWidth="1.6" opacity="0.5" />
                   <rect
@@ -762,25 +762,25 @@ export default function TeacherAiPage() {
                   />
                   <circle cx="100" cy="100" r="34" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.5" />
                   <circle cx="100" cy="100" r="18" strokeWidth="1.5" opacity="0.65" />
-                  <circle cx="100" cy="100" r="5" fill="#C5A059" opacity="0.85" />
+                  <circle cx="100" cy="100" r="5" fill="#37C6A3" opacity="0.85" />
                 </svg>
               </div>
 
               {/* Floating Twinkle Sparkle Particles */}
               <span
-                className="absolute top-6 left-12 text-[#C5A059] dark:text-[#DFC076] text-sm animate-sparkle"
+                className="absolute top-6 left-12 text-[#DFC076] text-sm animate-sparkle"
                 style={{ animationDelay: '0s' }}
               >
                 ✦
               </span>
               <span
-                className="absolute bottom-8 right-8 text-emerald-600 dark:text-emerald-300 text-xs animate-sparkle"
+                className="absolute bottom-8 right-8 text-emerald-300 text-xs animate-sparkle"
                 style={{ animationDelay: '1.6s' }}
               >
                 ✧
               </span>
               <span
-                className="absolute top-1/2 right-4 text-[#C5A059] dark:text-[#DFC076] text-base animate-sparkle"
+                className="absolute top-1/2 right-4 text-[#DFC076] text-base animate-sparkle"
                 style={{ animationDelay: '2.8s' }}
               >
                 ✦
@@ -792,22 +792,22 @@ export default function TeacherAiPage() {
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="w-full md:max-w-xl lg:max-w-2xl flex-1">
               {/* Shimmer Sweep Badge */}
-              <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#1E2522] border border-[#DFC076]/60 dark:border-[#DFC076]/40 text-[#0B3B2C] dark:text-[#DFC076] text-xs font-semibold mb-4 shadow-2xs">
-                <span className="absolute inset-0 -translate-x-full animate-badge-shimmer bg-gradient-to-r from-transparent via-[#DFC076]/20 to-transparent pointer-events-none" />
-                <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#C5A059] dark:text-[#DFC076] relative z-10" />
-                <span className="relative z-10 font-bold text-[#0B3B2C] dark:text-[#DFC076]">MadrasaNexa Ustadh Smart AI</span>
-                <span className="text-[#DFC076]/60 dark:text-slate-400 relative z-10">|</span>
-                <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300 relative z-10 font-medium">
-                  <Lock className="w-3 h-3 text-[#C5A059] dark:text-amber-400" />
+              <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#DFC076]/40 text-[#DFC076] text-xs font-semibold mb-4 shadow-xs">
+                <span className="absolute inset-0 -translate-x-full animate-badge-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+                <Sparkles className="w-3.5 h-3.5 shrink-0 relative z-10" />
+                <span className="relative z-10">MadrasaNexa Ustadh Smart AI</span>
+                <span className="text-slate-400 relative z-10">|</span>
+                <span className="flex items-center gap-1 text-slate-300 relative z-10">
+                  <Lock className="w-3 h-3 text-amber-400" />
                   Locked Preview
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B3B2C] dark:text-white leading-tight">
-                Your Islamic Teaching & Exam Preparation <span className="text-[#C5A059] dark:text-[#DFC076]">Copilot</span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Your Islamic Teaching & Exam Preparation <span className="text-[#DFC076]">Copilot</span>
               </h1>
 
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                 Generate tailored exam papers, structured 30-minute lesson plans, and authentic Arabic/Tamil translations
                 specifically aligned with your Madrasa's curriculum.
               </p>
@@ -815,11 +815,11 @@ export default function TeacherAiPage() {
               {/* Institutional Notice inside Hero */}
               <div
                 id="teacher-ai-notice"
-                className="mt-5 p-4 rounded-2xl bg-[#FFFBEB] dark:bg-amber-950/30 border border-[#FDE68A] dark:border-amber-700/40 text-[#92400E] dark:text-amber-200 text-xs sm:text-sm flex items-start gap-3 shadow-2xs leading-relaxed"
+                className="mt-5 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-start gap-3 shadow-xs leading-relaxed"
               >
-                <Lock className="w-4 h-4 text-[#D97706] dark:text-amber-400 shrink-0 mt-0.5" />
+                <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#78350F] dark:text-amber-100">Subscription Required for Your Madrasa:</span> AI Assistant is activated
+                  <span className="font-bold">Subscription Required for Your Madrasa:</span> AI Assistant is activated
                   at the institutional level. Please contact your Madrasa Administrator to activate the subscription
                   from the Admin Dashboard. All Ustadhs receive instant full access upon Super Admin approval.
                 </div>
@@ -827,7 +827,7 @@ export default function TeacherAiPage() {
             </div>
 
             {/* 3D AI Robot Mascot (Waving): Centered & Cleanly Stacked Below on Mobile, On Right on Desktop */}
-            <div className="shrink-0 w-28 sm:w-32 md:w-36 lg:w-40 mt-4 md:mt-0 mx-auto md:mx-0 flex justify-center items-center pointer-events-none select-none drop-shadow-md">
+            <div className="shrink-0 w-28 sm:w-32 md:w-36 lg:w-40 mt-4 md:mt-0 mx-auto md:mx-0 flex justify-center items-center pointer-events-none select-none drop-shadow-2xl">
               <AiRobotMascot variant="wave" className="w-full h-auto" />
             </div>
           </div>

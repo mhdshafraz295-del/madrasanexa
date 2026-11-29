@@ -320,7 +320,7 @@ export default function AiShowcaseLocked({
       )}
 
       {/* Hero Showcase Header with Ambient Islamic Geometric Animation */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FAF8F3] via-[#FFFFFF] to-[#F5EFE6] dark:from-[#141A17] dark:via-[#1A221E] dark:to-[#121614] text-[#0B3B2C] dark:text-white p-6 sm:p-10 border border-[#E5E0D5] dark:border-[#242936] shadow-[0_10px_30px_rgba(11,59,44,0.06)] dark:shadow-xl transition-colors">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0A0F1D] text-white p-6 sm:p-10 border border-slate-800 shadow-xl">
         {/* Breathing Emerald Glow Orbs */}
         <div className="absolute -top-20 -right-20 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#37C6A3]/15 blur-3xl pointer-events-none animate-hero-pulse" />
         <div
@@ -337,7 +337,7 @@ export default function AiShowcaseLocked({
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
             {/* Outer Reverse Rotating Dashed Halo Ring */}
             <div className="absolute inset-0 flex items-center justify-center animate-hero-reverse">
-              <svg viewBox="0 0 240 240" className="w-full h-full text-[#C5A059]/50 dark:text-[#DFC076]/50 stroke-current fill-none">
+              <svg viewBox="0 0 240 240" className="w-full h-full text-[#37C6A3]/50 stroke-current fill-none">
                 <circle cx="120" cy="120" r="112" strokeWidth="1" strokeDasharray="6 8" />
                 <circle cx="120" cy="120" r="100" strokeWidth="0.8" strokeDasharray="3 5" opacity="0.6" />
               </svg>
@@ -345,7 +345,7 @@ export default function AiShowcaseLocked({
 
             {/* Primary Rotating Islamic 8-Point Geometric Star (Khatam) */}
             <div className="absolute inset-4 sm:inset-6 flex items-center justify-center animate-hero-spin">
-              <svg viewBox="0 0 200 200" className="w-full h-full text-[#C5A059] dark:text-[#DFC076] stroke-current fill-none">
+              <svg viewBox="0 0 200 200" className="w-full h-full text-[#37C6A3] stroke-current fill-none">
                 {/* Concentric Decorative Rings */}
                 <circle cx="100" cy="100" r="90" strokeWidth="1.2" opacity="0.35" />
                 {/* Interlacing 8-Point Khatam Geometry (Rotated Double Squares) */}
@@ -375,7 +375,7 @@ export default function AiShowcaseLocked({
                 {/* Central Core Medallion */}
                 <circle cx="100" cy="100" r="34" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.5" />
                 <circle cx="100" cy="100" r="18" strokeWidth="1.5" opacity="0.65" />
-                <circle cx="100" cy="100" r="5" fill="#C5A059" opacity="0.85" />
+                <circle cx="100" cy="100" r="5" fill="#37C6A3" opacity="0.85" />
               </svg>
             </div>
 
@@ -412,37 +412,37 @@ export default function AiShowcaseLocked({
           {/* Hero Content Layer */}
           <div className="w-full md:max-w-xl lg:max-w-2xl flex-1">
             {/* Shimmer Sweep Badge */}
-            <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#1E2522] border border-[#DFC076]/60 dark:border-[#DFC076]/40 text-[#0B3B2C] dark:text-[#DFC076] text-xs font-semibold mb-4 shadow-2xs">
-              <span className="absolute inset-0 -translate-x-full animate-badge-shimmer bg-gradient-to-r from-transparent via-[#DFC076]/20 to-transparent pointer-events-none" />
-              <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#C5A059] dark:text-[#DFC076] relative z-10" />
-              <span className="relative z-10 font-bold text-[#0B3B2C] dark:text-[#DFC076]">MadrasaNexa Smart AI Assistant</span>
-              <span className="text-[#DFC076]/60 dark:text-slate-400 relative z-10">|</span>
-              <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300 relative z-10 font-medium">
-                <Lock className="w-3 h-3 text-[#C5A059] dark:text-amber-400" />
+            <div className="relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#37C6A3]/20 border border-[#37C6A3]/30 text-[#37C6A3] text-xs font-semibold mb-4 shadow-xs">
+              <span className="absolute inset-0 -translate-x-full animate-badge-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+              <Sparkles className="w-3.5 h-3.5 shrink-0 relative z-10" />
+              <span className="relative z-10">MadrasaNexa Smart AI Assistant</span>
+              <span className="text-slate-400 relative z-10">|</span>
+              <span className="flex items-center gap-1 text-slate-300 relative z-10">
+                <Lock className="w-3 h-3 text-amber-400" />
                 Locked Preview
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0B3B2C] dark:text-white leading-tight">
-              Empower Your Madrasa With an <span className="text-[#C5A059] dark:text-[#DFC076]">Intelligent Islamic Copilot</span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              Empower Your Madrasa With an <span className="text-[#37C6A3]">Intelligent Islamic Copilot</span>
             </h1>
 
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               Generate exam papers & answer keys in seconds, craft 30-minute structured Islamic lesson plans,
               design event posters, and translate materials across Tamil, English, and Arabic.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-700 dark:text-slate-200">
-              <div className="flex items-center gap-1.5 bg-white dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-[#E5E0D5] dark:border-slate-700 shadow-2xs">
-                <ShieldCheck className="w-4 h-4 text-[#0B3B2C] dark:text-[#37C6A3]" />
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-300">
+              <div className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                <ShieldCheck className="w-4 h-4 text-[#37C6A3]" />
                 <span>Zero-Storage In-Memory RAM Processing</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-[#E5E0D5] dark:border-slate-700 shadow-2xs">
-                <Zap className="w-4 h-4 text-[#C5A059] dark:text-amber-400" />
+              <div className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                <Zap className="w-4 h-4 text-amber-400" />
                 <span>Powered by Cloudflare Workers AI</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-[#E5E0D5] dark:border-slate-700 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <div className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Unlimited Access for Admin & All Ustadhs</span>
               </div>
             </div>

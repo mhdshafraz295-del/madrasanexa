@@ -9,7 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
-export type PwaInstallResult = 'accepted' | 'dismissed';
+export type PwaInstallResult = 'accepted' | 'dismissed' | 'waiting' | 'unsupported';
 
 // Shared global key captured early in index.html before React mounts
 const GLOBAL_PROMPT_KEY = '__mnxInstallPrompt';
@@ -66,12 +66,15 @@ const runPrompt = async (promptEvent: BeforeInstallPromptEvent): Promise<PwaInst
       notifyListeners();
       return 'accepted';
     }
+    if (choiceResult && choiceResult.outcome === 'dismissed') {
+      return 'dismissed';
+    }
     return 'dismissed';
   } catch (err) {
     console.warn('[PWA] Prompt installation error:', err);
     storePrompt(null);
     notifyListeners();
-    return 'dismissed';
+    return 'unsupported';
   }
 };
 
@@ -204,9 +207,10 @@ export function usePwaInstall() {
       setTimeout(() => {
         if (!resolved) {
           resolved = true;
+          pendingAutoPrompt = false;
           clearInterval(poll);
           window.removeEventListener('beforeinstallprompt', handler);
-          resolve('dismissed');
+          resolve('waiting');
         }
       }, 2500);
     });

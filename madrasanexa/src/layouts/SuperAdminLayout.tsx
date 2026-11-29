@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import logoUrl from '../assets/logo/madrasanexa-logo.png';
 import ThemeToggle from '../components/common/ThemeToggle';
+import { PwaInstallButton } from '../components/common/PwaInstallButton';
 import {
   LayoutDashboard,
   ClipboardList,
@@ -156,6 +157,7 @@ export default function SuperAdminLayout() {
             <div className="text-sm font-bold text-[#0F172A] truncate">Super Admin Operations Center</div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap justify-end">
+            <PwaInstallButton variant="header" />
             <ThemeToggle />
             <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#0F172A] text-white shrink-0">
               SUPER_ADMIN

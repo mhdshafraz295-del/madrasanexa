@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import AnnouncementBell from '../components/announcement/AnnouncementBell';
 import ThemeToggle from '../components/common/ThemeToggle';
+import { PwaInstallButton } from '../components/common/PwaInstallButton';
 import { aiService } from '../services/ai.service';
 import AiRobotMascot from '../components/ai/AiRobotMascot';
 import GlobalAiCopilotDrawer from '../components/ai/GlobalAiCopilotDrawer';
@@ -128,6 +129,7 @@ export default function MadrasaAdminLayout() {
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <PwaInstallButton variant="header" />
           <ThemeToggle compact />
           <AnnouncementBell />
           {isExpiringSoon && (
@@ -314,6 +316,7 @@ export default function MadrasaAdminLayout() {
 
               {userDropdownOpen && (
                 <div className="absolute bottom-full left-0 w-full mb-2 bg-white dark:bg-[#1C222D] rounded-xl border border-[#E7E9EE] dark:border-[#242936] shadow-lg p-1.5 space-y-1 z-50">
+                  <PwaInstallButton variant="menu" />
                   <Link
                     to="/change-password"
                     onClick={() => setUserDropdownOpen(false)}
@@ -355,6 +358,7 @@ export default function MadrasaAdminLayout() {
             <div className="text-sm font-bold text-[#0F172A] truncate">Madrasa Administrative Workspace</div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap justify-end">
+            <PwaInstallButton variant="header" />
             <ThemeToggle />
             <AnnouncementBell />
             {isExpiringSoon && (

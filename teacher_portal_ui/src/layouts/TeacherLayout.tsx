@@ -26,6 +26,7 @@ import { teacherAiService } from '../services/ai.service';
 import { TEACHER_NAV_ITEMS, type TeacherNavItem as NavItem } from '../components/layout/TeacherNavigation';
 import NotificationDrawer from '../components/notifications/NotificationDrawer';
 import ThemeToggle from '../components/common/ThemeToggle';
+import { PwaInstallButton } from '../components/common/PwaInstallButton';
 import AiRobotMascot from '../components/ai/AiRobotMascot';
 import GlobalAiCopilotDrawer from '../components/ai/GlobalAiCopilotDrawer';
 
@@ -217,6 +218,7 @@ export default function TeacherLayout() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <PwaInstallButton variant="header" />
           <ThemeToggle compact />
           <button
             type="button"
@@ -362,6 +364,7 @@ export default function TeacherLayout() {
 
               {userDropdownOpen && (
                 <div className="absolute bottom-full left-0 w-full mb-2 bg-white rounded-xl border border-[#E7E9EE] shadow-lg p-1.5 space-y-1 z-50">
+                  <PwaInstallButton variant="menu" />
                   <Link
                     to="/profile"
                     onClick={() => setUserDropdownOpen(false)}
@@ -413,6 +416,7 @@ export default function TeacherLayout() {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap justify-end">
+            <PwaInstallButton variant="header" />
             <ThemeToggle />
             <button
               type="button"

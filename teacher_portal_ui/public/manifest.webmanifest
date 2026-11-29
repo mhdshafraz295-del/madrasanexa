@@ -1,0 +1,35 @@
+{
+  "name": "MadrasaNexa — Teacher & Ustadh Portal",
+  "short_name": "MadrasaNexa Ustadh",
+  "description": "Teacher, attendance, and timetable workspace for ustadhs and faculty.",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B3B2C",
+  "theme_color": "#0B3B2C",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}

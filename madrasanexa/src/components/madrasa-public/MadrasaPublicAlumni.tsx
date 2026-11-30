@@ -105,16 +105,28 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     return true;
   });
 
-  // Synchronize activeScholarId with filtered results
+  // Default display: latest 10 added records when no search/filters are active.
+  // When user enters a search query or selects specific filters, search/filter across the entire dataset.
+  const isFilteringActive =
+    Boolean(searchQuery.trim()) ||
+    selectedBatch !== 'ALL' ||
+    selectedClass !== 'ALL' ||
+    selectedStatus !== 'ALL';
+
+  const displayedAlumni = isFilteringActive
+    ? filteredAlumni
+    : filteredAlumni.slice(0, 10);
+
+  // Synchronize activeScholarId with displayed results
   useEffect(() => {
-    if (filteredAlumni.length > 0) {
-      if (!activeScholarId || !filteredAlumni.some((a) => a.id === activeScholarId)) {
-        setActiveScholarId(filteredAlumni[0].id);
+    if (displayedAlumni.length > 0) {
+      if (!activeScholarId || !displayedAlumni.some((a) => a.id === activeScholarId)) {
+        setActiveScholarId(displayedAlumni[0].id);
       }
     } else {
       setActiveScholarId(null);
     }
-  }, [filteredAlumni, activeScholarId]);
+  }, [displayedAlumni, activeScholarId]);
 
   // Automatically reset dossier expansion on scholar selection or filter change
   useEffect(() => {
@@ -123,26 +135,26 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 
   const activeScholarIdx = Math.max(
     0,
-    filteredAlumni.findIndex((s) => s.id === activeScholarId)
+    displayedAlumni.findIndex((s) => s.id === activeScholarId)
   );
-  const activeScholar = filteredAlumni[activeScholarIdx] || filteredAlumni[0] || null;
+  const activeScholar = displayedAlumni[activeScholarIdx] || displayedAlumni[0] || null;
 
   const handlePrevScholar = () => {
-    if (filteredAlumni.length <= 1) return;
-    const prevIdx = (activeScholarIdx - 1 + filteredAlumni.length) % filteredAlumni.length;
-    setActiveScholarId(filteredAlumni[prevIdx].id);
+    if (displayedAlumni.length <= 1) return;
+    const prevIdx = (activeScholarIdx - 1 + displayedAlumni.length) % displayedAlumni.length;
+    setActiveScholarId(displayedAlumni[prevIdx].id);
   };
 
   const handleNextScholar = () => {
-    if (filteredAlumni.length <= 1) return;
-    const nextIdx = (activeScholarIdx + 1) % filteredAlumni.length;
-    setActiveScholarId(filteredAlumni[nextIdx].id);
+    if (displayedAlumni.length <= 1) return;
+    const nextIdx = (activeScholarIdx + 1) % displayedAlumni.length;
+    setActiveScholarId(displayedAlumni[nextIdx].id);
   };
 
   // Window visible cards for persistent expanding track (max 5 around active)
   const getVisibleScholarCards = () => {
-    const len = filteredAlumni.length;
-    if (len <= 5) return filteredAlumni;
+    const len = displayedAlumni.length;
+    if (len <= 5) return displayedAlumni;
     const idx = activeScholarIdx;
     const windowedIndices = [
       (idx - 2 + len) % len,
@@ -151,7 +163,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       (idx + 1) % len,
       (idx + 2) % len,
     ];
-    return windowedIndices.map((i) => filteredAlumni[i]);
+    return windowedIndices.map((i) => displayedAlumni[i]);
   };
 
   const visibleScholarCards = getVisibleScholarCards();
@@ -274,8 +286,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           </div>
 
           <div className="lg:col-span-3 text-xs font-medium text-slate-500 lg:text-right pb-2">
-            Showing <strong className="text-slate-800">{filteredAlumni.length}</strong> of{' '}
+            Showing <strong className="text-slate-800">{displayedAlumni.length}</strong> of{' '}
             <strong className="text-slate-800">{alumni.length}</strong> scholars
+            {!isFilteringActive && alumni.length > 10 && (
+              <span className="block text-[10px] text-emerald-700 font-semibold mt-0.5">
+                (Latest 10 displayed • Search above to find more)
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -285,22 +302,22 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       {/* ========================================================================= */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#6B6A45] mb-3" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#136F4A] mb-3" />
           <p className="text-xs text-slate-600 font-medium">Loading scholarly alumni profiles...</p>
         </div>
       ) : error ? (
-        <div className="p-8 text-center bg-white border border-[#E2E0D0] rounded-3xl text-xs text-slate-600 max-w-2xl mx-auto shadow-sm">
+        <div className="p-8 text-center bg-white border border-slate-200 rounded-3xl text-xs text-slate-600 max-w-2xl mx-auto shadow-sm">
           {error}
         </div>
-      ) : filteredAlumni.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-[#E2E0D0] rounded-3xl space-y-3 max-w-2xl mx-auto shadow-sm">
-          <GraduationCap className="w-10 h-10 mx-auto text-[#8C8A58]/50" />
-          <h4 className="text-base font-serif font-bold text-[#232215]">No Profiles Match Selection</h4>
+      ) : displayedAlumni.length === 0 ? (
+        <div className="p-12 text-center bg-white border border-slate-200 rounded-3xl space-y-3 max-w-2xl mx-auto shadow-sm">
+          <GraduationCap className="w-10 h-10 mx-auto text-[#136F4A]/50" />
+          <h4 className="text-base font-serif font-bold text-[#0F172A]">No Profiles Match Selection</h4>
           <p className="text-xs text-slate-600 max-w-sm mx-auto">
             Try adjusting your search query or selecting a different batch/status filter above.
           </p>
         </div>
-      ) : filteredAlumni.length === 1 && activeScholar ? (
+      ) : displayedAlumni.length === 1 && activeScholar ? (
         /* ========================================================================= */
         /* SINGLE SCHOLAR: 4-SIDE SMOOTH EXPANDING ROYAL DOSSIER STAGE               */
         /* ========================================================================= */
@@ -991,7 +1008,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               </button>
 
               <div className="flex items-center gap-1.5 max-w-[280px] overflow-x-auto no-scrollbar py-1">
-                {filteredAlumni.map((s, idx) => (
+                {displayedAlumni.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
@@ -1001,8 +1018,8 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     }}
                     className={`h-7 px-2.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center shrink-0 ${
                       s.id === activeScholarId
-                        ? 'bg-[#0B3B2C] text-white ring-2 ring-[#C5A059] shadow-xs'
-                        : 'bg-white text-slate-600 border border-[#E5E0D5] hover:bg-[#FAF8F3]'
+                        ? 'bg-[#136F4A] text-white ring-2 ring-[#EAB308] shadow-xs'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                     }`}
                     title={s.fullName}
                   >
@@ -1277,7 +1294,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               </button>
 
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-[200px] px-2 py-1">
-                {filteredAlumni.map((s, idx) => (
+                {displayedAlumni.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
@@ -1287,8 +1304,8 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     }}
                     className={`w-7 h-7 rounded-full text-xs font-bold transition-all shrink-0 flex items-center justify-center ${
                       s.id === activeScholarId
-                        ? 'bg-[#0B3B2C] text-white ring-2 ring-[#C5A059]'
-                        : 'bg-white text-slate-600 border border-[#E5E0D5]'
+                        ? 'bg-[#136F4A] text-white ring-2 ring-[#EAB308]'
+                        : 'bg-white text-slate-600 border border-slate-200'
                     }`}
                   >
                     {idx + 1}

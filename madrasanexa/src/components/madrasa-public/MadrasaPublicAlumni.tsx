@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   GraduationCap,
   Award,
@@ -9,6 +9,14 @@ import {
   ChevronLeft,
   ChevronRight,
   User,
+  X,
+  ExternalLink,
+  Eye,
+  BookOpen,
+  Building2,
+  Mail,
+  Phone,
+  Link2,
 } from 'lucide-react';
 import type { MadrasaThemeTokens } from '../../services/api';
 import {
@@ -39,6 +47,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   // Expanding Deck active scholar
   const [activeScholarId, setActiveScholarId] = useState<string | null>(null);
 
+  // Full Details Modal state
+  const [detailScholar, setDetailScholar] = useState<AlumniScholarItem | null>(null);
+
+  // Horizontal track references for smooth auto-centering
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeCardRef = useRef<HTMLDivElement>(null);
+
   const loadAlumni = async () => {
     try {
       setLoading(true);
@@ -59,6 +74,25 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       loadAlumni();
     }
   }, [madrasaCode]);
+
+  // Modal keyboard listener (Escape to close) and body scroll lock
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDetailScholar(null);
+      }
+    };
+    if (detailScholar) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [detailScholar]);
 
   // Client-side filtering
   const filteredAlumni = alumni.filter((item) => {
@@ -81,7 +115,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     return true;
   });
 
-  // Default display: latest 10 added records when no search/filters are active.
+  // Default display: strictly latest 10 added records when no search/filters are active.
   // When user enters a search query or selects specific filters, search/filter across the entire dataset.
   const isFilteringActive =
     Boolean(searchQuery.trim()) ||
@@ -102,6 +136,22 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     }
   }, [displayedAlumni, activeScholarId]);
 
+  // Smoothly center the active card in the horizontal track when activeScholarId changes
+  useEffect(() => {
+    if (trackRef.current && activeCardRef.current) {
+      const container = trackRef.current;
+      const card = activeCardRef.current;
+      const targetScrollLeft = card.offsetLeft - (container.clientWidth - card.clientWidth) / 2;
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      container.scrollTo({
+        left: Math.max(0, targetScrollLeft),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+  }, [activeScholarId]);
+
   const activeScholarIdx = Math.max(
     0,
     displayedAlumni.findIndex((s) => s.id === activeScholarId)
@@ -119,23 +169,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     const nextIdx = (activeScholarIdx + 1) % displayedAlumni.length;
     setActiveScholarId(displayedAlumni[nextIdx].id);
   };
-
-  // Window visible cards for persistent expanding track (max 5 around active)
-  const getVisibleScholarCards = () => {
-    const len = displayedAlumni.length;
-    if (len <= 5) return displayedAlumni;
-    const idx = activeScholarIdx;
-    const windowedIndices = [
-      (idx - 2 + len) % len,
-      (idx - 1 + len) % len,
-      idx,
-      (idx + 1) % len,
-      (idx + 2) % len,
-    ];
-    return windowedIndices.map((i) => displayedAlumni[i]);
-  };
-
-  const visibleScholarCards = getVisibleScholarCards();
 
   const getInitials = (name: string) =>
     name
@@ -216,7 +249,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. 4-SIDE EXPANDING ROYAL DOSSIER STAGE & EXPANDING DECK                  */}
+      {/* 2. SPOTLIGHT SHOWCASE STAGE & HORIZONTAL EXPANDING DECK                    */}
       {/* ========================================================================= */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center">
@@ -232,14 +265,16 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           <GraduationCap className="w-10 h-10 mx-auto text-[#136F4A]/50" />
           <h4 className="text-base font-serif font-bold text-[#0F172A]">No Profiles Match Selection</h4>
           <p className="text-xs text-slate-600 max-w-sm mx-auto">
-            Try adjusting your search query or selecting a different batch/status filter above.
+            Try adjusting your search query or selecting a different batch filter above.
           </p>
         </div>
       ) : displayedAlumni.length === 1 && activeScholar ? (
         /* ========================================================================= */
         /* SINGLE SCHOLAR: CLEAN SPOTLIGHT CARD                                      */
         /* ========================================================================= */
-        <div className="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative">
+        <div className="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer group"
+          onClick={() => setDetailScholar(activeScholar)}
+        >
           <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
             {/* Left Content Pane */}
             <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
@@ -278,18 +313,23 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                 </div>
               </div>
 
-              {/* Bottom Metadata */}
+              {/* Bottom Metadata & Trigger */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
-                <div className="flex items-center space-x-1.5 truncate">
+                <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                   <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
                   <span className="truncate">{activeScholar.qualification || activeScholar.university || 'Alumni Scholar'}</span>
                 </div>
-                {activeScholar.cityCountry && (
-                  <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                    <span>{activeScholar.cityCountry}</span>
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDetailScholar(activeScholar);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold transition shadow-2xs hover:shadow-sm cursor-pointer shrink-0"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#EAB308]" />
+                  <span>Full Details</span>
+                </button>
               </div>
             </div>
 
@@ -326,30 +366,37 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         </div>
       ) : (
         /* ========================================================================= */
-        /* MULTIPLE SCHOLARS: 4-SIDE EXPANDING PERSISTENT-CARD DECK                  */
+        /* MULTIPLE SCHOLARS: EXPANDING CARD TRACK (Matching image_53ddc6.png)       */
         /* ========================================================================= */
         <div className="w-full">
           {/* --------------------------------------------------------------------- */}
-          {/* DESKTOP EXPANDING DECK TRACK */}
+          {/* DESKTOP EXPANDING DECK TRACK                                          */}
+          {/* --------------------------------------------------------------------- */}
           <div className="hidden lg:block max-w-6xl mx-auto px-4">
-            <div className="flex items-center justify-center gap-3.5 xl:gap-4 py-3">
-              {visibleScholarCards.map((scholar) => {
+            <div
+              ref={trackRef}
+              className="flex items-center justify-start lg:justify-center gap-3.5 xl:gap-4 py-3 overflow-x-auto no-scrollbar scroll-smooth"
+            >
+              {displayedAlumni.map((scholar) => {
                 const isCurrent = scholar.id === activeScholarId;
 
                 return (
                   <div
                     key={scholar.id}
+                    ref={isCurrent ? activeCardRef : undefined}
                     onClick={() => {
-                      if (!isCurrent) {
+                      if (isCurrent) {
+                        setDetailScholar(scholar);
+                      } else {
                         setActiveScholarId(scholar.id);
                       }
                     }}
-                    className={`h-[360px] overflow-hidden shrink-0 transition-[width,flex-basis,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`h-[370px] overflow-hidden shrink-0 transition-[width,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                       isCurrent
-                        ? 'w-[560px] xl:w-[620px] rounded-3xl bg-white border border-slate-200 shadow-md relative flex select-text'
-                        : 'w-[110px] xl:w-[125px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:-translate-y-1 select-none'
+                        ? 'w-[560px] xl:w-[620px] rounded-3xl bg-white border border-slate-200 shadow-md relative flex cursor-pointer select-text'
+                        : 'w-[110px] xl:w-[125px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:-translate-y-1 motion-reduce:hover:translate-none select-none'
                     }`}
-                    title={!isCurrent ? `View ${scholar.fullName} (Batch ${scholar.batchYear})` : undefined}
+                    title={isCurrent ? 'Click to view full dossier' : `View ${scholar.fullName} (Batch ${scholar.batchYear})`}
                   >
                     {isCurrent ? (
                       /* ACTIVE CARD: EXPANDED SPOTLIGHT STAGE */
@@ -391,18 +438,23 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                             </div>
                           </div>
 
-                          {/* Bottom Metadata: Degree / University / Location */}
+                          {/* Bottom Metadata & Full Details Trigger Button */}
                           <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
                             <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                               <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
                               <span className="truncate">{scholar.qualification || scholar.university || 'Alumni Scholar'}</span>
                             </div>
-                            {scholar.cityCountry && (
-                              <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
-                                <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                                <span>{scholar.cityCountry}</span>
-                              </div>
-                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setDetailScholar(scholar);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold transition shadow-2xs hover:shadow-sm cursor-pointer shrink-0"
+                            >
+                              <Eye className="w-3.5 h-3.5 text-[#EAB308]" />
+                              <span>Full Details</span>
+                            </button>
                           </div>
                         </div>
 
@@ -472,7 +524,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               })}
             </div>
 
-            {/* Desktop Navigation Bar (< Prev, Avatar Pills, Next >) */}
+            {/* Desktop Navigation Bar (< Prev, Avatar/Number Pills, Next >) */}
             <div className="flex items-center justify-center gap-3 pt-4">
               <button
                 type="button"
@@ -517,11 +569,14 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           </div>
 
           {/* --------------------------------------------------------------------- */}
-          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + CAROUSEL CONTROLS (< lg)          */}
+          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + CAROUSEL CONTROLS (< lg)         */}
           {/* --------------------------------------------------------------------- */}
-          <div className="lg:hidden w-full max-w-lg mx-auto">
+          <div className="lg:hidden w-full max-w-lg mx-auto px-4">
             {activeScholar && (
-              <div className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative">
+              <div
+                className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer"
+                onClick={() => setDetailScholar(activeScholar)}
+              >
                 {/* Portrait Frame */}
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-50">
                   {activeScholar.photoUrl ? (
@@ -579,18 +634,23 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     </p>
                   </div>
 
-                  {/* Bottom Metadata */}
+                  {/* Bottom Metadata & Trigger */}
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
-                    <div className="flex items-center space-x-1.5 truncate">
+                    <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                       <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
                       <span className="truncate">{activeScholar.qualification || activeScholar.university || 'Alumni Scholar'}</span>
                     </div>
-                    {activeScholar.cityCountry && (
-                      <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{activeScholar.cityCountry}</span>
-                      </div>
-                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDetailScholar(activeScholar);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold transition shadow-2xs hover:shadow-sm cursor-pointer shrink-0"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#EAB308]" />
+                      <span>Full Details</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -633,6 +693,215 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                 aria-label="Next Scholar"
               >
                 <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* 3. WORKING FULL DETAILS MODAL VIEW (On Click / Dossier Expansion)          */}
+      {/* ========================================================================= */}
+      {detailScholar && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-y-auto"
+          onClick={() => setDetailScholar(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="scholar-modal-title"
+        >
+          <div
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Emerald Header Banner */}
+            <div className="bg-gradient-to-r from-[#136F4A] to-[#0F5132] p-6 text-white relative">
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setDetailScholar(null)}
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
+                aria-label="Close profile"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                {/* Portrait */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white border-2 border-white/40 shadow-md shrink-0 relative">
+                  {detailScholar.photoUrl ? (
+                    <>
+                      <img
+                        src={detailScholar.photoUrl}
+                        alt={detailScholar.fullName}
+                        className="w-full h-full object-cover object-top"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          const fallback = e.currentTarget.parentElement?.querySelector('.modal-fallback');
+                          if (fallback) (fallback as HTMLElement).style.display = 'flex';
+                        }}
+                      />
+                      <div className="modal-fallback hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+                        <span className="text-3xl font-serif font-bold">{getInitials(detailScholar.fullName)}</span>
+                        <User className="w-6 h-6 mt-1 opacity-40 text-[#EAB308]" />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+                      <span className="text-3xl font-serif font-bold">{getInitials(detailScholar.fullName)}</span>
+                      <User className="w-6 h-6 mt-1 opacity-40 text-[#EAB308]" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Header Info */}
+                <div className="flex-1 text-center sm:text-left min-w-0">
+                  <div className="flex items-center justify-center sm:justify-start flex-wrap gap-2 mb-2">
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 text-white backdrop-blur-xs">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
+                      <span>Verified Scholar</span>
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white/95">
+                      Batch {detailScholar.batchYear}
+                    </span>
+                    {(detailScholar.customStatusLabel || detailScholar.academicStatus) && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                        {detailScholar.customStatusLabel || detailScholar.academicStatus.replace(/_/g, ' ')}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 id="scholar-modal-title" className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+                    {detailScholar.fullName}
+                  </h3>
+
+                  {detailScholar.currentRole && (
+                    <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                      <Award className="w-4 h-4 text-[#EAB308] shrink-0" />
+                      <span>{detailScholar.currentRole}</span>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-5 overflow-y-auto max-h-[60vh]">
+              {/* Bio / Quote Callout */}
+              <div className="relative pl-4 border-l-4 border-[#136F4A] bg-emerald-50/60 p-4 rounded-r-2xl">
+                <p className="text-xs sm:text-sm text-slate-800 italic leading-relaxed">
+                  {detailScholar.bio
+                    ? `"${detailScholar.bio}"`
+                    : '"Devoted to scholarly excellence, spiritual refinement, and dedicated service to community and faith."'}
+                </p>
+              </div>
+
+              {/* Academic & Theological Qualifications */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#136F4A]" />
+                  <span>Academic Qualifications & Disciplines</span>
+                </h4>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <BookOpen className="w-4 h-4 text-[#136F4A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-bold text-[#0F172A]">{detailScholar.qualification || 'Islamic Studies Graduate'}</p>
+                      <p className="text-xs text-slate-600 flex items-center flex-wrap gap-1 mt-0.5">
+                        <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        <span>{detailScholar.university || 'Jamia Naleemia'}</span>
+                        {detailScholar.facultyOrDepartment && (
+                          <span className="text-slate-400">• {detailScholar.facultyOrDepartment}</span>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Multi-qualifications list if present */}
+                  {detailScholar.qualificationsList && detailScholar.qualificationsList.length > 0 && (
+                    <div className="pt-2 border-t border-slate-200/80 space-y-2">
+                      {detailScholar.qualificationsList.map((ql, qIdx) => (
+                        <div key={qIdx} className="flex items-start gap-2.5 text-xs text-slate-700">
+                          <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="font-semibold text-slate-800">{ql.degree}</span>
+                            <span className="text-slate-500"> — {ql.university}</span>
+                            {ql.year && <span className="text-slate-400"> ({ql.year})</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Location & Mentorship Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {detailScholar.cityCountry && (
+                  <div className="flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700">
+                    <MapPin className="w-4 h-4 text-[#136F4A] shrink-0" />
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Current Location</span>
+                      <span className="font-semibold">{detailScholar.cityCountry}</span>
+                    </div>
+                  </div>
+                )}
+                {detailScholar.availableForMentorship && (
+                  <div className="flex items-center gap-2.5 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs text-[#0F5132]">
+                    <CheckCircle2 className="w-4 h-4 text-[#136F4A] shrink-0" />
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#136F4A] block">Mentorship</span>
+                      <span className="font-semibold">Open to Mentorship & Guidance</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Contact / Professional Links (only if showContactPublicly is true) */}
+              {detailScholar.showContactPublicly && (detailScholar.email || detailScholar.phone || detailScholar.linkedinUrl) && (
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                  {detailScholar.linkedinUrl && (
+                    <a
+                      href={detailScholar.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                    >
+                      <Link2 className="w-3.5 h-3.5 text-[#136F4A]" />
+                      <span>LinkedIn Profile</span>
+                      <ExternalLink className="w-3 h-3 text-slate-400" />
+                    </a>
+                  )}
+                  {detailScholar.email && (
+                    <a
+                      href={`mailto:${detailScholar.email}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#136F4A]" />
+                      <span>{detailScholar.email}</span>
+                    </a>
+                  )}
+                  {detailScholar.phone && (
+                    <a
+                      href={`tel:${detailScholar.phone}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#136F4A]" />
+                      <span>{detailScholar.phone}</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => setDetailScholar(null)}
+                className="px-5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition shadow-2xs cursor-pointer"
+              >
+                Close Profile
               </button>
             </div>
           </div>

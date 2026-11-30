@@ -254,7 +254,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       aria-label="Alumni & Scholars Showcase"
     >
       {/* Section Header */}
-      <div className="mb-8 pb-6 border-b border-slate-200 text-center sm:text-left scroll-reveal-text">
+      <div className="mb-8 pb-6 border-b border-slate-200 text-center sm:text-left">
         <div className="max-w-3xl">
           <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-[#136F4A] shadow-2xs">
             <GraduationCap className="w-3.5 h-3.5 text-[#136F4A]" />
@@ -275,7 +275,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       {/* ========================================================================= */}
       {/* 1. COMPACT STREAMLINED SEARCH & FILTER BAR                                */}
       {/* ========================================================================= */}
-      <div className="scroll-reveal-text delay-100 max-w-4xl mx-auto mb-8 px-4">
+      <div className="max-w-4xl mx-auto mb-8 px-4">
         <div className="flex flex-col sm:flex-row items-center gap-3 bg-white border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-2xs">
           {/* Search Input */}
           <div className="relative flex-1 w-full">

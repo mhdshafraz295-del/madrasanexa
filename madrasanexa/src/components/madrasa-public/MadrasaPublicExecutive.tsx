@@ -104,7 +104,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     ? committeeMembers
     : committeeMembers.slice(0, 6);
 
-  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style with OUTSIDE tags
+  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style with OUTSIDE tags & unclipped portrait
   const renderMemberCard = (
     member: ExecutiveMember,
     isLeadership = false,
@@ -117,10 +117,10 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         key={member.id}
         className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-visible group relative hover:-translate-y-2 ${staggerClass}`}
       >
-        {/* Floating Position Pill Tag OUTSIDE the Card Frame (-top-4.5) */}
-        <div className="absolute -top-4 sm:-top-4.5 left-4 sm:left-5 z-20 max-w-[calc(100%-4rem)]">
+        {/* Floating Position Pill Tag OUTSIDE the Card Frame (-top-6) */}
+        <div className="absolute -top-5 sm:-top-6 left-4 sm:left-5 z-20 max-w-[calc(100%-4.5rem)]">
           <div
-            className={`relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 truncate ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 truncate ${
               isGold ? 'exec-gold-badge' : 'bg-[#136F4A] group-hover:bg-[#0F5132] transition-colors'
             }`}
           >
@@ -136,9 +136,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
               }`}
             />
 
-            {/* Crisp Directional Pointer Triangle Pointing Directly Downward Toward the Card */}
+            {/* Crisp Directional Pointer Triangle Pointing Directly Downward Toward the Card Top Border */}
             <span
-              className={`absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] ${
+              className={`absolute -bottom-2 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[8px] ${
                 isGold ? 'border-t-[#B45309]' : 'border-t-[#136F4A] group-hover:border-t-[#0F5132]'
               } transition-colors`}
               aria-hidden="true"
@@ -146,9 +146,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           </div>
         </div>
 
-        {/* Floating Term / Tenure Badge OUTSIDE the Card Frame (-top-3.5) */}
+        {/* Floating Term / Tenure Badge OUTSIDE the Card Frame (-top-5) */}
         {member.termPeriod && (
-          <div className="absolute -top-3.5 right-4 sm:right-5 z-20">
+          <div className="absolute -top-4 sm:-top-5 right-4 sm:right-5 z-20">
             <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white text-[#B45309] border border-amber-200/90 shadow-xs">
               <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
               <span>{member.termPeriod}</span>
@@ -156,14 +156,14 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           </div>
         )}
 
-        {/* Top Portrait Frame with Rounded Container */}
-        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100 rounded-t-[25px] sm:rounded-t-[27px]">
+        {/* Top Portrait Frame with Generous Height & Unclipped Framing */}
+        <div className="relative h-80 sm:h-92 md:h-96 w-full overflow-hidden bg-slate-50 rounded-t-[25px] sm:rounded-t-[27px]">
           {member.photoUrl ? (
             <>
               <img
                 src={member.photoUrl}
                 alt={member.fullName}
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-103"
                 loading="lazy"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
@@ -172,14 +172,14 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                 }}
               />
               <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
-                <span className="text-4xl font-serif font-bold">{getInitials(member.fullName)}</span>
-                <User className="w-8 h-8 mt-2 opacity-40" />
+                <span className="text-5xl font-serif font-bold">{getInitials(member.fullName)}</span>
+                <User className="w-10 h-10 mt-3 opacity-40" />
               </div>
             </>
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
-              <span className="text-4xl font-serif font-bold">{getInitials(member.fullName)}</span>
-              <User className="w-8 h-8 mt-2 opacity-40" />
+              <span className="text-5xl font-serif font-bold">{getInitials(member.fullName)}</span>
+              <User className="w-10 h-10 mt-3 opacity-40" />
             </div>
           )}
         </div>
@@ -241,16 +241,17 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         .exec-gold-badge {
           background: linear-gradient(
             110deg,
-            #92400E 0%,
-            #B45309 25%,
-            #F59E0B 45%,
+            #78350F 0%,
+            #B45309 20%,
+            #D97706 40%,
             #FEF08A 50%,
-            #F59E0B 55%,
-            #B45309 75%,
-            #92400E 100%
+            #F59E0B 60%,
+            #B45309 80%,
+            #78350F 100%
           );
           background-size: 250% 100%;
-          animation: execGoldShine 4s ease-in-out infinite;
+          animation: execGoldShine 3.5s ease-in-out infinite;
+          box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
         }
         @media (prefers-reduced-motion: reduce) {
           .exec-reveal-up {
@@ -283,11 +284,11 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
       {/* 1. TOP DUAL LEADERSHIP SPOTLIGHT (President & Mudir)     */}
       {/* ========================================================= */}
       {leadershipMembers.length > 0 && (
-        <div className={`max-w-5xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
+        <div className={`max-w-5xl mx-auto px-4 sm:px-6 mb-14 sm:mb-18 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
           <div
             className={`grid grid-cols-1 ${
               leadershipMembers.length > 1 ? 'md:grid-cols-2' : 'max-w-md mx-auto'
-            } gap-6 sm:gap-8 gap-y-10 sm:gap-y-12 pt-6 sm:pt-8 items-start overflow-visible`}
+            } gap-6 sm:gap-8 gap-y-12 sm:gap-y-16 pt-8 sm:pt-10 items-start overflow-visible`}
           >
             {leadershipMembers.map((leader, idx) => {
               // Gentle staggered elevation for dual leadership
@@ -314,7 +315,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           )}
 
           {/* Staggered Rhythmic 3-Column Cards Grid with Outside Tag Clearance */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-10 sm:gap-y-12 pt-6 sm:pt-8 items-start overflow-visible">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-12 sm:gap-y-16 pt-8 sm:pt-10 items-start overflow-visible">
             {visibleCommittee.map((member, idx) => {
               // Staggered rhythmic floating offsets on tablet and desktop
               let stagger = '';

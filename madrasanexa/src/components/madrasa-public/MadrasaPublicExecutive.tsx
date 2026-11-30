@@ -3,12 +3,9 @@ import {
   ShieldCheck,
   Award,
   Calendar,
-  Quote,
   User,
   Sparkles,
   ArrowDownRight,
-  ArrowUpRight,
-  X,
   ChevronDown,
 } from 'lucide-react';
 import type { ExecutiveMember, MadrasaThemeTokens } from '../../services/api';
@@ -24,7 +21,6 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
-  const [selectedMember, setSelectedMember] = useState<ExecutiveMember | null>(null);
   const [showAllCommittee, setShowAllCommittee] = useState(false);
 
   // Filter only active members and sort by displayOrder
@@ -44,6 +40,11 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
   const isPrincipal = (pos: string) => {
     const p = (pos || '').toLowerCase();
     return p.includes('principal') || p.includes('mudir');
+  };
+
+  // Helper to identify Gold Leadership (President & Principal / Mudir)
+  const isGoldLeadership = (pos: string) => {
+    return isPresident(pos) || isPrincipal(pos);
   };
 
   // Partition into Featured Dual Leadership (President & Principal/Mudir) and Committee Members
@@ -103,20 +104,60 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     ? committeeMembers
     : committeeMembers.slice(0, 6);
 
-  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style
+  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style with OUTSIDE tags
   const renderMemberCard = (
     member: ExecutiveMember,
     isLeadership = false,
     staggerClass = ''
   ) => {
+    const isGold = isGoldLeadership(member.position);
+
     return (
       <div
         key={member.id}
-        onClick={() => setSelectedMember(member)}
-        className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-hidden group relative cursor-pointer hover:-translate-y-2 ${staggerClass}`}
+        className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-visible group relative hover:-translate-y-2 ${staggerClass}`}
       >
+        {/* Floating Position Pill Tag OUTSIDE the Card Frame (-top-4.5) */}
+        <div className="absolute -top-4 sm:-top-4.5 left-4 sm:left-5 z-20 max-w-[calc(100%-4rem)]">
+          <div
+            className={`relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 truncate ${
+              isGold ? 'exec-gold-badge' : 'bg-[#136F4A] group-hover:bg-[#0F5132] transition-colors'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full animate-pulse shrink-0 ${
+                isGold ? 'bg-amber-200' : 'bg-emerald-300'
+              }`}
+            />
+            <span className="truncate">{member.position}</span>
+            <ArrowDownRight
+              className={`w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform ${
+                isGold ? 'text-amber-100' : 'text-emerald-200'
+              }`}
+            />
+
+            {/* Crisp Directional Pointer Triangle Pointing Directly Downward Toward the Card */}
+            <span
+              className={`absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] ${
+                isGold ? 'border-t-[#B45309]' : 'border-t-[#136F4A] group-hover:border-t-[#0F5132]'
+              } transition-colors`}
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        {/* Floating Term / Tenure Badge OUTSIDE the Card Frame (-top-3.5) */}
+        {member.termPeriod && (
+          <div className="absolute -top-3.5 right-4 sm:right-5 z-20">
+            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white text-[#B45309] border border-amber-200/90 shadow-xs">
+              <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
+              <span>{member.termPeriod}</span>
+            </div>
+          </div>
+        )}
+
         {/* Top Portrait Frame with Rounded Container */}
-        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
+        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100 rounded-t-[25px] sm:rounded-t-[27px]">
           {member.photoUrl ? (
             <>
               <img
@@ -141,38 +182,10 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
               <User className="w-8 h-8 mt-2 opacity-40" />
             </div>
           )}
-
-          {/* Gentle top gradient overlay to make floating tags pop cleanly */}
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/25 via-black/5 to-transparent pointer-events-none" />
-
-          {/* Floating Pill Role Tag with Crisp Directional Pointer Triangle (cf8fcafdb85cf4b93d0d2e2810562323.jpg style) */}
-          <div className="absolute top-4 left-4 z-20 max-w-[calc(100%-4.5rem)]">
-            <div className="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/30 backdrop-blur-xs group-hover:bg-[#0F5132] transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0" />
-              <span className="truncate">{member.position}</span>
-              <ArrowDownRight className="w-3.5 h-3.5 text-emerald-200 shrink-0 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
-
-              {/* Crisp Directional Pointer Triangle Pointing Directly Toward the Portrait */}
-              <span
-                className="absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#136F4A] group-hover:border-t-[#0F5132] transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Floating Term / Tenure Badge (top-right) */}
-          {member.termPeriod && (
-            <div className="absolute top-4 right-4 z-20">
-              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/95 text-[#B45309] border border-amber-200/80 shadow-xs backdrop-blur-xs">
-                <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
-                <span>{member.termPeriod}</span>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Card Body */}
-        <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-3.5 bg-white">
+        <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-3.5 bg-white rounded-b-[25px] sm:rounded-b-[27px]">
           <div>
             <h3 className="text-lg sm:text-xl font-serif font-bold text-[#0F172A] tracking-tight group-hover:text-[#136F4A] transition-colors line-clamp-1">
               {member.fullName}
@@ -194,15 +207,6 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                 ? '"Dedicated to uplifting Islamic scholarship, preserving sacred traditions, and guiding students and teachers with steadfast wisdom."'
                 : '"Devoted to preserving sacred Islamic knowledge, nurturing steadfast character, and serving the community with vision and integrity."'}
             </p>
-          </div>
-
-          {/* Card Footer: Subtle View Details Indicator */}
-          <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 group-hover:text-[#136F4A] transition-colors">
-            <span>Official Committee Record</span>
-            <span className="inline-flex items-center gap-1 text-[#136F4A] font-bold">
-              <span>View Dossier</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </span>
           </div>
         </div>
       </div>
@@ -226,11 +230,36 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           opacity: 1 !important;
           transform: translateY(0) !important;
         }
+        @keyframes execGoldShine {
+          0% {
+            background-position: -200% 0;
+          }
+          100% {
+            background-position: 200% 0;
+          }
+        }
+        .exec-gold-badge {
+          background: linear-gradient(
+            110deg,
+            #92400E 0%,
+            #B45309 25%,
+            #F59E0B 45%,
+            #FEF08A 50%,
+            #F59E0B 55%,
+            #B45309 75%,
+            #92400E 100%
+          );
+          background-size: 250% 100%;
+          animation: execGoldShine 4s ease-in-out infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
           .exec-reveal-up {
             opacity: 1 !important;
             transform: none !important;
             transition: none !important;
+          }
+          .exec-gold-badge {
+            animation: none !important;
           }
         }
       `}</style>
@@ -258,7 +287,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           <div
             className={`grid grid-cols-1 ${
               leadershipMembers.length > 1 ? 'md:grid-cols-2' : 'max-w-md mx-auto'
-            } gap-6 sm:gap-8 items-start`}
+            } gap-6 sm:gap-8 gap-y-10 sm:gap-y-12 pt-6 sm:pt-8 items-start overflow-visible`}
           >
             {leadershipMembers.map((leader, idx) => {
               // Gentle staggered elevation for dual leadership
@@ -276,7 +305,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         <div className={`max-w-6xl mx-auto px-4 sm:px-6 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
           {/* Subheader if Leadership Spotlight is also present */}
           {leadershipMembers.length > 0 && (
-            <div className="text-center mb-8 sm:mb-10">
+            <div className="text-center mb-6 sm:mb-8">
               <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#136F4A]" />
                 <span>Board of Management & Committee Members</span>
@@ -284,8 +313,8 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             </div>
           )}
 
-          {/* Staggered Rhythmic 3-Column Cards Grid (cf8fcafdb85cf4b93d0d2e2810562323.jpg rhythm) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
+          {/* Staggered Rhythmic 3-Column Cards Grid with Outside Tag Clearance */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-10 sm:gap-y-12 pt-6 sm:pt-8 items-start overflow-visible">
             {visibleCommittee.map((member, idx) => {
               // Staggered rhythmic floating offsets on tablet and desktop
               let stagger = '';
@@ -326,106 +355,6 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
               </span>
             </div>
           )}
-        </div>
-      )}
-
-      {/* ========================================================= */}
-      {/* 3. FULL DOSSIER / DETAIL MODAL (ON CARD CLICK)            */}
-      {/* ========================================================= */}
-      {selectedMember && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-xs animate-in fade-in duration-200"
-          onClick={() => setSelectedMember(null)}
-        >
-          <div
-            className="bg-white rounded-[28px] max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 relative animate-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setSelectedMember(null)}
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Modal Portrait Header */}
-            <div className="relative h-64 sm:h-72 w-full bg-slate-100">
-              {selectedMember.photoUrl ? (
-                <img
-                  src={selectedMember.photoUrl}
-                  alt={selectedMember.fullName}
-                  className="w-full h-full object-cover object-top"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
-                  <span className="text-4xl font-serif font-bold">{getInitials(selectedMember.fullName)}</span>
-                  <User className="w-8 h-8 mt-2 opacity-40" />
-                </div>
-              )}
-
-              {/* Floating Role Pill Badge with Pointer Triangle */}
-              <div className="absolute top-4 left-4 z-10 max-w-[calc(100%-4.5rem)]">
-                <div className="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/40">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0" />
-                  <span className="truncate">{selectedMember.position}</span>
-                  <ArrowDownRight className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
-                  <span
-                    className="absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#136F4A]"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-
-              {/* Floating Term Badge */}
-              {selectedMember.termPeriod && (
-                <div className="absolute top-4 right-14 z-10">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#B45309] border border-amber-200 shadow-xs">
-                    <Calendar className="w-3.5 h-3.5 text-[#B45309]" />
-                    <span>{selectedMember.termPeriod}</span>
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 sm:p-7 space-y-4">
-              <div>
-                <h3 className="text-2xl font-serif font-bold text-[#0F172A] tracking-tight">
-                  {selectedMember.fullName}
-                </h3>
-                {selectedMember.qualification && (
-                  <div className="text-sm font-semibold text-[#136F4A] mt-1 flex items-center space-x-1.5">
-                    <Award className="w-4 h-4 text-[#136F4A] shrink-0" />
-                    <span>{selectedMember.qualification}</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="relative pl-4 border-l-3 border-[#136F4A] py-1 bg-slate-50 rounded-r-2xl">
-                <Quote className="w-5 h-5 text-emerald-300 mb-1" />
-                <p className="text-sm text-slate-700 italic leading-relaxed">
-                  {selectedMember.messageOrBio
-                    ? `"${selectedMember.messageOrBio}"`
-                    : '"Devoted to preserving sacred Islamic knowledge, nurturing steadfast character, and serving the students and community with integrity and vision."'}
-                </p>
-              </div>
-
-              <div className="pt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setSelectedMember(null)}
-                  className="px-5 py-2 rounded-full bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       )}
     </section>

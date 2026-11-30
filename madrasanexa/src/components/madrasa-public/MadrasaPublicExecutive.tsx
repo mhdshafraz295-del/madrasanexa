@@ -5,6 +5,7 @@ import {
   Calendar,
   Quote,
   User,
+  Sparkles,
 } from 'lucide-react';
 import type { ExecutiveMember, MadrasaThemeTokens } from '../../services/api';
 
@@ -18,6 +19,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
   theme: _theme,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isRevealed, setIsRevealed] = useState(false);
 
   // Filter only active members and sort by displayOrder
   const members = (executiveMembers || [])
@@ -44,7 +46,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
   const leadershipMembers = [president, principal].filter(Boolean) as ExecutiveMember[];
   const leadershipIds = new Set(leadershipMembers.map((m) => m.id));
 
-  // The remaining members for the persistent-card expanding deck
+  // The remaining members for the committee deck
   const committeeMembers = members.filter((m) => !leadershipIds.has(m.id));
 
   // Active state for committee deck
@@ -57,6 +59,35 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
       }
     }
   }, [committeeMembers, activeCommitteeId]);
+
+  // Scroll entrance animation observer with reduced-motion support
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setIsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsRevealed(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   if (totalMembers === 0) {
     return null;
@@ -86,15 +117,15 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     setActiveCommitteeId(committeeMembers[nextIdx].id);
   };
 
-  // Touch swipe support for mobile committee spotlight
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [touchEndX, setTouchEndX] = useState<number | null>(null);
-
   const handlePrevCommittee = () => {
     if (committeeMembers.length <= 1) return;
     const prevIdx = (currentCommitteeIdx - 1 + committeeMembers.length) % committeeMembers.length;
     setActiveCommitteeId(committeeMembers[prevIdx].id);
   };
+
+  // Touch swipe support for mobile committee spotlight
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.targetTouches[0].clientX);
@@ -117,7 +148,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     setTouchEndX(null);
   };
 
-  // Window visible cards for persistent-card expanding track (max 5 persistent cards around active)
+  // Window visible cards for desktop expanding track (max 5 persistent cards around active)
   const getVisibleCommitteeCards = () => {
     const len = committeeMembers.length;
     if (len <= 5) {
@@ -143,17 +174,36 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
       className="scroll-mt-28 py-8 sm:py-12 overflow-x-clip"
       aria-label="Executive Board & Leadership"
     >
+      <style>{`
+        .exec-reveal-up {
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .exec-reveal-up.is-revealed {
+          opacity: 1 !important;
+          transform: translateY(0) !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .exec-reveal-up {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+      <div className={`text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
+        <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
           <ShieldCheck className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Governance & Leadership</span>
         </div>
-        <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
+        <h2 className="text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Executive Committee & Board
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
-        <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        <div className="w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
+        <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Guiding the institution with visionary leadership, steadfast Islamic stewardship, and devoted community governance.
         </p>
       </div>
@@ -169,25 +219,23 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             } gap-6`}
           >
             {leadershipMembers.map((leader, lIdx) => {
-              const isOdd = lIdx % 2 === 0;
-              const motionClass = isOdd ? 'scroll-reveal-pinned-card-left' : 'scroll-reveal-pinned-card-right';
-              const delayClass = lIdx === 0 ? 'delay-100' : 'delay-200';
+              const delayClass = lIdx === 0 ? '' : 'delay-150';
 
               return (
                 <div
                   key={leader.id}
-                  className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row relative group`}
+                  className={`exec-reveal-up ${isRevealed ? 'is-revealed' : ''} ${delayClass} bg-white rounded-[26px] border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row relative group overflow-hidden`}
                 >
                   {/* Left Content Pane */}
                   <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4 relative z-10">
-                    {/* Badges: Clean Forest Green Leadership Pill + Term Period */}
+                    {/* Floating Pill Role Badge & Term Period */}
                     <div className="flex items-center flex-wrap gap-2">
-                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
-                        <ShieldCheck className="w-3.5 h-3.5 text-white shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
                         <span>{leader.position}</span>
                       </span>
                       {leader.termPeriod && (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
+                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-[#B45309] border border-amber-200/80 shadow-2xs">
                           <Calendar className="w-3 h-3 text-[#B45309]" />
                           <span>{leader.termPeriod}</span>
                         </span>
@@ -218,9 +266,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                     </div>
                   </div>
 
-                  {/* Right Portrait Pane */}
+                  {/* Right Rounded Portrait Pane */}
                   <div className="w-full sm:w-[200px] md:w-[220px] lg:w-[230px] shrink-0 p-3 sm:p-3.5 flex items-center justify-center bg-slate-50">
-                    <div className="w-full h-56 sm:h-full min-h-[220px] rounded-2xl overflow-hidden bg-white border border-slate-200 relative shadow-2xs">
+                    <div className="w-full h-56 sm:h-full min-h-[220px] rounded-2xl overflow-hidden bg-white border border-slate-200/80 relative shadow-2xs">
                       {leader.photoUrl ? (
                         <>
                           <img
@@ -258,11 +306,12 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
       {/* 2. BOARD & COMMITTEE MEMBERS (PERSISTENT-CARD EXPANDING)  */}
       {/* ========================================================= */}
       {committeeMembers.length > 0 && (
-        <div className="max-w-6xl mx-auto px-4 xl:px-6 relative scroll-reveal-frame-expand">
+        <div className={`max-w-6xl mx-auto px-4 xl:px-6 relative exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
           {/* Subheader if Leadership Spotlight is also present */}
           {leadershipMembers.length > 0 && (
             <div className="text-center mb-6 sm:mb-8">
               <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#136F4A]" />
                 <span>Board of Management & Committee Members</span>
               </div>
             </div>
@@ -279,23 +328,24 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                     onClick={() => !isCurrent && setActiveCommitteeId(member.id)}
                     className={`h-[380px] overflow-hidden shrink-0 transition-[width,flex-basis,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isCurrent
-                        ? 'w-[560px] xl:w-[640px] rounded-3xl bg-white border border-slate-200 shadow-lg relative flex select-text'
-                        : 'w-[115px] xl:w-[130px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-1 select-none'
+                        ? 'w-[560px] xl:w-[640px] rounded-[28px] bg-white border border-slate-200/90 shadow-md relative flex select-text'
+                        : 'w-[115px] xl:w-[130px] rounded-[22px] cursor-pointer relative group border border-slate-200/80 bg-slate-50 shadow-2xs hover:shadow-md hover:-translate-y-1 hover:border-emerald-300 select-none'
                     }`}
                     title={!isCurrent ? `View ${member.fullName} (${member.position})` : undefined}
                   >
                     {isCurrent ? (
-                      /* EXPANDED ACTIVE CARD CONTENT */
+                      /* EXPANDED ACTIVE CARD CONTENT (image_62de46.jpg style) */
                       <>
                         {/* Left Text Pane */}
                         <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between overflow-hidden relative z-10 transition-opacity duration-300 delay-150">
-                          {/* Top: Position & Term */}
+                          {/* Top: Floating Pill Role & Term */}
                           <div className="flex items-center flex-wrap gap-2">
-                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
-                              {member.position}
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                              <span>{member.position}</span>
                             </span>
                             {member.termPeriod && (
-                              <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
+                              <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-[#B45309] border border-amber-200/80 shadow-2xs">
                                 <Calendar className="w-3 h-3 text-[#B45309]" />
                                 <span>{member.termPeriod}</span>
                               </span>
@@ -326,9 +376,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                           </div>
                         </div>
 
-                        {/* Right Portrait Frame */}
-                        <div className="w-[220px] xl:w-[250px] shrink-0 p-3 flex items-center justify-center bg-slate-50">
-                          <div className="w-full h-full rounded-2xl overflow-hidden bg-white border border-slate-200 relative shadow-2xs">
+                        {/* Right Rounded Portrait Frame */}
+                        <div className="w-[220px] xl:w-[250px] shrink-0 p-3 sm:p-3.5 flex items-center justify-center bg-slate-50">
+                          <div className="w-full h-full rounded-2xl overflow-hidden bg-white border border-slate-200/80 relative shadow-2xs">
                             {member.photoUrl ? (
                               <>
                                 <img
@@ -383,9 +433,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                             <User className="w-4 h-4 mt-1 opacity-50" />
                           </div>
                         )}
-                        {/* Bottom dark navy overlay with Name & Position */}
+                        {/* Bottom overlay with Floating Pill Position & Name */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/30 to-transparent flex flex-col justify-end p-2.5 text-center">
-                          <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#136F4A] text-white truncate max-w-full mb-1">
+                          <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#136F4A] text-white truncate max-w-full mb-1 shadow-2xs">
                             {member.position}
                           </span>
                           <span className="text-xs font-bold text-white truncate">
@@ -416,10 +466,10 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Single Spotlight Card */}
-            <div className="w-full rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-              {/* Portrait Top Frame */}
-              <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-slate-50">
+            {/* Single Spotlight Card (image_62de46.jpg inspired) */}
+            <div className="w-full rounded-[24px] sm:rounded-[28px] bg-white border border-slate-200/90 shadow-sm overflow-hidden">
+              {/* Rounded Portrait Frame on Top */}
+              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-50">
                 {activeCommitteeMember.photoUrl ? (
                   <>
                     <img
@@ -445,22 +495,23 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   </div>
                 )}
 
-                {/* Position Pill Floating Bottom-Left */}
-                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-xs">
-                  {activeCommitteeMember.position}
+                {/* Floating Pill Role Badge on Portrait */}
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                  <span>{activeCommitteeMember.position}</span>
                 </div>
 
-                {/* Term Period Floating Bottom-Right */}
+                {/* Floating Term Badge on Portrait */}
                 {activeCommitteeMember.termPeriod && (
-                  <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 border border-slate-200 text-slate-700 shadow-xs flex items-center space-x-1">
+                  <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 text-[#B45309] border border-amber-200/80 shadow-xs flex items-center space-x-1">
                     <Calendar className="w-3 h-3 text-[#B45309]" />
                     <span>{activeCommitteeMember.termPeriod}</span>
                   </div>
                 )}
               </div>
 
-              {/* Details & Quote */}
-              <div className="p-5 sm:p-6 space-y-3">
+              {/* Card Details & Quote */}
+              <div className="p-5 sm:p-6 space-y-3 bg-white">
                 <div>
                   <h4 className="text-lg sm:text-xl font-bold font-serif text-[#0F172A] tracking-tight">
                     {activeCommitteeMember.fullName}
@@ -473,7 +524,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   )}
                 </div>
 
-                <div className="relative pl-3 border-l-2 border-emerald-500 py-1">
+                <div className="relative pl-3.5 border-l-2 border-[#136F4A] py-1 bg-slate-50/70 rounded-r-xl">
                   <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed line-clamp-4">
                     {activeCommitteeMember.messageOrBio
                       ? `"${activeCommitteeMember.messageOrBio}"`
@@ -485,7 +536,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 
             {/* Mobile Controls & Avatar Selector */}
             {committeeMembers.length > 1 && (
-              <div className="mt-5 space-y-3.5">
+              <div className="mt-4 space-y-3">
                 {/* Counter */}
                 <div className="flex items-center justify-center">
                   <span className="text-xs font-semibold text-slate-700 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">

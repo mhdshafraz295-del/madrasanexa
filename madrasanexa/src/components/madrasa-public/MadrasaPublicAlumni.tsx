@@ -330,10 +330,9 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         /* ========================================================================= */
         <div className="w-full">
           {/* --------------------------------------------------------------------- */}
-          {/* DESKTOP VIEW: PERSISTENT-CARD DECK (lg+)                              */}
-          {/* --------------------------------------------------------------------- */}
-          <div className="hidden lg:block">
-            <div className="flex items-stretch justify-center gap-3 xl:gap-3.5 max-w-6xl mx-auto overflow-hidden py-3">
+          {/* DESKTOP EXPANDING DECK TRACK */}
+          <div className="hidden lg:block max-w-6xl mx-auto px-4">
+            <div className="flex items-center justify-center gap-3.5 xl:gap-4 py-3">
               {visibleScholarCards.map((scholar) => {
                 const isCurrent = scholar.id === activeScholarId;
 
@@ -345,18 +344,18 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                         setActiveScholarId(scholar.id);
                       }
                     }}
-                    className={`h-[380px] overflow-hidden shrink-0 transition-[width,flex-basis,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`h-[360px] overflow-hidden shrink-0 transition-[width,flex-basis,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isCurrent
-                        ? 'w-[560px] xl:w-[640px] rounded-3xl bg-white border border-slate-200 shadow-lg relative flex select-text'
-                        : 'w-[115px] xl:w-[130px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-1 select-none'
+                        ? 'w-[560px] xl:w-[620px] rounded-3xl bg-white border border-slate-200 shadow-md relative flex select-text'
+                        : 'w-[110px] xl:w-[125px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-2xs hover:shadow-md hover:-translate-y-1 select-none'
                     }`}
                     title={!isCurrent ? `View ${scholar.fullName} (Batch ${scholar.batchYear})` : undefined}
                   >
                     {isCurrent ? (
                       /* ACTIVE CARD: EXPANDED SPOTLIGHT STAGE */
                       <div className="w-full h-full flex items-stretch">
-                        {/* Left Details Pane */}
-                        <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between overflow-hidden relative z-10">
+                        {/* Left Content Pane */}
+                        <div className="flex-1 p-6 flex flex-col justify-between overflow-hidden relative z-10 min-w-0">
                           <div className="space-y-3">
                             {/* Badges: Verified Scholar + Batch */}
                             <div className="flex items-center flex-wrap gap-2">
@@ -371,13 +370,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 
                             {/* Scholar Full Name */}
                             <div>
-                              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] tracking-tight leading-snug">
+                              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] tracking-tight leading-snug truncate">
                                 {scholar.fullName}
                               </h3>
                               {scholar.currentRole && (
-                                <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center gap-1.5">
+                                <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center gap-1.5 truncate">
                                   <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
-                                  <span>{scholar.currentRole}</span>
+                                  <span className="truncate">{scholar.currentRole}</span>
                                 </p>
                               )}
                             </div>
@@ -394,7 +393,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 
                           {/* Bottom Metadata: Degree / University / Location */}
                           <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
-                            <div className="flex items-center space-x-1.5 truncate">
+                            <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                               <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
                               <span className="truncate">{scholar.qualification || scholar.university || 'Alumni Scholar'}</span>
                             </div>
@@ -408,7 +407,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                         </div>
 
                         {/* Right Portrait Frame */}
-                        <div className="w-[220px] xl:w-[250px] shrink-0 p-3 flex items-center justify-center bg-slate-50">
+                        <div className="w-[210px] xl:w-[230px] shrink-0 p-3.5 flex items-center justify-center bg-slate-50">
                           <div className="w-full h-full rounded-2xl overflow-hidden bg-white border border-slate-200 relative shadow-2xs">
                             {scholar.photoUrl ? (
                               <>

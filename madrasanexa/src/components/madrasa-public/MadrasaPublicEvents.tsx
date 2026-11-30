@@ -143,14 +143,14 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
     <section id="events" className="scroll-mt-28 py-6">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <Calendar className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <Calendar className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Events & Gallery</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Upcoming Institutional Events & Albums
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
           Explore commemorative milestones, academic ceremonies, and student events.
         </p>
@@ -220,13 +220,13 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                       <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
                         <div className="flex items-center gap-1.5 pointer-events-auto">
                           <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0F172A]/85 text-white backdrop-blur-md shadow-xs">
-                            <Calendar className="w-3.5 h-3.5 text-blue-400" />
+                            <Calendar className="w-3.5 h-3.5 text-amber-400" />
                             <span>Institutional Event</span>
                           </span>
 
                           {photoCount > 1 && (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold shadow-xs">
-                              <Images className="w-3 h-3 text-blue-400" />
+                              <Images className="w-3 h-3 text-amber-400" />
                               <span>{photoCount} {photoCount === 1 ? 'Photo' : 'Photos'}</span>
                             </span>
                           )}
@@ -234,7 +234,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
 
                         {/* Right: Date / Time Badge */}
                         <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white backdrop-blur-md shadow-xs pointer-events-auto">
-                          <Calendar className="w-3 h-3 text-blue-400" />
+                          <Calendar className="w-3 h-3 text-amber-400" />
                           <span>{event.date}</span>
                         </span>
                       </div>
@@ -242,7 +242,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                       {/* Hover Overlay with Full Album Trigger */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover/cover:opacity-100 transition-opacity duration-300 flex items-end p-4 pointer-events-none">
                         <span className="text-white text-xs font-semibold flex items-center gap-2">
-                          <Eye className="w-4 h-4 text-blue-400" />
+                          <Eye className="w-4 h-4 text-amber-400" />
                           <span>Click to Open Full Album Viewer</span>
                         </span>
                       </div>
@@ -293,10 +293,10 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                               {isLastWithHidden ? (
                                 <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white transition-all group-hover/thumb:bg-black/80">
                                   <span className="font-serif font-bold text-base sm:text-lg leading-none">+{hiddenCount}</span>
-                                  <span className="text-[10px] font-semibold text-blue-400 tracking-wider uppercase mt-0.5">More</span>
+                                  <span className="text-[10px] font-semibold text-amber-400 tracking-wider uppercase mt-0.5">More</span>
                                 </div>
                               ) : (
-                                <div className="absolute inset-0 bg-[#1D63ED]/20 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                                <div className="absolute inset-0 bg-[#136F4A]/20 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
                                   <Eye className="w-3.5 h-3.5 text-white" />
                                 </div>
                               )}
@@ -313,8 +313,8 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                   <div>
                     {albumImages.length === 0 && (
                       <div className="flex items-center justify-between gap-2 mb-3.5">
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1D63ED] border border-blue-100 shadow-2xs">
-                          <Calendar className="w-3.5 h-3.5 text-[#1D63ED]" />
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#136F4A] border border-emerald-100 shadow-2xs">
+                          <Calendar className="w-3.5 h-3.5 text-[#136F4A]" />
                           <span>Institutional Event</span>
                         </span>
 
@@ -326,7 +326,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                     )}
 
                     {/* Event Title */}
-                    <h3 className="text-base sm:text-lg font-serif font-bold mb-2 leading-snug line-clamp-2 text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
+                    <h3 className="text-base sm:text-lg font-serif font-bold mb-2 leading-snug line-clamp-2 text-[#0F172A] group-hover:text-[#136F4A] transition-colors">
                       {event.title}
                     </h3>
 
@@ -342,7 +342,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                     {/* Event Location */}
                     {event.location ? (
                       <div className="flex items-center space-x-2 text-xs text-slate-600 font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#1D63ED] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#136F4A] shrink-0" />
                         <span className="truncate">{event.location}</span>
                       </div>
                     ) : null}
@@ -352,7 +352,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenAlbum(event, effectiveCoverIdx)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D63ED] hover:bg-[#174ec7] text-white shadow-xs hover:shadow-sm cursor-pointer transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] hover:bg-[#0F5132] text-white shadow-xs hover:shadow-sm cursor-pointer transition-all"
                       >
                         <Images className="w-3.5 h-3.5 text-white" />
                         <span>Open Full Album ({photoCount} {photoCount === 1 ? 'Photo' : 'Photos'})</span>

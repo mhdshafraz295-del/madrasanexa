@@ -111,8 +111,8 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
 
         {/* 1. Live Hijri Date Pill & Mobile Controls Header */}
         <div className="w-full md:w-auto flex items-center justify-between md:justify-start gap-3 shrink-0">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#1D63ED] text-xs font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-[#1D63ED] shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-[#136F4A] text-xs font-semibold">
+            <Calendar className="w-3.5 h-3.5 text-[#136F4A] shrink-0" />
             <span className="tracking-tight">{hijriDate}</span>
           </div>
 
@@ -125,7 +125,7 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
               type="button"
               onClick={handlePrev}
               aria-label="Previous quote"
-              className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#1D63ED] transition shadow-2xs active:scale-95 cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#136F4A] transition shadow-2xs active:scale-95 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -133,7 +133,7 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
               type="button"
               onClick={handleNext}
               aria-label="Next quote"
-              className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#1D63ED] transition shadow-2xs active:scale-95 cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#136F4A] transition shadow-2xs active:scale-95 cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -162,8 +162,8 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
             {/* English Translation & Source Citation */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-[15px] font-medium text-slate-700">
               <span>{activeQuote.english}</span>
-              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#1D63ED] shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1D63ED] shrink-0" />
+              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#136F4A] shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#136F4A] shrink-0" />
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span>{activeQuote.source}</span>
               </span>
@@ -180,7 +180,7 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
             type="button"
             onClick={handlePrev}
             aria-label="Previous sacred quote"
-            className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#1D63ED] transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#136F4A] transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -188,7 +188,7 @@ export const MadrasaPublicKnowledgeStrip: React.FC<MadrasaPublicKnowledgeStripPr
             type="button"
             onClick={handleNext}
             aria-label="Next sacred quote"
-            className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#1D63ED] transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 hover:text-[#136F4A] transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

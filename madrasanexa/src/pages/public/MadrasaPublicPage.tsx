@@ -80,7 +80,7 @@ export const MadrasaPublicPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
-        <div className="w-12 h-12 border-4 border-[#1D63ED] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="w-12 h-12 border-4 border-[#136F4A] border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-[#0F172A] font-semibold text-sm tracking-wide">Loading institutional portal...</p>
       </div>
     );
@@ -90,7 +90,7 @@ export const MadrasaPublicPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
-          <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#1D63ED]">
+          <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#136F4A]">
             <AlertCircle className="w-8 h-8" />
           </div>
           <h2 className="text-2xl font-serif font-bold text-[#0F172A] mb-2">Portal Unavailable</h2>
@@ -99,7 +99,7 @@ export const MadrasaPublicPage: React.FC = () => {
           </p>
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#1D63ED] text-white font-medium text-sm hover:bg-[#174ec7] transition-colors shadow-xs"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#136F4A] text-white font-medium text-sm hover:bg-[#0F5132] transition-colors shadow-xs"
           >
             Return to MadrasaNexa Home
           </Link>

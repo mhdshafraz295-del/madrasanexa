@@ -63,9 +63,9 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
         />
       </div>
 
-      {/* Crisp Dark Navy Scrim Overlay: high contrast and clean typography */}
+      {/* Deep Forest Green & Crisp Dark Navy Scrim Overlay: high contrast and clean typography */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/92 via-[#0F172A]/82 to-[#0F172A]/65 sm:bg-gradient-to-r sm:from-[#0F172A]/95 sm:via-[#0F172A]/85 sm:via-55% sm:to-[#0F172A]/50 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/92 via-[#0F5132]/85 to-[#0F172A]/65 sm:bg-gradient-to-r sm:from-[#0F172A]/95 sm:via-[#0F5132]/85 sm:via-55% sm:to-[#0F172A]/50 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -77,10 +77,10 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
           <div className="lg:col-span-7 xl:col-span-8 text-center lg:text-left min-w-0">
             {/* Institutional Accreditation / Excellence Badge */}
             <div className="scroll-reveal-text inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-5 sm:mb-6 shadow-xs max-w-full">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
               <span className="text-center">Established Arabic & Islamic College</span>
-              <span className="w-1 h-1 rounded-full bg-blue-400 hidden sm:inline-block" />
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-400 shrink-0 hidden sm:inline-block" />
+              <span className="w-1 h-1 rounded-full bg-[#EAB308] hidden sm:inline-block" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#EAB308] shrink-0 hidden sm:inline-block" />
             </div>
 
             {/* Institution Title / Headline in Serif */}
@@ -103,7 +103,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
               {hasActiveAdmissions ? (
                 <Link
                   to={`/madrasa/${slug}/admissions?apply=true`}
-                  className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#1D63ED] hover:bg-[#174ec7] shadow-xs hover:shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#136F4A] hover:bg-[#0F5132] shadow-xs hover:shadow-md transition-all cursor-pointer"
                 >
                   <GraduationCap className="w-4 h-4 text-white" />
                   <span>Apply for Admissions</span>
@@ -113,7 +113,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
                 <a
                   href="#about"
                   onClick={(e) => handleScrollToSection(e, '#about')}
-                  className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#1D63ED] hover:bg-[#174ec7] shadow-xs hover:shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#136F4A] hover:bg-[#0F5132] shadow-xs hover:shadow-md transition-all cursor-pointer"
                 >
                   <span>Explore Our Institution</span>
                   <ArrowDown className="w-4 h-4 text-white" />
@@ -132,8 +132,8 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
             {/* Active Admissions Callout Pill */}
             {hasActiveAdmissions && activeIntakeName ? (
-              <div className="scroll-reveal-text delay-250 mt-5 sm:mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-blue-400/40 text-white max-w-full">
-                <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping shrink-0" />
+              <div className="scroll-reveal-text delay-250 mt-5 sm:mt-6 inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-[#EAB308]/40 text-white max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#EAB308] animate-ping shrink-0" />
                 <span className="truncate">
                   Now Enrolling: {activeIntakeName} {activeAcademicYear ? `(${activeAcademicYear})` : ''}
                 </span>
@@ -147,11 +147,11 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
               {/* Minimalist Pinned Card Clasp Cue */}
               <div className="pinned-card-cue" aria-hidden="true" />
 
-              <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-4">
-                <Sparkles className="w-6 h-6 text-[#1D63ED]" />
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-4">
+                <Sparkles className="w-6 h-6 text-[#EAB308]" />
               </div>
 
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D63ED] block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#136F4A] block mb-1">
                 {hasActiveAdmissions ? 'Active Enrollment' : 'Institutional Excellence'}
               </span>
 
@@ -170,7 +170,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
               {hasActiveAdmissions ? (
                 <Link
                   to={`/madrasa/${slug}/admissions?apply=true`}
-                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#136F4A] hover:bg-[#0F5132] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
                 >
                   <span>Enroll Online Now</span>
                   <ChevronRight className="w-4 h-4 text-white" />
@@ -179,7 +179,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
                 <a
                   href="#about"
                   onClick={(e) => handleScrollToSection(e, '#about')}
-                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full bg-[#136F4A] hover:bg-[#0F5132] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
                 >
                   <span>Discover Our Story</span>
                   <ChevronRight className="w-4 h-4 text-white" />

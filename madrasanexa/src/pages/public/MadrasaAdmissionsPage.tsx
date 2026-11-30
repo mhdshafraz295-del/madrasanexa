@@ -248,7 +248,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
-        <div className="w-10 h-10 border-4 border-[#1D63ED] border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 border-[#136F4A] border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-[#334155] text-sm font-medium">Loading admissions portal...</p>
       </div>
     );
@@ -267,7 +267,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
           </p>
           <Link
             to={slug ? `/madrasa/${slug}` : '/'}
-            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1D63ED] text-white font-semibold text-xs uppercase tracking-wider hover:bg-[#174ec7] transition-colors"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#136F4A] text-white font-semibold text-xs uppercase tracking-wider hover:bg-[#0F5132] transition-colors"
           >
             Return to Madrasa Portal
           </Link>
@@ -281,7 +281,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
     activeAdmissionPeriods = [],
   } = data;
   const theme = resolvePublicTheme(data.theme);
-  const primaryColor = theme.primaryBtnBg || '#1D63ED';
+  const primaryColor = theme.primaryBtnBg || '#136F4A';
   const effectiveHeroImage = data.heroImageUrl || '/assest/images/bg.login.png';
 
   return (
@@ -304,9 +304,9 @@ export const MadrasaAdmissionsPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
           <Link
             to={`/madrasa/${slug}`}
-            className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-[#0F172A] hover:text-[#1D63ED] transition-colors px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 min-w-0 flex-1 sm:flex-initial"
+            className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-[#0F172A] hover:text-[#136F4A] transition-colors px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-200 hover:border-emerald-200 hover:bg-emerald-50/50 min-w-0 flex-1 sm:flex-initial"
           >
-            <ArrowLeft className="w-4 h-4 shrink-0 text-[#1D63ED]" />
+            <ArrowLeft className="w-4 h-4 shrink-0 text-[#136F4A]" />
             <span className="truncate">Return to {madrasa.name}</span>
           </Link>
 
@@ -325,8 +325,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                 {madrasa.initials || madrasa.name.slice(0, 2).toUpperCase()}
               </div>
             )}
-            <div className="flex items-center space-x-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D63ED] border border-blue-100">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#1D63ED]" />
+            <div className="flex items-center space-x-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#136F4A] border border-emerald-100">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#136F4A]" />
               <span className="hidden xs:inline sm:inline">Official Admissions Desk</span>
               <span className="xs:hidden sm:hidden">Admissions</span>
             </div>
@@ -365,7 +365,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="scroll-reveal-text inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold uppercase tracking-wider mb-5">
-            <Sparkles className="w-3.5 h-3.5 text-blue-300" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span>Official Student Enrollment</span>
           </div>
 
@@ -385,7 +385,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleOpenApplication(activeAdmissionPeriods[0])}
-                className="inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-all cursor-pointer"
+                className="inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-[#136F4A] hover:bg-[#0F5132] transition-all cursor-pointer shadow-xs"
               >
                 <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 <span>Apply for Open Intake</span>
@@ -401,7 +401,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
         {/* Active Intake Cycles */}
         <section className="w-full max-w-2xl mx-auto">
           <div className="text-center mb-8">
-            <span className="scroll-reveal-text inline-block text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D63ED] border border-blue-100">
+            <span className="scroll-reveal-text inline-block text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#136F4A] border border-emerald-100">
               Open Admissions
             </span>
             <h2
@@ -413,7 +413,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
               Currently open admission periods accepting online candidate applications.
             </p>
             <div
-              className="w-12 h-0.5 mx-auto rounded-full mt-3 bg-[#1D63ED]"
+              className="w-12 h-0.5 mx-auto rounded-full mt-3 bg-[#136F4A]"
             />
           </div>
 
@@ -431,7 +431,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                 return (
                   <div
                     key={period.id}
-                    className={`${motionClass} delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-blue-200 transition-all flex flex-col justify-between relative group shadow-xs hover:shadow-md`}
+                    className={`${motionClass} delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-emerald-200 transition-all flex flex-col justify-between relative group shadow-xs hover:shadow-md`}
                   >
                     {/* Minimalist Pinned Card Clasp Cue */}
                     <div className="pinned-card-cue" aria-hidden="true" />
@@ -441,8 +441,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       <span className="text-xs font-mono font-bold px-2.5 py-1 bg-slate-100 text-[#0F172A] rounded-md border border-slate-200">
                         {period.code}
                       </span>
-                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#1D63ED] border border-blue-100">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1D63ED]" />
+                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#136F4A] border border-emerald-100">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#136F4A]" />
                         <span>Accepting Applications</span>
                       </span>
                     </div>
@@ -452,7 +452,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     >
                       {period.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#1D63ED] mb-4">
+                    <p className="text-xs font-semibold text-[#136F4A] mb-4">
                       Academic Year: {period.academicYear}
                     </p>
 
@@ -466,7 +466,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       {period.capacity && (
                         <div className="flex items-center justify-between pt-1.5 border-t border-slate-200">
                           <span className="text-[#475569]">Intake Capacity:</span>
-                          <span className="font-bold text-[#1D63ED]">{period.capacity} Students</span>
+                          <span className="font-bold text-[#136F4A]">{period.capacity} Students</span>
                         </div>
                       )}
                     </div>
@@ -482,7 +482,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleOpenApplication(period)}
-                      className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#1D63ED] hover:bg-[#174ec7] text-white transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#136F4A] hover:bg-[#0F5132] text-white transition-all cursor-pointer shadow-xs"
                     >
                       <FileText className="w-4 h-4 text-white" />
                       <span>Apply Now</span>
@@ -495,7 +495,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
             </div>
           ) : (
             <div className="scroll-reveal-card w-full max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-8 text-center">
-              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-[#1D63ED]">
+              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-[#136F4A]">
                 <Clock className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-[#0F172A] mb-1">No Open Admissions Currently</h3>
@@ -508,8 +508,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
 
         {/* General Application Requirements */}
         <section className="scroll-reveal-frame-expand bg-white rounded-2xl border border-slate-200 p-7 sm:p-9">
-          <div className="flex items-center space-x-2.5 text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-3">
-            <BookOpen className="w-4 h-4 text-[#1D63ED]" />
+          <div className="flex items-center space-x-2.5 text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-3">
+            <BookOpen className="w-4 h-4 text-[#136F4A]" />
             <span>Admissions Guidance</span>
           </div>
           <h2
@@ -519,25 +519,25 @@ export const MadrasaAdmissionsPage: React.FC = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
             <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Parent / legal guardian must accompany the applicant during in-person verification.</span>
             </div>
             <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Valid identification documentation (birth certificate, previous school records if applicable).</span>
             </div>
             <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Basic interview and oral assessment for class assignment and baseline readiness.</span>
             </div>
             <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Commitment to institutional code of conduct and attendance discipline.</span>
@@ -555,18 +555,18 @@ export const MadrasaAdmissionsPage: React.FC = () => {
             {madrasa.contactPhone && (
               <a
                 href={`tel:${madrasa.contactPhone}`}
-                className="inline-flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#1D63ED] hover:bg-white hover:border-[#1D63ED] transition-colors"
+                className="inline-flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#136F4A] hover:bg-white hover:border-[#136F4A] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#1D63ED]" />
+                <Phone className="w-3.5 h-3.5 text-[#136F4A]" />
                 <span>{madrasa.contactPhone}</span>
               </a>
             )}
             {madrasa.contactEmail && (
               <a
                 href={`mailto:${madrasa.contactEmail}`}
-                className="inline-flex items-center space-x-2 max-w-full px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#1D63ED] hover:bg-white hover:border-[#1D63ED] transition-colors"
+                className="inline-flex items-center space-x-2 max-w-full px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#136F4A] hover:bg-white hover:border-[#136F4A] transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 shrink-0 text-[#1D63ED]" />
+                <Mail className="w-3.5 h-3.5 shrink-0 text-[#136F4A]" />
                 <span className="break-all">{madrasa.contactEmail}</span>
               </a>
             )}
@@ -590,7 +590,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
             {!submissionResult ? (
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 shrink-0">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-blue-200 bg-blue-50 text-[#1D63ED]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-emerald-200 bg-emerald-50 text-[#136F4A]">
                     {selectedPeriod.code} • {selectedPeriod.academicYear}
                   </span>
                   <h3 className="text-lg font-bold text-[#0F172A] mt-1">
@@ -609,8 +609,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
             ) : (
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0 screen-only-controls print:hidden">
                 <div className="flex items-center space-x-2">
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-blue-200 bg-blue-50 text-[#1D63ED]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1D63ED]" />
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-emerald-200 bg-emerald-50 text-[#136F4A]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#136F4A]" />
                     <span>Application Registered</span>
                   </span>
                   <span className="text-xs text-[#475569] font-medium hidden sm:inline">Official Confirmation Receipt Ready</span>
@@ -650,7 +650,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           <h2 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
                             {submissionResult.madrasaName || madrasa.name}
                           </h2>
-                          <div className="text-xs font-bold tracking-wider uppercase mt-0.5 text-[#1D63ED]">
+                          <div className="text-xs font-bold tracking-wider uppercase mt-0.5 text-[#136F4A]">
                             ONLINE ADMISSION CONFIRMATION
                           </div>
                           <p className="text-[11px] text-[#475569] mt-0.5">
@@ -660,8 +660,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       </div>
 
                       <div className="sm:text-right shrink-0">
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-blue-200 bg-blue-50 text-[#1D63ED] uppercase tracking-wide">
-                          <CheckCircle2 className="w-3 h-3 text-[#1D63ED]" />
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-emerald-200 bg-emerald-50 text-[#136F4A] uppercase tracking-wide">
+                          <CheckCircle2 className="w-3 h-3 text-[#136F4A]" />
                           <span>Registered</span>
                         </span>
                         <div className="text-[10px] font-mono text-slate-400 mt-1">Official Receipt</div>
@@ -669,7 +669,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     </div>
 
                     {/* Accent Divider */}
-                    <div className="h-0.5 rounded-full bg-[#1D63ED]" />
+                    <div className="h-0.5 rounded-full bg-[#136F4A]" />
 
                     {/* Application Reference Number Card */}
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -692,7 +692,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={handleCopyReference}
-                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-colors cursor-pointer"
+                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#136F4A] hover:bg-[#0F5132] transition-colors cursor-pointer shadow-xs"
                           title="Copy reference number"
                         >
                           <Copy className="w-3.5 h-3.5" />
@@ -763,8 +763,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     </div>
 
                     {/* Strict Email Notice Box */}
-                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-slate-700">
-                      <Mail className="w-4 h-4 shrink-0 mt-0.5 text-[#1D63ED]" />
+                    <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-slate-700">
+                      <Mail className="w-4 h-4 shrink-0 mt-0.5 text-[#136F4A]" />
                       <div className="space-y-0.5 leading-relaxed min-w-0">
                         <p className="font-semibold text-[#0F172A]">
                           Admission decisions and status updates are communicated strictly via email.
@@ -802,7 +802,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-colors cursor-pointer"
+                      className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-[#136F4A] hover:bg-[#0F5132] transition-colors cursor-pointer shadow-xs"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Print Confirmation</span>
@@ -829,7 +829,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   {/* Section 1: Applicant Information */}
                   <div className="space-y-3">
                     <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
-                      <User className="w-3.5 h-3.5 text-[#1D63ED]" />
+                      <User className="w-3.5 h-3.5 text-[#136F4A]" />
                       <span>Applicant Information</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -843,7 +843,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={applicantName}
                           onChange={(e) => setApplicantName(e.target.value)}
                           placeholder="e.g. Mohammed Ahmed Farhan"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
 
@@ -856,7 +856,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           required
                           value={dateOfBirth}
                           onChange={(e) => setDateOfBirth(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
 
@@ -867,7 +867,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                         <select
                           value={gender}
                           onChange={(e) => setGender(e.target.value as 'MALE' | 'FEMALE')}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A] bg-white text-slate-900"
                         >
                           <option value="MALE">Male</option>
                           <option value="FEMALE">Female</option>
@@ -879,7 +879,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   {/* Section 2: Parent / Legal Guardian Details */}
                   <div className="space-y-3 pt-4 border-t border-slate-100">
                     <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#1D63ED]" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#136F4A]" />
                       <span>Parent / Legal Guardian Details</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -893,7 +893,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianName}
                           onChange={(e) => setGuardianName(e.target.value)}
                           placeholder="e.g. Ahmed Farhan"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
 
@@ -904,7 +904,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                         <select
                           value={guardianRelationship}
                           onChange={(e) => setGuardianRelationship(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A] bg-white text-slate-900"
                         >
                           <option value="Father">Father</option>
                           <option value="Mother">Mother</option>
@@ -923,7 +923,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianPhone}
                           onChange={(e) => setGuardianPhone(e.target.value)}
                           placeholder="e.g. +94 77 123 4567"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
 
@@ -937,7 +937,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianEmail}
                           onChange={(e) => setGuardianEmail(e.target.value)}
                           placeholder="e.g. parent@example.com"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                         <p className="text-[10px] text-[#475569] mt-1">
                           Important: Application confirmations & status updates are sent strictly by email.
@@ -954,7 +954,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
                           placeholder="Street address, city, postal code"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
                     </div>
@@ -963,7 +963,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   {/* Section 3: Academic Preference */}
                   <div className="space-y-3 pt-4 border-t border-slate-100">
                     <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#1D63ED]" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#136F4A]" />
                       <span>Academic Preference</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -974,7 +974,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                         <select
                           value={appliedClassId}
                           onChange={(e) => setAppliedClassId(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A] bg-white text-slate-900"
                         >
                           <option value="">-- Let Institution Determine --</option>
                           {academicSectionsList.map((sec) => (
@@ -994,7 +994,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={previousSchool}
                           onChange={(e) => setPreviousSchool(e.target.value)}
                           placeholder="e.g. Al-Hikmah Primary School"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#136F4A] focus:border-[#136F4A]"
                         />
                       </div>
                     </div>
@@ -1004,7 +1004,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   <div className="space-y-3 pt-4 border-t border-slate-100">
                     <div className="flex flex-wrap items-center justify-between gap-1">
                       <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
-                        <Upload className="w-3.5 h-3.5 text-[#1D63ED]" />
+                        <Upload className="w-3.5 h-3.5 text-[#136F4A]" />
                         <span>Supporting Documents</span>
                       </h4>
                       <span className="text-[11px] text-slate-400">PDF, JPG, PNG (Max 5MB)</span>
@@ -1014,9 +1014,9 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       <div className="flex items-center space-x-3">
                         <label className="cursor-pointer inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-[#0F172A]">
                           {uploadingDoc ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D63ED]" />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#136F4A]" />
                           ) : (
-                            <Upload className="w-3.5 h-3.5 text-[#1D63ED]" />
+                            <Upload className="w-3.5 h-3.5 text-[#136F4A]" />
                           )}
                           <span>{uploadingDoc ? 'Uploading...' : 'Attach Document'}</span>
                           <input
@@ -1062,7 +1062,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   {/* Section 5: Declaration & Privacy Consent */}
                   <div className="space-y-3 pt-4 border-t border-slate-100">
                     <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#1D63ED]" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#136F4A]" />
                       <span>Declaration & Privacy Consent</span>
                     </h4>
                     <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -1099,7 +1099,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   type="submit"
                   form="public-admissions-form"
                   disabled={submitting || uploadingDoc}
-                  className="bg-[#1D63ED] hover:bg-[#174ec7] inline-flex items-center space-x-2 px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white transition-all disabled:opacity-50 cursor-pointer"
+                  className="bg-[#136F4A] hover:bg-[#0F5132] inline-flex items-center space-x-2 px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white transition-all disabled:opacity-50 cursor-pointer shadow-xs"
                 >
                   {submitting ? (
                     <>

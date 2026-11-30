@@ -24,9 +24,9 @@ export const IslamicSectionDivider: React.FC<IslamicSectionDividerProps> = ({
     ? 'from-transparent via-white/30 to-white/70'
     : 'from-transparent via-slate-300 to-slate-200';
 
-  const starColor = isLight ? 'text-white/85' : 'text-[#1D63ED]';
-  const diamondColor = isLight ? 'fill-white/60' : 'fill-slate-300';
-  const centerDotFill = isLight ? '#0F172A' : '#1D63ED';
+  const starColor = isLight ? 'text-white/85' : 'text-[#136F4A]';
+  const diamondColor = isLight ? 'fill-white/60' : 'fill-[#EAB308]/60';
+  const centerDotFill = isLight ? '#0F172A' : '#136F4A';
 
   return (
     <div

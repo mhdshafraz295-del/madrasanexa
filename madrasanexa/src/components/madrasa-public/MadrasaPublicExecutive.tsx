@@ -122,14 +122,14 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     >
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Governance & Leadership</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Executive Committee & Board
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Guiding the institution with visionary leadership, steadfast Islamic stewardship, and devoted community governance.
         </p>
@@ -159,15 +159,15 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   <div className="pinned-card-cue" aria-hidden="true" />
                   {/* Left Content Pane */}
                   <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4 relative z-10">
-                    {/* Badges: Clean Royal Blue Leadership Pill + Term Period */}
+                    {/* Badges: Clean Forest Green Leadership Pill + Term Period */}
                     <div className="flex items-center flex-wrap gap-2">
-                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D63ED] text-white shadow-2xs">
+                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-white shrink-0" />
                         <span>{leader.position}</span>
                       </span>
                       {leader.termPeriod && (
                         <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
-                          <Calendar className="w-3 h-3 text-[#1D63ED]" />
+                          <Calendar className="w-3 h-3 text-[#B45309]" />
                           <span>{leader.termPeriod}</span>
                         </span>
                       )}
@@ -175,7 +175,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 
                     {/* Leadership Message / Quote */}
                     <div className="relative py-1">
-                      <Quote className="w-5 h-5 text-blue-200 absolute -top-1 -left-1 pointer-events-none" />
+                      <Quote className="w-5 h-5 text-emerald-200 absolute -top-1 -left-1 pointer-events-none" />
                       <p className="text-xs sm:text-sm leading-relaxed text-slate-700 font-medium italic pl-4 line-clamp-5">
                         {leader.messageOrBio
                           ? `"${leader.messageOrBio}"`
@@ -185,12 +185,12 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 
                     {/* Name & Qualifications */}
                     <div className="pt-2 border-t border-slate-100">
-                      <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0F172A] group-hover:text-[#1D63ED] transition-colors tracking-tight">
+                      <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0F172A] group-hover:text-[#136F4A] transition-colors tracking-tight">
                         {leader.fullName}
                       </h3>
                       {leader.qualification && (
-                        <div className="text-xs sm:text-sm font-semibold text-[#1D63ED] mt-0.5 flex items-center space-x-1.5">
-                          <Award className="w-3.5 h-3.5 text-[#1D63ED] shrink-0" />
+                        <div className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center space-x-1.5">
+                          <Award className="w-3.5 h-3.5 text-[#136F4A] shrink-0" />
                           <span>{leader.qualification}</span>
                         </div>
                       )}
@@ -213,13 +213,13 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                               if (fallback) (fallback as HTMLElement).style.display = 'flex';
                             }}
                           />
-                          <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                          <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                             <span className="text-3xl font-bold font-serif">{getInitials(leader.fullName)}</span>
                             <User className="w-6 h-6 mt-1.5 opacity-40" />
                           </div>
                         </>
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                           <span className="text-3xl font-bold font-serif">{getInitials(leader.fullName)}</span>
                           <User className="w-6 h-6 mt-1.5 opacity-40" />
                         </div>
@@ -241,7 +241,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           {/* Subheader if Leadership Spotlight is also present */}
           {leadershipMembers.length > 0 && (
             <div className="text-center mb-6 sm:mb-8">
-              <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
+              <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
                 <span>Board of Management & Committee Members</span>
               </div>
             </div>
@@ -270,12 +270,12 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                         <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between overflow-hidden relative z-10 transition-opacity duration-300 delay-150">
                           {/* Top: Position & Term */}
                           <div className="flex items-center flex-wrap gap-2">
-                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D63ED] text-white shadow-2xs">
+                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
                               {member.position}
                             </span>
                             {member.termPeriod && (
                               <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
-                                <Calendar className="w-3 h-3 text-[#1D63ED]" />
+                                <Calendar className="w-3 h-3 text-[#B45309]" />
                                 <span>{member.termPeriod}</span>
                               </span>
                             )}
@@ -283,7 +283,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 
                           {/* Middle: Crisp Quote */}
                           <div className="relative my-auto py-2">
-                            <Quote className="w-5 h-5 text-blue-200 absolute -top-1 -left-1 pointer-events-none" />
+                            <Quote className="w-5 h-5 text-emerald-200 absolute -top-1 -left-1 pointer-events-none" />
                             <p className="text-xs sm:text-sm xl:text-[14.5px] leading-relaxed text-slate-700 font-medium italic pl-4 line-clamp-4">
                               {member.messageOrBio
                                 ? `"${member.messageOrBio}"`
@@ -297,8 +297,8 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                               {member.fullName}
                             </h4>
                             {member.qualification && (
-                              <div className="text-xs font-semibold text-[#1D63ED] mt-0.5 flex items-center space-x-1.5 truncate">
-                                <Award className="w-3.5 h-3.5 text-[#1D63ED] shrink-0" />
+                              <div className="text-xs font-semibold text-[#136F4A] mt-0.5 flex items-center space-x-1.5 truncate">
+                                <Award className="w-3.5 h-3.5 text-[#136F4A] shrink-0" />
                                 <span className="truncate">{member.qualification}</span>
                               </div>
                             )}
@@ -321,13 +321,13 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                                     if (fb) (fb as HTMLElement).style.display = 'flex';
                                   }}
                                 />
-                                <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                                <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                                   <span className="text-3xl font-bold font-serif">{getInitials(member.fullName)}</span>
                                   <User className="w-6 h-6 mt-1.5 opacity-40" />
                                 </div>
                               </>
                             ) : (
-                              <div className="w-full h-full flex flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                              <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                                 <span className="text-3xl font-bold font-serif">{getInitials(member.fullName)}</span>
                                 <User className="w-6 h-6 mt-1.5 opacity-40" />
                               </div>
@@ -351,20 +351,20 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                                 if (fb) (fb as HTMLElement).style.display = 'flex';
                               }}
                             />
-                            <div className="exec-fallback-mini hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                            <div className="exec-fallback-mini hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                               <span className="text-xl font-bold font-serif">{getInitials(member.fullName)}</span>
                               <User className="w-4 h-4 mt-1 opacity-50" />
                             </div>
                           </>
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                             <span className="text-xl font-bold font-serif">{getInitials(member.fullName)}</span>
                             <User className="w-4 h-4 mt-1 opacity-50" />
                           </div>
                         )}
                         {/* Bottom dark navy overlay with Name & Position */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/30 to-transparent flex flex-col justify-end p-2.5 text-center">
-                          <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#1D63ED] text-white truncate max-w-full mb-1">
+                          <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#136F4A] text-white truncate max-w-full mb-1">
                             {member.position}
                           </span>
                           <span className="text-xs font-bold text-white truncate">
@@ -385,7 +385,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   type="button"
                   onClick={handlePrevCommittee}
                   aria-label="Previous Committee Member"
-                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#1D63ED] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -398,7 +398,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   type="button"
                   onClick={handleNextCommittee}
                   aria-label="Next Committee Member"
-                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#1D63ED] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -425,27 +425,27 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                         if (fb) (fb as HTMLElement).style.display = 'flex';
                       }}
                     />
-                    <div className="exec-active-fallback hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                    <div className="exec-active-fallback hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                       <span className="text-4xl font-serif font-bold">{getInitials(activeCommitteeMember.fullName)}</span>
                       <User className="w-7 h-7 mt-2 opacity-40" />
                     </div>
                   </>
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center bg-blue-50 text-[#1D63ED]">
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                     <span className="text-4xl font-serif font-bold">{getInitials(activeCommitteeMember.fullName)}</span>
                     <User className="w-7 h-7 mt-2 opacity-40" />
                   </div>
                 )}
 
                 {/* Position Pill Floating Bottom-Left */}
-                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D63ED] text-white shadow-xs">
+                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-xs">
                   {activeCommitteeMember.position}
                 </div>
 
                 {/* Term Period Floating Bottom-Right */}
                 {activeCommitteeMember.termPeriod && (
                   <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 border border-slate-200 text-slate-700 shadow-xs flex items-center space-x-1">
-                    <Calendar className="w-3 h-3 text-[#1D63ED]" />
+                    <Calendar className="w-3 h-3 text-[#B45309]" />
                     <span>{activeCommitteeMember.termPeriod}</span>
                   </div>
                 )}
@@ -458,14 +458,14 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                     {activeCommitteeMember.fullName}
                   </h4>
                   {activeCommitteeMember.qualification && (
-                    <div className="text-xs sm:text-sm font-semibold text-[#1D63ED] mt-0.5 flex items-center space-x-1.5">
-                      <Award className="w-3.5 h-3.5 text-[#1D63ED] shrink-0" />
+                    <div className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center space-x-1.5">
+                      <Award className="w-3.5 h-3.5 text-[#136F4A] shrink-0" />
                       <span>{activeCommitteeMember.qualification}</span>
                     </div>
                   )}
                 </div>
 
-                <div className="relative pl-3 border-l-2 border-blue-400 py-1">
+                <div className="relative pl-3 border-l-2 border-emerald-500 py-1">
                   <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed line-clamp-4">
                     {activeCommitteeMember.messageOrBio
                       ? `"${activeCommitteeMember.messageOrBio}"`
@@ -484,7 +484,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                     type="button"
                     onClick={handlePrevCommittee}
                     aria-label="Previous Committee Member"
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#1D63ED] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -495,7 +495,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                     type="button"
                     onClick={handleNextCommittee}
                     aria-label="Next Committee Member"
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#1D63ED] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -519,7 +519,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                           <div
                             className={`w-11 h-11 rounded-xl overflow-hidden bg-slate-100 flex items-center justify-center border-2 transition-all ${
                               isCurrent
-                                ? 'border-[#1D63ED] ring-2 ring-[#1D63ED]/30 shadow-xs'
+                                ? 'border-[#136F4A] ring-2 ring-[#136F4A]/30 shadow-xs'
                                 : 'border-slate-200'
                             }`}
                           >
@@ -533,7 +533,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                                 }}
                               />
                             ) : (
-                              <span className="text-[11px] font-bold text-[#1D63ED]">
+                              <span className="text-[11px] font-bold text-[#136F4A]">
                                 {getInitials(member.fullName)}
                               </span>
                             )}

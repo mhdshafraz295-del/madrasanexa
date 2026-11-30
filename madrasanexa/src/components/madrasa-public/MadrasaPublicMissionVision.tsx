@@ -25,15 +25,15 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
             {/* Minimalist Pinned Card Clasp Cue */}
             <div className="pinned-card-cue" aria-hidden="true" />
 
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-              <Target className="w-6 h-6 text-[#1D63ED]" />
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+              <Target className="w-6 h-6 text-[#136F4A]" />
             </div>
 
-            <span className="text-[11px] font-bold text-[#1D63ED] uppercase tracking-wider mb-1 block">
+            <span className="text-[11px] font-bold text-[#136F4A] uppercase tracking-wider mb-1 block">
               Guiding Purpose
             </span>
 
-            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#136F4A] transition-colors">
               Our Mission
             </h3>
 
@@ -48,15 +48,15 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
             {/* Minimalist Pinned Card Clasp Cue */}
             <div className="pinned-card-cue" aria-hidden="true" />
 
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-              <Compass className="w-6 h-6 text-[#1D63ED]" />
+            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+              <Compass className="w-6 h-6 text-[#EAB308]" />
             </div>
 
-            <span className="text-[11px] font-bold text-[#1D63ED] uppercase tracking-wider mb-1 block">
+            <span className="text-[11px] font-bold text-[#136F4A] uppercase tracking-wider mb-1 block">
               Future Horizon
             </span>
 
-            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#136F4A] transition-colors">
               Our Vision
             </h3>
 

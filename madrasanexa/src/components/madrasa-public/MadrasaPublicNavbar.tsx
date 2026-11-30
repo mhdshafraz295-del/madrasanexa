@@ -126,7 +126,7 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
     { label: 'Campus Contact', href: '#contact', icon: Phone, desc: 'Address, phone, and inquiry channels' },
   ];
 
-  const primaryColor = theme.primaryBtnBg || '#1D63ED';
+  const primaryColor = theme.primaryBtnBg || '#136F4A';
 
   return (
     <header
@@ -136,11 +136,11 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
           : 'bg-white/90 backdrop-blur-md border-b border-slate-200/80'
       }`}
     >
-      {/* Top Editorial Info Bar in Crisp Dark Navy */}
+      {/* Top Editorial Info Bar in Crisp Dark Navy with Warm Golden-Amber Accents */}
       <div className="bg-[#0F172A] text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-slate-800 hidden sm:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <span className="flex items-center gap-1.5 text-blue-400 font-medium">
+            <span className="flex items-center gap-1.5 text-[#EAB308] font-medium">
               <Calendar className="w-3.5 h-3.5" />
               <span>{formatHijriDate()}</span>
             </span>
@@ -151,9 +151,9 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
             {hasActiveAdmissions && (
               <Link
                 to={`/madrasa/${slug}/admissions?apply=true`}
-                className="text-blue-400 hover:text-white font-semibold flex items-center gap-1.5 transition-colors"
+                className="text-[#EAB308] hover:text-[#F59E0B] font-semibold flex items-center gap-1.5 transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308] animate-pulse" />
                 <span>Admissions Open</span>
               </Link>
             )}
@@ -186,7 +186,7 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
             ) : null}
 
             <div
-              className={`logo-fallback-avatar w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-white font-bold text-xs sm:text-base border border-blue-400/30 shrink-0 ${
+              className={`logo-fallback-avatar w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-white font-bold text-xs sm:text-base border border-emerald-400/30 shrink-0 ${
                 logoUrl ? 'hidden' : 'flex'
               }`}
               style={{ backgroundColor: primaryColor }}
@@ -200,9 +200,9 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
               </span>
               <div className="flex items-center space-x-2 mt-0.5 hidden sm:flex">
                 <span
-                  className="text-[10px] xl:text-xs font-semibold uppercase tracking-wider flex items-center gap-1 min-w-0 text-[#1D63ED]"
+                  className="text-[10px] xl:text-xs font-semibold uppercase tracking-wider flex items-center gap-1 min-w-0 text-[#136F4A]"
                 >
-                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <Sparkles className="w-3 h-3 shrink-0 text-[#EAB308]" />
                   <span className="truncate">Official Institutional Portal</span>
                 </span>
               </div>
@@ -216,11 +216,11 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="inline-flex items-center px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap text-[#0F172A] hover:text-[#1D63ED] hover:bg-slate-50 transition-colors relative group focus:outline-hidden focus:ring-2"
+                className="inline-flex items-center px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap text-[#0F172A] hover:text-[#136F4A] hover:bg-slate-50 transition-colors relative group focus:outline-hidden focus:ring-2"
               >
                 <span>{item.label}</span>
                 <span
-                  className="absolute bottom-1.5 left-2 right-2 xl:left-3 xl:right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-center bg-[#1D63ED]"
+                  className="absolute bottom-1.5 left-2 right-2 xl:left-3 xl:right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-center bg-[#136F4A]"
                 />
               </a>
             ))}
@@ -232,11 +232,11 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
                 onClick={() => setQuickLinksOpen(!quickLinksOpen)}
                 onMouseEnter={() => setQuickLinksOpen(true)}
                 className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  quickLinksOpen ? 'bg-slate-100 text-[#1D63ED]' : 'text-[#0F172A] hover:bg-slate-50 hover:text-[#1D63ED]'
+                  quickLinksOpen ? 'bg-slate-100 text-[#136F4A]' : 'text-[#0F172A] hover:bg-slate-50 hover:text-[#136F4A]'
                 }`}
               >
                 <span>Quick Links</span>
-                <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${quickLinksOpen ? 'rotate-180 text-[#1D63ED]' : 'text-slate-400'}`} />
+                <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${quickLinksOpen ? 'rotate-180 text-[#136F4A]' : 'text-slate-400'}`} />
               </button>
 
               {quickLinksOpen && (
@@ -246,7 +246,7 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
                 >
                   <div className="px-3 py-1.5 mb-1.5 border-b border-slate-100">
                     <span
-                      className="text-[10px] font-bold uppercase tracking-wider text-[#1D63ED]"
+                      className="text-[10px] font-bold uppercase tracking-wider text-[#136F4A]"
                     >
                       Campus Directory
                     </span>
@@ -273,12 +273,12 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
                           className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors group"
                         >
                           <div
-                            className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 transition-colors group-hover:bg-blue-100"
+                            className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0 transition-colors group-hover:bg-emerald-100"
                           >
-                            <Icon className="w-4 h-4 text-[#1D63ED]" />
+                            <Icon className="w-4 h-4 text-[#136F4A]" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-semibold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
+                            <p className="text-xs font-semibold text-[#0F172A] group-hover:text-[#136F4A] transition-colors">
                               {ql.label}
                             </p>
                             <p className="text-[11px] text-slate-500 truncate mt-0.5">
@@ -298,14 +298,14 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
           <div className="shrink-0 flex items-center gap-1.5 sm:gap-2.5">
             <Link
               to={`/madrasa/${slug}/admissions`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-bold rounded-full whitespace-nowrap shrink-0 transition-all cursor-pointer bg-[#1D63ED] hover:bg-[#174ec7] text-white shadow-xs hover:shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-bold rounded-full whitespace-nowrap shrink-0 transition-all cursor-pointer bg-[#136F4A] hover:bg-[#0F5132] text-white shadow-xs hover:shadow-sm"
             >
               <GraduationCap className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Admissions</span>
               {hasActiveAdmissions && (
                 <span className="flex h-1.5 w-1.5 sm:h-2 sm:w-2 relative shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-white" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EAB308] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#EAB308]" />
                 </span>
               )}
             </Link>
@@ -335,14 +335,14 @@ export const MadrasaPublicNavbar: React.FC<MadrasaPublicNavbarProps> = ({
                 onClick={(e) => handleNavClick(e, item.href)}
                 className="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition-colors"
               >
-                <item.icon className="w-4 h-4 text-[#1D63ED]" />
+                <item.icon className="w-4 h-4 text-[#136F4A]" />
                 <span>{item.label}</span>
               </a>
             ))}
           </div>
 
           <div className="pt-3 border-t border-slate-100">
-            <p className="px-3 text-[11px] font-bold uppercase tracking-wider mb-2 text-[#1D63ED]">
+            <p className="px-3 text-[11px] font-bold uppercase tracking-wider mb-2 text-[#136F4A]">
               Campus Quick Links
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

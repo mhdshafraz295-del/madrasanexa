@@ -46,8 +46,8 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
         {/* Left Panel: Crisp Dark Navy */}
         <div className="lg:col-span-5 bg-[#0F172A] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
-            <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 w-fit">
-              <Building2 className="w-3.5 h-3.5 text-blue-400" />
+            <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#EAB308] mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 w-fit">
+              <Building2 className="w-3.5 h-3.5 text-[#EAB308]" />
               <span>Heritage & Foundations</span>
             </div>
 
@@ -55,7 +55,7 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
               Welcome to {madrasaName || 'Our Madrasa'}
             </h2>
 
-            <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] rounded-full mb-5" />
+            <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] rounded-full mb-5" />
 
             <p className="scroll-reveal-text delay-200 text-sm sm:text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">
               {introduction ||
@@ -67,7 +67,7 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             <a
               href="#curriculum"
               onClick={(e) => handleNavClick(e, '#curriculum')}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#136F4A] hover:bg-[#0F5132] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
             >
               <span>Explore Programs</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -90,8 +90,8 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             <div className="scroll-reveal-pinned-card-left delay-100 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div className="pinned-card-cue" aria-hidden="true" />
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
-                  <BookOpen className="w-5 h-5 text-[#1D63ED]" />
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-3">
+                  <BookOpen className="w-5 h-5 text-[#136F4A]" />
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Academic Framework
@@ -106,8 +106,8 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             <div className="scroll-reveal-pinned-card-right delay-150 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div className="pinned-card-cue" aria-hidden="true" />
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
-                  <Compass className="w-5 h-5 text-[#1D63ED]" />
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-3">
+                  <Compass className="w-5 h-5 text-[#EAB308]" />
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Mission
@@ -122,8 +122,8 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             <div className="scroll-reveal-pinned-card-left delay-200 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div className="pinned-card-cue" aria-hidden="true" />
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
-                  <Award className="w-5 h-5 text-[#1D63ED]" />
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-3">
+                  <Award className="w-5 h-5 text-[#136F4A]" />
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Vision
@@ -138,8 +138,8 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             <div className="scroll-reveal-pinned-card-right delay-250 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div className="pinned-card-cue" aria-hidden="true" />
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
-                  <ShieldCheck className="w-5 h-5 text-[#1D63ED]" />
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-3">
+                  <ShieldCheck className="w-5 h-5 text-[#EAB308]" />
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Character & Conduct

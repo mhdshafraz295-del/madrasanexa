@@ -42,14 +42,14 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
     <section className="py-8 sm:py-12" id="academic-disciplines" aria-label="Academic Disciplines">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#EAB308]" />
           <span>Our Academic Programs</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Academic Pathways & Disciplines
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Structured academic tracks and classical sciences published by our faculty, nurturing scholarly depth and character.
         </p>
@@ -94,17 +94,17 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
 
                 <div>
                   {/* Emblem Icon Badge */}
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="w-6 h-6 text-[#1D63ED]" />
+                  <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-5 transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="w-6 h-6 text-[#136F4A]" />
                   </div>
 
                   {/* Subtitle / Code */}
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1D63ED] block mb-1.5">
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#136F4A] block mb-1.5">
                     {prog.code ? `Code: ${prog.code}` : 'Published Program'}
                   </span>
 
                   {/* Program Title */}
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-2.5 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#136F4A] transition-colors mb-2.5 leading-snug">
                     {prog.name}
                   </h3>
 
@@ -124,7 +124,7 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                       </span>
                     )}
                     {prog.durationYears ? (
-                      <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                      <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-[#B45309] border border-amber-200/60">
                         {prog.durationYears} {prog.durationYears === 1 ? 'Year' : 'Years'}
                       </span>
                     ) : null}
@@ -135,7 +135,7 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                 <a
                   href="#curriculum"
                   onClick={(e) => handleNavClick(e, '#curriculum')}
-                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1D63ED] hover:text-blue-700 transition-colors pt-4 border-t border-slate-100 w-full"
+                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#136F4A] hover:text-[#0F5132] transition-colors pt-4 border-t border-slate-100 w-full"
                 >
                   <span>Explore Syllabus</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

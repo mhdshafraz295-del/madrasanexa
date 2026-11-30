@@ -22,14 +22,14 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
     <section id="staff" className="scroll-mt-28 py-6" aria-label="Staff & Faculty">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <Users className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <Users className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Scholarly Faculty & Leadership</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           {staff.sectionTitle || 'Our Scholarly Faculty & Mentors'}
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           {staff.sectionSubtitle ||
             'Dedicated scholars and educators guiding hearts and minds with classical wisdom, authentic character, and compassionate mentorship.'}
@@ -54,7 +54,7 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
             <div
               key={member.id}
               className={`${motionClass} ${delayClass} group relative bg-white rounded-2xl border border-slate-200 transition-all duration-300 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.2rem)] max-w-sm flex flex-col shadow-xs hover:shadow-md ${
-                isExpanded ? 'shadow-md -translate-y-1.5 ring-2 ring-[#1D63ED]/20 border-[#1D63ED] pinned-card-active' : ''
+                isExpanded ? 'shadow-md -translate-y-1.5 ring-2 ring-[#136F4A]/20 border-[#136F4A] pinned-card-active' : ''
               }`}
             >
               {/* Minimalist Pinned Clasp Cue */}
@@ -74,7 +74,7 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
                       if (fallback) (fallback as HTMLElement).classList.remove('hidden');
                     }}
                   />
-                  <div className="absolute bottom-0 inset-x-0 h-0.5 bg-[#1D63ED]" />
+                  <div className="absolute bottom-0 inset-x-0 h-0.5 bg-[#136F4A]" />
                 </div>
               ) : null}
 
@@ -82,27 +82,27 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
               <div className="p-6 pb-5 flex flex-col flex-1">
                 {/* Fallback Emblem Monogram */}
                 <div
-                  className={`staff-inline-emblem w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 text-[#1D63ED] font-bold font-serif flex items-center justify-center shadow-2xs mb-4 shrink-0 transition-transform duration-300 group-hover:scale-105 ${
+                  className={`staff-inline-emblem w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 text-[#136F4A] font-bold font-serif flex items-center justify-center shadow-2xs mb-4 shrink-0 transition-transform duration-300 group-hover:scale-105 ${
                     member.photoUrl ? 'hidden' : ''
                   }`}
                 >
-                  <span className="text-lg tracking-wider text-[#1D63ED]">{initials || <Users className="w-6 h-6 text-[#1D63ED]" />}</span>
+                  <span className="text-lg tracking-wider text-[#136F4A]">{initials || <Users className="w-6 h-6 text-[#136F4A]" />}</span>
                 </div>
 
                 {/* Staff Full Name */}
-                <h3 className="text-lg sm:text-xl font-serif font-bold tracking-tight mb-1 text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
+                <h3 className="text-lg sm:text-xl font-serif font-bold tracking-tight mb-1 text-[#0F172A] group-hover:text-[#136F4A] transition-colors">
                   {member.fullName}
                 </h3>
 
                 {/* Designation / Role */}
-                <p className="text-xs sm:text-sm font-semibold text-[#1D63ED] mb-2.5">
+                <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mb-2.5">
                   {member.designation}
                 </p>
 
                 {/* Department / Subject Badge */}
                 {member.department && (
                   <div className="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit mb-3 border border-slate-200">
-                    <BookOpen className="w-3 h-3 shrink-0 text-[#1D63ED]" />
+                    <BookOpen className="w-3 h-3 shrink-0 text-[#136F4A]" />
                     <span>{member.department}</span>
                   </div>
                 )}
@@ -117,7 +117,7 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
                 >
                   {member.qualification && (
                     <div className="flex items-start space-x-2 text-xs text-slate-600">
-                      <Award className="w-3.5 h-3.5 text-[#1D63ED] shrink-0 mt-0.5" />
+                      <Award className="w-3.5 h-3.5 text-[#136F4A] shrink-0 mt-0.5" />
                       <span>{member.qualification}</span>
                     </div>
                   )}
@@ -141,12 +141,12 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
                   <button
                     type="button"
                     onClick={() => toggleExpand(member.id)}
-                    className="sm:hidden mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between w-full text-xs font-bold text-[#1D63ED] cursor-pointer"
+                    className="sm:hidden mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between w-full text-xs font-bold text-[#136F4A] cursor-pointer"
                   >
                     <span>{isExpanded ? 'Less Details' : 'View Full Profile'}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isExpanded ? 'rotate-180 text-[#1D63ED]' : ''
+                        isExpanded ? 'rotate-180 text-[#136F4A]' : ''
                       }`}
                     />
                   </button>

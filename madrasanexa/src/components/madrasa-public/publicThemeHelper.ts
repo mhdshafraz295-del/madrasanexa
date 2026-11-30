@@ -1,18 +1,20 @@
 import type { MadrasaThemeTokens } from '../../services/api';
 
 /**
- * MadrasaNexa — Clean Institutional Royal Blue & Pure White Public Theme Tokens.
- * Modern, clean presentation with flat royal blue (#1D63ED), crisp dark navy (#0F172A),
- * and pure white / soft light surfaces.
+ * MadrasaNexa — Clean Institutional Deep Emerald & Warm Golden-Amber Public Theme Tokens.
+ * Palette inspired by image_479820.png:
+ * - Deep emerald/forest green (#136F4A / #0F5132)
+ * - Warm golden-amber (#EAB308 / #F59E0B)
+ * - Clean white (#FFFFFF) surfaces and crisp dark (#0F172A) typography.
  */
 export const DEFAULT_PUBLIC_THEME: MadrasaThemeTokens = {
   // Page & Backgrounds
-  pageBg: '#ffffff',              // Pure White matching navbar & public canvas
+  pageBg: '#ffffff',              // Pure White
   navbarBg: '#ffffff',            // Pure White
-  heroOverlay: '#0F172A',         // Crisp Dark Navy Scrim Overlay
+  heroOverlay: '#0F5132',         // Deep Forest Green Scrim Overlay
   heroOverlayOpacity: 0.85,
   sectionBg: '#ffffff',           // Pure White
-  footerBg: '#0F172A',            // Crisp Dark Navy Footer
+  footerBg: '#0F172A',            // Crisp Dark Navy/Forest Footer
   cardBg: '#ffffff',              // Pure White
 
   // Typography
@@ -20,15 +22,15 @@ export const DEFAULT_PUBLIC_THEME: MadrasaThemeTokens = {
   sectionHeadingColor: '#0F172A', // Crisp Dark Navy
   bodyTextColor: '#334155',       // Balanced Slate Charcoal
   mutedTextColor: '#64748B',      // Slate Muted Text
-  linkColor: '#1D63ED',           // Royal/Cobalt Blue
-  linkHoverColor: '#174ec7',      // Darker Royal Blue
+  linkColor: '#136F4A',           // Deep Emerald Green
+  linkHoverColor: '#0F5132',      // Darker Forest Green
   heroTextColor: '#ffffff',       // Pure White
   footerTextColor: '#F8FAFC',     // Soft Light Slate
 
   // Buttons
-  primaryBtnBg: '#1D63ED',        // Royal/Cobalt Blue
+  primaryBtnBg: '#136F4A',        // Deep Emerald Green
   primaryBtnText: '#ffffff',
-  primaryBtnHoverBg: '#174ec7',   // Darker Royal Blue Hover
+  primaryBtnHoverBg: '#0F5132',   // Darker Forest Green Hover
   secondaryBtnBg: '#ffffff',      // Pure White
   secondaryBtnText: '#0F172A',    // Crisp Dark Navy
   secondaryBtnBorder: '#E2E8F0',  // Crisp Light Border
@@ -42,7 +44,7 @@ export const DEFAULT_PUBLIC_THEME: MadrasaThemeTokens = {
   // Form Controls
   inputBg: '#ffffff',
   inputBorderColor: '#E2E8F0',
-  inputFocusBorder: '#1D63ED',
+  inputFocusBorder: '#136F4A',
   inputText: '#0F172A',
   inputPlaceholder: '#94A3B8',
 };

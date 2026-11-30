@@ -120,14 +120,14 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
       aria-label="Institutional Key Statistics"
     >
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Institution By Numbers</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Our Living Academic Community
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Authentic institutional data reflecting our ongoing student enrollment and dedicated scholarly leadership.
         </p>
@@ -141,6 +141,7 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
           {statItems.map((item, idx) => {
             const Icon = item.icon;
             const count = displayValues[item.id] ?? 0;
+            const isAmber = idx === 1;
             const motionClass = idx === 0
               ? 'scroll-reveal-pinned-card-left'
               : idx === 1
@@ -157,15 +158,21 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
                 <div className="pinned-card-cue" aria-hidden="true" />
 
                 <div>
-                  <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 bg-blue-50 border border-blue-100 text-[#1D63ED] shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="w-7 h-7 text-[#1D63ED]" />
+                  <div className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 border shadow-2xs transition-transform duration-300 group-hover:scale-105 ${
+                    isAmber
+                      ? 'bg-amber-50 border-amber-200 text-[#B45309]'
+                      : 'bg-emerald-50 border-emerald-100 text-[#136F4A]'
+                  }`}>
+                    <Icon className="w-7 h-7" />
                   </div>
 
-                  <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono text-[#1D63ED]">
+                  <div className={`text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono ${
+                    isAmber ? 'text-[#B45309]' : 'text-[#136F4A]'
+                  }`}>
                     {count.toLocaleString()}
                   </div>
 
-                  <div className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-1">
+                  <div className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#136F4A] transition-colors mb-1">
                     {item.label}
                   </div>
                 </div>

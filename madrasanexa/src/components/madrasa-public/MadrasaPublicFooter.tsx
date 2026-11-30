@@ -25,7 +25,7 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
   hasNotices = false,
 }) => {
   const currentYear = new Date().getFullYear();
-  const primaryColor = theme.primaryBtnBg || '#1D63ED';
+  const primaryColor = theme.primaryBtnBg || '#136F4A';
   const footerBg = theme.footerBg || '#0F172A';
   const footerTextColor = theme.footerTextColor || '#F8FAFC';
 
@@ -58,9 +58,9 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
         color: footerTextColor,
       }}
     >
-      {/* Top separator strip in flat royal blue */}
+      {/* Top separator strip in flat forest emerald green */}
       <div
-        className="absolute top-0 left-0 right-0 h-1 bg-[#1D63ED]"
+        className="absolute top-0 left-0 right-0 h-1 bg-[#136F4A]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -77,7 +77,7 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
                 />
               ) : (
                 <div
-                  className="w-12 h-12 rounded-xl border border-blue-400/30 flex items-center justify-center text-white font-serif font-bold text-lg shrink-0"
+                  className="w-12 h-12 rounded-xl border border-emerald-400/30 flex items-center justify-center text-white font-serif font-bold text-lg shrink-0"
                   style={{ backgroundColor: primaryColor }}
                 >
                   {initials || madrasaName.slice(0, 2).toUpperCase() || 'AM'}
@@ -88,7 +88,7 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
                   {madrasaName}
                 </span>
                 <span
-                  className="text-xs font-medium uppercase tracking-wider block text-blue-400"
+                  className="text-xs font-medium uppercase tracking-wider block text-emerald-400"
                 >
                   Established Arabic & Islamic College
                 </span>
@@ -188,7 +188,7 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
             <div className="pt-1">
               <Link
                 to={`/madrasa/${slug}/admissions`}
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-all shadow-xs"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#136F4A] hover:bg-[#0F5132] transition-all shadow-xs"
               >
                 <GraduationCap className="w-3.5 h-3.5 text-white" />
                 <span>Visit Admissions Desk</span>
@@ -202,7 +202,7 @@ export const MadrasaPublicFooter: React.FC<MadrasaPublicFooterProps> = ({
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {currentYear} {madrasaName}. All rights reserved.</p>
           <div
-            className="flex items-center space-x-2 font-mono text-[11px] text-blue-400"
+            className="flex items-center space-x-2 font-mono text-[11px] text-emerald-400"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>MadrasaNexa Institutional SaaS Platform</span>

@@ -697,18 +697,18 @@ html.dark body {
 
 /* Admissions Clean Royal Blue Pill Button */
 .glass-btn-admissions {
-  background: #1D63ED !important;
+  background: #136F4A !important;
   color: #FFFFFF !important;
-  border: 1px solid #1D63ED !important;
+  border: 1px solid #136F4A !important;
   border-radius: 9999px !important;
-  box-shadow: 0 1px 3px rgba(29, 99, 237, 0.25) !important;
+  box-shadow: 0 1px 3px rgba(19, 111, 74, 0.25) !important;
   transition: all 200ms ease !important;
 }
 
 .glass-btn-admissions:hover {
-  background: #174ec7 !important;
-  border-color: #174ec7 !important;
-  box-shadow: 0 4px 14px rgba(29, 99, 237, 0.35) !important;
+  background: #0F5132 !important;
+  border-color: #0F5132 !important;
+  box-shadow: 0 4px 14px rgba(19, 111, 74, 0.35) !important;
   transform: translateY(-1px);
 }
 
@@ -855,8 +855,8 @@ html.dark body {
 
 .group:hover .pinned-card-cue,
 .pinned-card-active .pinned-card-cue {
-  background-color: #1D63ED;
-  border-color: #1D63ED;
+  background-color: #136F4A;
+  border-color: #136F4A;
   transform: translateX(-50%) scale(1.08);
 }
 
@@ -876,17 +876,29 @@ html.dark body {
 }
 
 .group:hover .pinned-card-dot {
-  border-color: #1D63ED;
+  border-color: #136F4A;
   transform: translateX(-50%) scale(1.15);
 }
 
+/* Soft Dotted Connector Cues */
 .pinned-connector-line {
   position: absolute;
   top: 24px;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, #E2E8F0 15%, #93C5FD 50%, #E2E8F0 85%, transparent 100%);
+  left: 6%;
+  right: 6%;
+  height: 0;
+  border-top: 2.5px dotted rgba(19, 111, 74, 0.35);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pinned-connector-line-amber {
+  position: absolute;
+  top: 24px;
+  left: 6%;
+  right: 6%;
+  height: 0;
+  border-top: 2.5px dotted rgba(234, 179, 8, 0.55);
   z-index: 0;
   pointer-events: none;
 }

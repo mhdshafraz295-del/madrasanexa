@@ -23,14 +23,14 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
     <section id="notices" className="scroll-mt-28 py-6">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4">
-        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
-          <BellRing className="w-3.5 h-3.5 text-[#1D63ED]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] mb-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
+          <BellRing className="w-3.5 h-3.5 text-[#136F4A]" />
           <span>Official Announcements</span>
         </div>
         <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Institutional Circulars & Notices
         </h2>
-        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#136F4A] mx-auto rounded-full mb-3" />
         <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Official communiqués, academic bulletins, and administrative notices published by {madrasaName}.
         </p>
@@ -78,13 +78,13 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                         </span>
                       ) : (
                         <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0F172A]/85 text-white backdrop-blur-md shadow-xs pointer-events-auto">
-                          <FileText className="w-3.5 h-3.5 text-blue-400" />
+                          <FileText className="w-3.5 h-3.5 text-emerald-400" />
                           <span>Official Bulletin</span>
                         </span>
                       )}
 
                       <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white backdrop-blur-md shadow-xs pointer-events-auto">
-                        <Calendar className="w-3 h-3 text-blue-400" />
+                        <Calendar className="w-3 h-3 text-emerald-400" />
                         <span>{notice.postedAt}</span>
                       </span>
                     </div>
@@ -101,8 +101,8 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                           <span>Urgent Notice</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1D63ED] border border-blue-100 shadow-2xs">
-                          <FileText className="w-3.5 h-3.5 text-[#1D63ED]" />
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#136F4A] border border-emerald-100 shadow-2xs">
+                          <FileText className="w-3.5 h-3.5 text-[#136F4A]" />
                           <span>Official Bulletin</span>
                         </span>
                       )}
@@ -115,7 +115,7 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                   )}
 
                   {/* Notice Title */}
-                  <h3 className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-2.5 leading-snug line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#136F4A] transition-colors mb-2.5 leading-snug line-clamp-2">
                     {notice.title}
                   </h3>
 
@@ -131,7 +131,7 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedNotice(notice)}
-                  className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#1D63ED] hover:text-blue-700 transition-colors pt-3 border-t border-slate-100 w-full text-left cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#136F4A] hover:text-[#0F5132] transition-colors pt-3 border-t border-slate-100 w-full text-left cursor-pointer"
                 >
                   <span>Read Full Circular</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -170,8 +170,8 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                   <span>Urgent Notice</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#1D63ED] border border-blue-100">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1D63ED]" />
+                <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#136F4A] border border-emerald-100">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#136F4A]" />
                   <span>Official Circular</span>
                 </span>
               )}
@@ -210,7 +210,7 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedNotice(null)}
-                className="px-5 py-2 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white font-bold uppercase tracking-wider text-[11px] shadow-xs cursor-pointer transition-all"
+                className="px-5 py-2 rounded-full bg-[#136F4A] hover:bg-[#0F5132] text-white font-bold uppercase tracking-wider text-[11px] shadow-xs cursor-pointer transition-all"
               >
                 Close Notice
               </button>

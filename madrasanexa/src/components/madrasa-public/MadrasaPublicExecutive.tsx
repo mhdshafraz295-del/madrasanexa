@@ -118,9 +118,9 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-visible group relative hover:-translate-y-2 ${staggerClass}`}
       >
         {/* Elevated Floating Position Pill Tag Placed Higher OUTSIDE the Card Frame (-top-11 sm:-top-12) with Detached Gap & Downward Pointer */}
-        <div className="absolute -top-11 sm:-top-12 left-4 sm:left-6 z-20 max-w-[calc(100%-4.5rem)]">
+        <div className="absolute -top-11 sm:-top-12 left-4 sm:left-6 z-20 overflow-visible max-w-[calc(100%-4.5rem)]">
           <div
-            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 truncate ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 overflow-visible ${
               isGold ? 'exec-gold-badge' : 'bg-[#136F4A] group-hover:bg-[#0F5132] transition-colors'
             }`}
           >
@@ -129,20 +129,30 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                 isGold ? 'bg-amber-200' : 'bg-emerald-300'
               }`}
             />
-            <span className="truncate">{member.position}</span>
+            <span className="truncate max-w-[170px] sm:max-w-[210px]">{member.position}</span>
             <ArrowDown
               className={`w-3.5 h-3.5 shrink-0 group-hover:translate-y-0.5 transition-transform ${
                 isGold ? 'text-amber-100' : 'text-emerald-200'
               }`}
             />
 
-            {/* Crisp Directional Pointer Triangle Extending Downward Directly to Card Top Edge */}
-            <span
-              className={`absolute -bottom-3 sm:-bottom-3.5 left-5 sm:left-6 w-0 h-0 border-x-[6px] border-x-transparent border-t-[14px] sm:border-t-[16px] ${
-                isGold ? 'border-t-[#B45309]' : 'border-t-[#136F4A] group-hover:border-t-[#0F5132]'
-              } transition-colors filter drop-shadow-xs`}
+            {/* Sharp Pointed Callout Pointer Aiming Down Directly at Card */}
+            <svg
+              className="absolute -bottom-2.5 sm:-bottom-3 left-5 sm:left-6 w-3.5 sm:w-4 h-3 sm:h-3.5 overflow-visible pointer-events-none drop-shadow-xs"
+              viewBox="0 0 14 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-            />
+            >
+              <path
+                d="M0 0 L14 0 L7 12 Z"
+                className={
+                  isGold
+                    ? 'fill-[#B45309]'
+                    : 'fill-[#136F4A] group-hover:fill-[#0F5132] transition-colors'
+                }
+              />
+            </svg>
           </div>
         </div>
 

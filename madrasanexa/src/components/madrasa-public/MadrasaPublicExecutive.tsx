@@ -5,7 +5,7 @@ import {
   Calendar,
   User,
   Sparkles,
-  ArrowDownRight,
+  ArrowDown,
   ChevronDown,
 } from 'lucide-react';
 import type { ExecutiveMember, MadrasaThemeTokens } from '../../services/api';
@@ -104,7 +104,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     ? committeeMembers
     : committeeMembers.slice(0, 6);
 
-  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style with OUTSIDE tags & unclipped portrait
+  // Helper to render an individual card with HIGHER OUTSIDE position tag & INSIDE date badge
   const renderMemberCard = (
     member: ExecutiveMember,
     isLeadership = false,
@@ -117,8 +117,8 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         key={member.id}
         className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-visible group relative hover:-translate-y-2 ${staggerClass}`}
       >
-        {/* Floating Position Pill Tag OUTSIDE the Card Frame (-top-6) */}
-        <div className="absolute -top-5 sm:-top-6 left-4 sm:left-5 z-20 max-w-[calc(100%-4.5rem)]">
+        {/* Floating Position Pill Tag Placed Higher OUTSIDE the Card Frame (-top-7 sm:-top-8) with Arrow & Pointer pointing to card */}
+        <div className="absolute -top-7 sm:-top-8 left-4 sm:left-5 z-20 max-w-[calc(100%-4.5rem)]">
           <div
             className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md border border-white/30 truncate ${
               isGold ? 'exec-gold-badge' : 'bg-[#136F4A] group-hover:bg-[#0F5132] transition-colors'
@@ -130,15 +130,15 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
               }`}
             />
             <span className="truncate">{member.position}</span>
-            <ArrowDownRight
-              className={`w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform ${
+            <ArrowDown
+              className={`w-3.5 h-3.5 shrink-0 group-hover:translate-y-0.5 transition-transform ${
                 isGold ? 'text-amber-100' : 'text-emerald-200'
               }`}
             />
 
             {/* Crisp Directional Pointer Triangle Pointing Directly Downward Toward the Card Top Border */}
             <span
-              className={`absolute -bottom-2 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[8px] ${
+              className={`absolute -bottom-2.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[10px] ${
                 isGold ? 'border-t-[#B45309]' : 'border-t-[#136F4A] group-hover:border-t-[#0F5132]'
               } transition-colors`}
               aria-hidden="true"
@@ -146,18 +146,18 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           </div>
         </div>
 
-        {/* Floating Term / Tenure Badge OUTSIDE the Card Frame (-top-5) */}
-        {member.termPeriod && (
-          <div className="absolute -top-4 sm:-top-5 right-4 sm:right-5 z-20">
-            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white text-[#B45309] border border-amber-200/90 shadow-xs">
-              <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
-              <span>{member.termPeriod}</span>
-            </div>
-          </div>
-        )}
-
         {/* Top Portrait Frame with Generous Height & Unclipped Framing */}
         <div className="relative h-80 sm:h-92 md:h-96 w-full overflow-hidden bg-slate-50 rounded-t-[25px] sm:rounded-t-[27px]">
+          {/* Term / Tenure Badge Placed INSIDE the Card (Top-Right of Portrait) */}
+          {member.termPeriod && (
+            <div className="absolute top-3 right-3 z-10">
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/95 text-[#B45309] border border-amber-200/90 shadow-xs backdrop-blur-xs">
+                <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
+                <span>{member.termPeriod}</span>
+              </div>
+            </div>
+          )}
+
           {member.photoUrl ? (
             <>
               <img
@@ -288,7 +288,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           <div
             className={`grid grid-cols-1 ${
               leadershipMembers.length > 1 ? 'md:grid-cols-2' : 'max-w-md mx-auto'
-            } gap-6 sm:gap-8 gap-y-12 sm:gap-y-16 pt-8 sm:pt-10 items-start overflow-visible`}
+            } gap-6 sm:gap-8 gap-y-14 sm:gap-y-16 pt-10 sm:pt-12 items-start overflow-visible`}
           >
             {leadershipMembers.map((leader, idx) => {
               // Gentle staggered elevation for dual leadership
@@ -315,7 +315,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           )}
 
           {/* Staggered Rhythmic 3-Column Cards Grid with Outside Tag Clearance */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-12 sm:gap-y-16 pt-8 sm:pt-10 items-start overflow-visible">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-14 sm:gap-y-16 pt-10 sm:pt-12 items-start overflow-visible">
             {visibleCommittee.map((member, idx) => {
               // Staggered rhythmic floating offsets on tablet and desktop
               let stagger = '';

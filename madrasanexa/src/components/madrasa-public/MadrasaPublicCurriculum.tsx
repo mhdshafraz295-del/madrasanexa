@@ -158,10 +158,6 @@ export const MadrasaPublicCurriculum: React.FC<MadrasaPublicCurriculumProps> = (
 
           {/* Programme Selector Cards (Pinned / Angled Layout with Connector Cues) */}
           <div className="relative">
-            {filteredProgrammes.length > 1 && (
-              <div className="pinned-connector-line hidden lg:block" aria-hidden="true" />
-            )}
-
             <div
               className={`w-full relative z-10 ${
                 filteredProgrammes.length === 1
@@ -192,13 +188,10 @@ export const MadrasaPublicCurriculum: React.FC<MadrasaPublicCurriculumProps> = (
                     }}
                     className={`${motionClass} ${delayClass} group relative rounded-2xl cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between border ${
                       isSelected
-                        ? 'bg-white -translate-y-1.5 shadow-md border-[#136F4A] ring-2 ring-[#136F4A]/20 pinned-card-active'
+                        ? 'bg-white -translate-y-1.5 shadow-md border-[#136F4A] ring-2 ring-[#136F4A]/20'
                         : 'bg-white hover:-translate-y-1.5 shadow-xs hover:shadow-md border-slate-200'
                     }`}
                   >
-                    {/* Minimalist Pinned Card Clasp Cue */}
-                    <div className="pinned-card-cue" aria-hidden="true" />
-
                     <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                       <div>
                         {/* Top Row: Code & Duration Badge */}
@@ -378,9 +371,6 @@ export const MadrasaPublicCurriculum: React.FC<MadrasaPublicCurriculumProps> = (
                           key={sub.id}
                           className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-emerald-200 relative group"
                         >
-                          {/* Minimalist Pinned Card Clasp Cue */}
-                          <div className="pinned-card-cue" aria-hidden="true" />
-
                           <div>
                             {/* Card Top: Numbered Milestone Emblem, Subject Name with dir="auto", and Compulsory Badge */}
                             <div className="flex items-start justify-between gap-3">

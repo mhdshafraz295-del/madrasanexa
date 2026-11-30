@@ -133,10 +133,8 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
         </p>
       </div>
 
-      {/* Centered Stats Cards Grid with Clean White Surfaces & Pinned Presentation */}
+      {/* Centered Stats Cards Grid with Clean White Surfaces */}
       <div className="relative max-w-5xl mx-auto px-2 sm:px-4">
-        <div className="pinned-connector-line hidden lg:block" aria-hidden="true" />
-
         <div className="flex flex-wrap justify-center gap-6 sm:gap-7 items-stretch relative z-10">
           {statItems.map((item, idx) => {
             const Icon = item.icon;
@@ -154,9 +152,6 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
                 key={item.id}
                 className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between text-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1rem)] max-w-sm transition-all duration-300 shadow-xs hover:shadow-md relative group`}
               >
-                {/* Minimalist Pinned Card Clasp Cue */}
-                <div className="pinned-card-cue" aria-hidden="true" />
-
                 <div>
                   <div className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 border shadow-2xs transition-transform duration-300 group-hover:scale-105 ${
                     isAmber

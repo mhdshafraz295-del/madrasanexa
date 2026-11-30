@@ -433,9 +433,6 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     key={period.id}
                     className={`${motionClass} delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-emerald-200 transition-all flex flex-col justify-between relative group shadow-xs hover:shadow-md`}
                   >
-                    {/* Minimalist Pinned Card Clasp Cue */}
-                    <div className="pinned-card-cue" aria-hidden="true" />
-
                     <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                       <span className="text-xs font-mono font-bold px-2.5 py-1 bg-slate-100 text-[#0F172A] rounded-md border border-slate-200">

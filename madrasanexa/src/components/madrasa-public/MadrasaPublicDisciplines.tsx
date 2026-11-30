@@ -7,8 +7,6 @@ import {
   Award,
   Compass,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import type { MadrasaThemeTokens, CurriculumPayload, CurriculumProgramme } from '../../services/api';
 
@@ -431,8 +429,8 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                   <div
                     key={prog.id}
                     onClick={() => {
-                      if (!isFront && !glidingState?.isGliding) {
-                        setActiveIndex(idx);
+                      if (!glidingState?.isGliding && totalPrograms > 1) {
+                        handleNext();
                       }
                     }}
                     onMouseEnter={() => setHoveredDiff(diff)}
@@ -445,12 +443,12 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                       pointerEvents,
                       transition,
                     }}
-                    className={`absolute top-0 left-0 w-[calc(100%-60px)] sm:w-[calc(100%-120px)] bg-white rounded-3xl border flex flex-col p-6 sm:p-8 justify-between select-none ${
+                    className={`absolute top-0 left-0 w-[calc(100%-60px)] sm:w-[calc(100%-120px)] bg-white rounded-3xl border flex flex-col p-6 sm:p-8 justify-between select-none cursor-pointer ${
                       isFront
-                        ? 'border-slate-300 shadow-sm ring-1 ring-emerald-500/25 cursor-default'
-                        : 'border-slate-200 shadow-xs cursor-pointer hover:border-emerald-400 hover:shadow-md'
+                        ? 'border-slate-300 shadow-sm ring-1 ring-emerald-500/25'
+                        : 'border-slate-200 shadow-xs hover:border-emerald-400 hover:shadow-md'
                     }`}
-                    title={!isFront ? `View ${prog.name}` : undefined}
+                    title={isFront ? 'Click to view next program' : `View ${prog.name}`}
                   >
                     <div>
                       {/* Top Header Strip: Code Badge & Level Count */}
@@ -507,8 +505,11 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                     {/* Bottom Navigation Link */}
                     <a
                       href="#curriculum"
-                      onClick={(e) => handleNavClick(e, '#curriculum')}
-                      className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#136F4A] hover:text-[#0F5132] transition-colors pt-4 border-t border-slate-100 w-full group/btn cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleNavClick(e, '#curriculum');
+                      }}
+                      className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#136F4A] hover:text-[#0F5132] transition-colors pt-4 border-t border-slate-100 w-full group/btn cursor-pointer relative z-20"
                     >
                       <span className="flex items-center gap-1.5">
                         <span>Explore Syllabus</span>
@@ -521,60 +522,15 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
               })}
             </div>
 
-            {/* Stacked Card Deck Carousel Controls */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-              <div className="flex items-center space-x-3">
-                {/* Previous Button */}
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous Program Card"
-                  className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50 text-[#136F4A] flex items-center justify-center shadow-2xs hover:shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                {/* Dot Indicators */}
-                <div className="flex items-center space-x-2 px-1" role="tablist" aria-label="Program Carousel Pagination">
-                  {publishedProgrammes.map((prog, pIdx) => {
-                    const isActive = pIdx === activeIndex;
-                    return (
-                      <button
-                        key={prog.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-label={`View ${prog.name}`}
-                        onClick={() => {
-                          if (!glidingState?.isGliding) setActiveIndex(pIdx);
-                        }}
-                        className={`transition-all duration-300 rounded-full cursor-pointer ${
-                          isActive
-                            ? 'w-7 h-2.5 bg-[#136F4A] shadow-2xs'
-                            : 'w-2.5 h-2.5 bg-slate-200 hover:bg-emerald-200'
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-
-                {/* Next Button */}
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next Program Card"
-                  className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50 text-[#136F4A] flex items-center justify-center shadow-2xs hover:shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* User Guide Hint Pill */}
-              <div className="flex items-center space-x-2 text-xs font-semibold text-slate-500">
-                <span className="text-[11px] text-slate-500">
-                  Tap background cards or use arrows to cycle
-                </span>
-              </div>
+            {/* Clean Hint & Status Bar (Bottom Arrow & Dot Buttons Removed) */}
+            <div className="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500 px-2">
+              <span className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#136F4A]" />
+                <span>Click card or swipe on mobile to cycle next program</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-[#136F4A]">
+                {activeIndex + 1} / {totalPrograms}
+              </span>
             </div>
           </div>
         )}

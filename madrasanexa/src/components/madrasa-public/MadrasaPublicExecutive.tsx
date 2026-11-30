@@ -155,8 +155,6 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                   key={leader.id}
                   className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row relative group`}
                 >
-                  {/* Minimalist Pinned Clasp Cue */}
-                  <div className="pinned-card-cue" aria-hidden="true" />
                   {/* Left Content Pane */}
                   <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4 relative z-10">
                     {/* Badges: Clean Forest Green Leadership Pill + Term Period */}

@@ -35,12 +35,8 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 relative">
-        {/* Subtle Horizontal Connector Bar */}
-        <div className="pinned-connector-line hidden md:block" aria-hidden="true" />
-
         {/* Campus Address */}
         <div className="scroll-reveal-pinned-card-left delay-100 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-emerald-200 hover:shadow-md relative group">
-          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <MapPin className="w-5 h-5 text-[#136F4A]" />
           </div>
@@ -56,7 +52,6 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
 
         {/* Official Telephone */}
         <div className="scroll-reveal-pinned-card-center delay-150 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-amber-200 hover:shadow-md relative group">
-          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#B45309] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <Phone className="w-5 h-5 text-[#B45309]" />
           </div>
@@ -80,7 +75,6 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
 
         {/* Official Email */}
         <div className="scroll-reveal-pinned-card-right delay-200 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-emerald-200 hover:shadow-md relative group">
-          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <Mail className="w-5 h-5 text-[#136F4A]" />
           </div>

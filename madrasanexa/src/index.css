@@ -772,10 +772,10 @@ html.dark body {
   transform: translateY(0);
 }
 
-/* Sideward / Diagonal Card Motion (Odd = from left-diagonal, Even = from right-diagonal) */
+/* Sideward Card Motion (Straight & Flat - Zero Rotation) */
 .scroll-reveal-diagonal-left {
   opacity: 0;
-  transform: translate3d(-26px, 22px, 0) rotate(-1.5deg);
+  transform: translate3d(-20px, 20px, 0) rotate(0deg);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
@@ -787,7 +787,7 @@ html.dark body {
 
 .scroll-reveal-diagonal-right {
   opacity: 0;
-  transform: translate3d(26px, 22px, 0) rotate(1.5deg);
+  transform: translate3d(20px, 20px, 0) rotate(0deg);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
@@ -810,10 +810,10 @@ html.dark body {
   transform: scale(1) translateY(0);
 }
 
-/* Angled / Tilted Card or Cluster Motion */
+/* Straight Card Motion */
 .scroll-reveal-tilt {
   opacity: 0;
-  transform: translateY(24px) rotate(-1.2deg);
+  transform: translateY(20px) rotate(0deg);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
@@ -836,116 +836,54 @@ html.dark body {
   transform: translateY(0);
 }
 
-/* Pinned / Angled Card Cues & Connector Lines */
-.pinned-card-cue {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 5px;
-  border-radius: 9999px;
-  background-color: #E2E8F0;
-  border: 1px solid #CBD5E1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  z-index: 10;
-  pointer-events: none;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.group:hover .pinned-card-cue,
-.pinned-card-active .pinned-card-cue {
-  background-color: #136F4A;
-  border-color: #136F4A;
-  transform: translateX(-50%) scale(1.08);
-}
-
-.pinned-card-dot {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background-color: #FFFFFF;
-  border: 2px solid #CBD5E1;
-  z-index: 10;
-  pointer-events: none;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.group:hover .pinned-card-dot {
-  border-color: #136F4A;
-  transform: translateX(-50%) scale(1.15);
-}
-
-/* Soft Dotted Connector Cues */
-.pinned-connector-line {
-  position: absolute;
-  top: 24px;
-  left: 6%;
-  right: 6%;
-  height: 0;
-  border-top: 2.5px dotted rgba(19, 111, 74, 0.35);
-  z-index: 0;
-  pointer-events: none;
-}
-
+/* Clean placeholder classes to prevent any pin cues or connector lines from displaying */
+.pinned-card-cue,
+.pinned-card-dot,
+.pinned-connector-line,
 .pinned-connector-line-amber {
-  position: absolute;
-  top: 24px;
-  left: 6%;
-  right: 6%;
-  height: 0;
-  border-top: 2.5px dotted rgba(234, 179, 8, 0.55);
-  z-index: 0;
-  pointer-events: none;
+  display: none !important;
 }
 
-/* Pinned / Angled Card Scroll Reveal Motion (Left subtle angle) */
+/* Card Scroll Reveal Motion (Straight & Flat - Zero Rotation) */
 .scroll-reveal-pinned-card-left {
   opacity: 0;
-  transform: translate3d(-20px, 24px, 0) rotate(-2deg);
+  transform: translate3d(-16px, 20px, 0) rotate(0deg);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   will-change: opacity, transform;
-  transform-origin: top center;
 }
 
 .scroll-reveal-pinned-card-left.is-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(-1deg);
+  transform: translate3d(0, 0, 0) rotate(0deg);
 }
 
 .scroll-reveal-pinned-card-left:hover {
   transform: translate3d(0, -6px, 0) rotate(0deg) !important;
 }
 
-/* Pinned / Angled Card Scroll Reveal Motion (Right subtle angle) */
+/* Card Scroll Reveal Motion (Right straight) */
 .scroll-reveal-pinned-card-right {
   opacity: 0;
-  transform: translate3d(20px, 24px, 0) rotate(2deg);
+  transform: translate3d(16px, 20px, 0) rotate(0deg);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   will-change: opacity, transform;
-  transform-origin: top center;
 }
 
 .scroll-reveal-pinned-card-right.is-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(1deg);
+  transform: translate3d(0, 0, 0) rotate(0deg);
 }
 
 .scroll-reveal-pinned-card-right:hover {
   transform: translate3d(0, -6px, 0) rotate(0deg) !important;
 }
 
-/* Pinned / Angled Card Scroll Reveal Motion (Center / Neutral) */
+/* Card Scroll Reveal Motion (Center straight) */
 .scroll-reveal-pinned-card-center {
   opacity: 0;
-  transform: translate3d(0, 24px, 0) rotate(0deg);
+  transform: translate3d(0, 20px, 0) rotate(0deg);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   will-change: opacity, transform;
-  transform-origin: top center;
 }
 
 .scroll-reveal-pinned-card-center.is-revealed {

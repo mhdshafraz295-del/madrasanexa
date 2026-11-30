@@ -184,9 +184,6 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
               key={event.id}
               className={`${motionClass} ${delayClass} w-full bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative border border-slate-200`}
             >
-              {/* Minimalist Pinned Event Clasp Cue */}
-              <div className="pinned-card-cue" aria-hidden="true" />
-
               <div>
                 {/* Full Image at Top with Badge & Date Over Image */}
                 {albumImages.length > 0 ? (

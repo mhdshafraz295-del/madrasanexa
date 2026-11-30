@@ -51,9 +51,6 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
                 isUrgent ? 'bg-amber-50/20 ring-1 ring-amber-400/40' : ''
               }`}
             >
-              {/* Minimalist Pinned Bulletin Clasp Cue */}
-              <div className="pinned-card-cue" aria-hidden="true" />
-
               <div>
                 {/* Full-width Image Poster at Top with Badge & Date Over the Image */}
                 {notice.posterUrl ? (

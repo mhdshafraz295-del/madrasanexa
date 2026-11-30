@@ -2,29 +2,18 @@ import React, { useState, useEffect } from 'react';
 import {
   GraduationCap,
   Award,
-  BookOpen,
-  Building2,
   MapPin,
-  Sparkles,
-  ExternalLink,
   Search,
   CheckCircle2,
-  Mail,
-  Phone,
-  Filter,
   Loader2,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
-  ChevronUp,
   User,
-  Quote,
 } from 'lucide-react';
 import type { MadrasaThemeTokens } from '../../services/api';
 import {
   getPublicAlumni,
   type AlumniScholarItem,
-  getScholarStatusInfo,
 } from '../../services/scholar-alumni.service';
 
 interface MadrasaPublicAlumniProps {
@@ -40,21 +29,15 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 }) => {
   const [alumni, setAlumni] = useState<AlumniScholarItem[]>([]);
   const [batchYears, setBatchYears] = useState<string[]>([]);
-  const [classOrDivisions, setClassOrDivisions] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Active filters
   const [selectedBatch, setSelectedBatch] = useState<string>('ALL');
-  const [selectedClass, setSelectedClass] = useState<string>('ALL');
-  const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Persistent-Card Expanding Deck active scholar
+  // Expanding Deck active scholar
   const [activeScholarId, setActiveScholarId] = useState<string | null>(null);
-
-  // 4-Side Expanding Royal Dossier Stage state
-  const [isDossierExpanded, setIsDossierExpanded] = useState<boolean>(false);
 
   const loadAlumni = async () => {
     try {
@@ -63,7 +46,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       const data = await getPublicAlumni(madrasaCode);
       setAlumni(data.alumni || []);
       setBatchYears(data.batchYears || []);
-      setClassOrDivisions(data.classOrDivisions || []);
     } catch (err: any) {
       console.error('Failed to load public alumni directory:', err);
       setError('Unable to load the alumni directory at this moment.');
@@ -81,12 +63,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   // Client-side filtering
   const filteredAlumni = alumni.filter((item) => {
     if (selectedBatch !== 'ALL' && item.batchYear !== selectedBatch) {
-      return false;
-    }
-    if (selectedClass !== 'ALL' && item.classOrDivision !== selectedClass) {
-      return false;
-    }
-    if (selectedStatus !== 'ALL' && item.academicStatus !== selectedStatus) {
       return false;
     }
     if (searchQuery.trim()) {
@@ -109,9 +85,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   // When user enters a search query or selects specific filters, search/filter across the entire dataset.
   const isFilteringActive =
     Boolean(searchQuery.trim()) ||
-    selectedBatch !== 'ALL' ||
-    selectedClass !== 'ALL' ||
-    selectedStatus !== 'ALL';
+    selectedBatch !== 'ALL';
 
   const displayedAlumni = isFilteringActive
     ? filteredAlumni
@@ -127,11 +101,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       setActiveScholarId(null);
     }
   }, [displayedAlumni, activeScholarId]);
-
-  // Automatically reset dossier expansion on scholar selection or filter change
-  useEffect(() => {
-    setIsDossierExpanded(false);
-  }, [activeScholarId, selectedBatch, selectedClass, selectedStatus, searchQuery]);
 
   const activeScholarIdx = Math.max(
     0,
@@ -202,96 +171,45 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* 1. SINGLE CENTERED SEARCH & FILTER BAR                                    */}
+      {/* 1. COMPACT STREAMLINED SEARCH & FILTER BAR                                */}
       {/* ========================================================================= */}
-      <div className="scroll-reveal-text delay-100 max-w-5xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl p-4 sm:p-5 mb-10 space-y-4 shadow-xs">
-        {/* Full-Width Search Input */}
-        <div className="relative w-full">
-          <Search className="w-4 h-4 text-[#136F4A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search scholar name, degree, university, role, or location..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#136F4A]/30 shadow-2xs"
-          />
-        </div>
-
-        {/* Status Crest Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="font-semibold text-slate-700 text-xs mr-1 flex items-center gap-1 shrink-0">
-            <Filter className="w-3 h-3 text-[#136F4A]" />
-            Status:
-          </span>
-          {[
-            { id: 'ALL', label: 'All Statuses' },
-            { id: 'UNDERGRADUATE', label: 'Undergraduates' },
-            { id: 'GRADUATE', label: 'Graduates' },
-            { id: 'POSTGRADUATE', label: 'Postgraduates' },
-            { id: 'WORKING_SCHOLAR', label: 'Working Scholars' },
-            { id: 'HAFIL', label: 'Hafil' },
-            { id: 'AL_AALIM', label: 'Al Aalim' },
-            { id: 'OTHER', label: 'Other' },
-          ].map((st) => (
-            <button
-              key={st.id}
-              onClick={() => setSelectedStatus(st.id)}
-              className={`h-8 px-3 text-xs rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
-                selectedStatus === st.id
-                  ? 'bg-[#136F4A] text-white shadow-2xs font-bold border-0'
-                  : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-medium'
-              }`}
-            >
-              {st.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Batch Year, Class/Division & Result Counter */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 items-end pt-3 border-t border-slate-200">
-          <div className="lg:col-span-4 space-y-1">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              BATCH YEAR
-            </label>
-            <select
-              value={selectedBatch}
-              onChange={(e) => setSelectedBatch(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
-            >
-              <option value="ALL">All Batches</option>
-              {batchYears.map((by) => (
-                <option key={by} value={by}>
-                  Batch of {by}
-                </option>
-              ))}
-            </select>
+      <div className="scroll-reveal-text delay-100 max-w-4xl mx-auto mb-8 px-4">
+        <div className="flex flex-col sm:flex-row items-center gap-3 bg-white border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-2xs">
+          {/* Search Input */}
+          <div className="relative flex-1 w-full">
+            <Search className="w-4 h-4 text-[#136F4A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search scholar by name, degree, university, role, or city..."
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#136F4A]/30 focus:bg-white transition-all"
+            />
           </div>
 
-          <div className="lg:col-span-5 space-y-1">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              CLASS / DIVISION
-            </label>
-            <select
-              value={selectedClass}
-              onChange={(e) => setSelectedClass(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
-            >
-              <option value="ALL">All Classes & Divisions</option>
-              {classOrDivisions.map((cd) => (
-                <option key={cd} value={cd}>
-                  {cd}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Quick Batch Filter */}
+          {batchYears.length > 0 && (
+            <div className="w-full sm:w-auto">
+              <select
+                value={selectedBatch}
+                onChange={(e) => setSelectedBatch(e.target.value)}
+                className="w-full sm:w-36 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 font-semibold focus:outline-hidden focus:bg-white"
+              >
+                <option value="ALL">All Batches</option>
+                {batchYears.map((by) => (
+                  <option key={by} value={by}>
+                    Batch {by}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
-          <div className="lg:col-span-3 text-xs font-medium text-slate-500 lg:text-right pb-2">
-            Showing <strong className="text-slate-800">{displayedAlumni.length}</strong> of{' '}
-            <strong className="text-slate-800">{alumni.length}</strong> scholars
+          {/* Showing counter */}
+          <div className="text-xs font-semibold text-slate-500 whitespace-nowrap px-2">
+            <span className="text-[#136F4A] font-bold">{displayedAlumni.length}</span> of {alumni.length}
             {!isFilteringActive && alumni.length > 10 && (
-              <span className="block text-[10px] text-emerald-700 font-semibold mt-0.5">
-                (Latest 10 displayed • Search above to find more)
-              </span>
+              <span className="text-[10px] text-slate-400 ml-1">(Top 10)</span>
             )}
           </div>
         </div>
@@ -319,320 +237,88 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         </div>
       ) : displayedAlumni.length === 1 && activeScholar ? (
         /* ========================================================================= */
-        /* SINGLE SCHOLAR: 4-SIDE SMOOTH EXPANDING ROYAL DOSSIER STAGE               */
+        /* SINGLE SCHOLAR: CLEAN SPOTLIGHT CARD                                      */
         /* ========================================================================= */
-        <div
-          className={`w-full mx-auto rounded-3xl bg-white overflow-hidden relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isDossierExpanded
-              ? 'max-w-5xl border border-[#C5A059] ring-2 ring-[#C5A059]/35 shadow-[0_24px_60px_rgba(11,59,44,0.18)]'
-              : 'max-w-3xl border border-[#E5E0D5] shadow-xl'
-          }`}
-        >
-          {/* Top Emerald-Gold Gradient Accent Bar */}
-          <div className="h-1.5 bg-gradient-to-r from-[#0B3B2C] via-[#C5A059] to-[#0B3B2C] w-full" />
+        <div className="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative">
+          <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
+            {/* Left Content Pane */}
+            <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+              <div className="space-y-3">
+                {/* Badges: Verified Scholar + Batch */}
+                <div className="flex items-center flex-wrap gap-2">
+                  <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
+                    <span>Verified Scholar</span>
+                  </span>
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
+                    <span>Batch {activeScholar.batchYear}</span>
+                  </span>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-            {/* Left Portrait */}
-            <div
-              className={`p-6 sm:p-7 bg-gradient-to-b from-[#FAF8F3] to-white flex flex-col items-center justify-between border-b md:border-b-0 md:border-r border-[#E5E0D5] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isDossierExpanded ? 'md:col-span-4' : 'md:col-span-5'
-              }`}
-            >
-              <div
-                className={`relative w-full aspect-[4/5] rounded-2xl p-1 bg-gradient-to-tr from-[#0B3B2C] via-[#C5A059] to-[#DFC076] shadow-lg ring-4 ring-[#C5A059]/20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isDossierExpanded ? 'max-w-[250px]' : 'max-w-[210px]'
-                }`}
-              >
-                <div className="w-full h-full rounded-xl overflow-hidden bg-[#FAF8F3] relative">
-                  {activeScholar.photoUrl ? (
+                {/* Scholar Full Name */}
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] tracking-tight leading-snug">
+                    {activeScholar.fullName}
+                  </h3>
+                  {activeScholar.currentRole && (
+                    <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center gap-1.5">
+                      <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
+                      <span>{activeScholar.currentRole}</span>
+                    </p>
+                  )}
+                </div>
+
+                {/* Scholar Quote / Bio */}
+                <div className="relative pl-3 border-l-2 border-emerald-500 py-1">
+                  <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed line-clamp-3">
+                    {activeScholar.bio
+                      ? `"${activeScholar.bio}"`
+                      : '"Devoted to scholarly excellence, spiritual refinement, and dedicated service to community and faith."'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom Metadata */}
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
+                <div className="flex items-center space-x-1.5 truncate">
+                  <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
+                  <span className="truncate">{activeScholar.qualification || activeScholar.university || 'Alumni Scholar'}</span>
+                </div>
+                {activeScholar.cityCountry && (
+                  <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    <span>{activeScholar.cityCountry}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Portrait Frame */}
+            <div className="sm:col-span-5 p-4 flex items-center justify-center bg-slate-50">
+              <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-slate-200 relative shadow-2xs">
+                {activeScholar.photoUrl ? (
+                  <>
                     <img
                       src={activeScholar.photoUrl}
                       alt={activeScholar.fullName}
                       className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                      loading="eager"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                         const fallback = e.currentTarget.parentElement?.querySelector('.scholar-single-fallback');
                         if (fallback) (fallback as HTMLElement).style.display = 'flex';
                       }}
                     />
-                  ) : null}
-                  <div className={`scholar-single-fallback w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF8F3] to-[#E5E0D5] text-[#0B3B2C] ${activeScholar.photoUrl ? 'hidden' : 'flex'}`}>
+                    <div className="scholar-single-fallback hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+                      <span className="text-4xl font-serif font-bold">{getInitials(activeScholar.fullName)}</span>
+                      <User className="w-8 h-8 mt-2 opacity-40 text-[#EAB308]" />
+                    </div>
+                  </>
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                     <span className="text-4xl font-serif font-bold">{getInitials(activeScholar.fullName)}</span>
-                    <User className="w-8 h-8 mt-2 opacity-40 text-[#C5A059]" />
+                    <User className="w-8 h-8 mt-2 opacity-40 text-[#EAB308]" />
                   </div>
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B3B2C]/90 text-[#FAF8F3] backdrop-blur-xs border border-white/20 shadow-xs font-mono">
-                      Batch {activeScholar.batchYear}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Verified Scholar Seal */}
-              <div className="mt-4 flex items-center justify-center">
-                <div className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#B58D3D] via-[#DFC076] to-[#B58D3D] bg-[length:200%_100%] animate-scholar-gold-shimmer text-[#1F1B0E] border border-[#F0D999]/90 shadow-[0_4px_14px_rgba(197,160,89,0.4)] overflow-hidden">
-                  <span
-                    className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none animate-scholar-gold-sheen"
-                    aria-hidden="true"
-                  />
-                  <CheckCircle2 className="w-4 h-4 text-[#1F1B0E] shrink-0 relative z-10" />
-                  <span className="relative z-10">Verified Scholar</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Details & 4-Side Expanding Dossier Stage */}
-            <div
-              className={`p-6 sm:p-7 flex flex-col justify-between bg-islamic-diamond-subtle relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isDossierExpanded ? 'md:col-span-8' : 'md:col-span-7'
-              }`}
-            >
-              <div className="space-y-3.5">
-                {/* Header Pills */}
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF8F3] text-[#0B3B2C] border border-[#C5A059]/40 shadow-2xs flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-[#C5A059]" />
-                      <span>{isDossierExpanded ? 'Royal Scholar Dossier Stage' : 'Distinguished Scholar Spotlight'}</span>
-                    </span>
-                    {(() => {
-                      const sInfo = getScholarStatusInfo(activeScholar.academicStatus, activeScholar.customStatusLabel);
-                      return (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B3B2C] text-[#FAF8F3] border border-[#C5A059]/40 shadow-2xs">
-                          {sInfo.label}
-                        </span>
-                      );
-                    })()}
-                  </div>
-                  {activeScholar.classOrDivision && (
-                    <span className="text-xs text-slate-500 font-semibold font-mono">
-                      {activeScholar.classOrDivision}
-                    </span>
-                  )}
-                </div>
-
-                {/* Full Name */}
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1C2826] tracking-tight">
-                  {activeScholar.fullName}
-                </h3>
-
-                {/* Role & Location */}
-                {(activeScholar.currentRole || activeScholar.cityCountry) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-[#D1D5DB]">
-                    {activeScholar.currentRole && (
-                      <div className="flex items-center gap-1.5 font-semibold text-[#504F34] dark:text-[#84CC16]">
-                        <Award className="w-4 h-4 text-[#8C8A58] dark:text-[#84CC16] shrink-0" />
-                        <span>{activeScholar.currentRole}</span>
-                      </div>
-                    )}
-                    {activeScholar.cityCountry && (
-                      <div className="flex items-center gap-1.5 text-slate-600 dark:text-[#9CA3AF]">
-                        <MapPin className="w-3.5 h-3.5 text-[#8C8A58] dark:text-[#84CC16] shrink-0" />
-                        <span>{activeScholar.cityCountry}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* ============================================================= */}
-                {/* COMPACT VIEW: Short Quote & 2-Item Track Preview              */}
-                {/* ============================================================= */}
-                {!isDossierExpanded && (
-                  <div className="space-y-3 pt-1 animate-in fade-in duration-300">
-                    {activeScholar.bio && (
-                      <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-[#D1D5DB] italic bg-[#FAF8F2]/90 dark:bg-[#1C222D] p-3 rounded-2xl border border-[#E2E0D0]/80 dark:border-[#242936] line-clamp-3">
-                        "{activeScholar.bio}"
-                      </p>
-                    )}
-
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B6A45] dark:text-[#84CC16] mb-2 flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-[#8C8A58] dark:text-[#84CC16]" />
-                        <span>Academic Progression Track</span>
-                      </div>
-                      {(() => {
-                        const quals =
-                          activeScholar.qualificationsList && activeScholar.qualificationsList.length > 0
-                            ? activeScholar.qualificationsList
-                            : activeScholar.qualification
-                            ? [{ degree: activeScholar.qualification, university: activeScholar.university, year: activeScholar.batchYear }]
-                            : [];
-                        return (
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {quals.slice(0, 2).map((q, idx) => (
-                              <div
-                                key={idx}
-                                className="bg-white/95 dark:bg-[#1C222D] rounded-2xl p-2.5 border border-[#E2E0D0] dark:border-[#242936] shadow-2xs hover:border-[#C5A059] dark:hover:border-[#84CC16]/50 transition-all"
-                              >
-                                <div className="flex items-center justify-between gap-1 mb-1">
-                                  <span className="w-4 h-4 rounded-full bg-[#F4F3EC] dark:bg-[#242936] text-[#6B6A45] dark:text-[#84CC16] text-[9px] font-bold flex items-center justify-center shrink-0 border border-[#E2E0D0] dark:border-[#242936]">
-                                    {idx + 1}
-                                  </span>
-                                  {q.year && (
-                                    <span className="text-[10px] font-mono font-bold text-[#8C8A58] dark:text-[#84CC16]">
-                                      {q.year}
-                                    </span>
-                                  )}
-                                </div>
-                                <h4 className="font-bold text-xs text-[#232215] dark:text-[#F9FAFB] truncate">
-                                  {q.degree || 'Degree / Award'}
-                                </h4>
-                                <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF] truncate mt-0.5">
-                                  {q.university || 'University / Academy'}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        );
-                      })()}
-                    </div>
-                  </div>
-                )}
-
-                {/* ============================================================= */}
-                {/* 4-SIDE EXPANDED VIEW: Complete Vertical Timeline & Dossier     */}
-                {/* ============================================================= */}
-                {isDossierExpanded && (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2 animate-in fade-in duration-400">
-                    {/* Left Column: Complete Academic Journey Timeline */}
-                    <div className="md:col-span-7 space-y-2.5">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B6A45] dark:text-[#84CC16] flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#8C8A58] dark:text-[#84CC16]" />
-                        <span>Complete Academic Journey</span>
-                      </div>
-                      {(() => {
-                        const quals =
-                          activeScholar.qualificationsList && activeScholar.qualificationsList.length > 0
-                            ? activeScholar.qualificationsList
-                            : activeScholar.qualification
-                            ? [{ degree: activeScholar.qualification, university: activeScholar.university, year: activeScholar.batchYear }]
-                            : [];
-                        return (
-                          <div className="border-l-2 border-[#C5A059]/70 dark:border-[#84CC16]/50 pl-3.5 space-y-2.5 relative ml-1.5">
-                            {quals.map((q, idx) => (
-                              <div key={idx} className="relative">
-                                <span
-                                  className="absolute -left-[19px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C5A059] dark:bg-[#84CC16] ring-2 ring-white dark:ring-[#141820] shadow-2xs"
-                                  aria-hidden="true"
-                                />
-                                <div className="bg-white/95 dark:bg-[#1C222D] p-2.5 rounded-xl border border-[#E2E0D0] dark:border-[#242936] shadow-2xs flex items-start justify-between gap-2">
-                                  <div className="min-w-0">
-                                    <h4 className="font-bold text-xs text-[#232215] dark:text-[#F9FAFB] truncate">
-                                      {q.degree || 'Degree / Award'}
-                                    </h4>
-                                    <p className="text-[11px] text-slate-600 dark:text-[#D1D5DB] flex items-center gap-1 mt-0.5 truncate">
-                                      <Building2 className="w-3 h-3 text-[#8C8A58] dark:text-[#84CC16] shrink-0" />
-                                      <span className="truncate">{q.university || 'University'}</span>
-                                    </p>
-                                  </div>
-                                  {q.year && (
-                                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FAF8F2] dark:bg-[#242936] border border-[#C5A059]/40 dark:border-[#242936] text-[#8C8A58] dark:text-[#84CC16] shrink-0">
-                                      {q.year}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        );
-                      })()}
-                    </div>
-
-                    {/* Right Column: Statement, Mentorship & Connect */}
-                    <div className="md:col-span-5 space-y-2.5">
-                      {activeScholar.bio && (
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">
-                            Scholarly Statement
-                          </span>
-                          <p className="text-xs leading-relaxed text-slate-700 dark:text-[#D1D5DB] italic bg-[#FAF8F2] dark:bg-[#1C222D] p-3 rounded-xl border border-[#E2E0D0]/80 dark:border-[#242936]">
-                            "{activeScholar.bio}"
-                          </p>
-                        </div>
-                      )}
-
-                      {activeScholar.availableForMentorship && (
-                        <div className="p-2.5 bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-200/90 dark:border-emerald-900/50 rounded-xl flex items-start gap-2 text-xs text-emerald-900 dark:text-emerald-300">
-                          <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                          <div>
-                            <span className="font-bold block text-[11px]">Academic Mentorship</span>
-                            <span className="text-emerald-800 dark:text-emerald-300 text-[10px] leading-tight block">
-                              Open to guide students in higher studies & scholarship.
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Connect Buttons */}
-                      {activeScholar.showContactPublicly &&
-                        (activeScholar.email || activeScholar.phone || activeScholar.linkedinUrl) && (
-                          <div className="pt-2 border-t border-[#E2E0D0]/80 dark:border-[#242936] space-y-1.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF] block">
-                              Connect with Scholar
-                            </span>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {activeScholar.email && (
-                                <a
-                                  href={`mailto:${activeScholar.email}`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F4F3EC] dark:bg-[#1C222D] hover:bg-[#E2E0D0] dark:hover:bg-[#242936] text-[#232215] dark:text-[#F9FAFB] border border-transparent dark:border-[#242936] rounded-lg text-[11px] font-semibold transition-colors"
-                                >
-                                  <Mail className="w-3 h-3 text-[#6B6A45] dark:text-[#84CC16]" />
-                                  <span>Email</span>
-                                </a>
-                              )}
-                              {activeScholar.phone && (
-                                <a
-                                  href={`tel:${activeScholar.phone}`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F4F3EC] dark:bg-[#1C222D] hover:bg-[#E2E0D0] dark:hover:bg-[#242936] text-[#232215] dark:text-[#F9FAFB] border border-transparent dark:border-[#242936] rounded-lg text-[11px] font-semibold transition-colors"
-                                >
-                                  <Phone className="w-3 h-3 text-[#6B6A45] dark:text-[#84CC16]" />
-                                  <span>Call / WhatsApp</span>
-                                </a>
-                              )}
-                              {activeScholar.linkedinUrl && (
-                                <a
-                                  href={activeScholar.linkedinUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FAF8F2] dark:bg-[#1C222D] hover:bg-[#F4F3EC] dark:hover:bg-[#242936] text-[#6B6A45] dark:text-[#84CC16] border border-[#C5A059]/40 dark:border-[#242936] rounded-lg text-[11px] font-bold transition-colors"
-                                >
-                                  <ExternalLink className="w-3 h-3" />
-                                  <span>LinkedIn</span>
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom Action Button (Toggles 4-Side Expansion) */}
-              <div className="pt-5 mt-4 border-t border-[#FAF6EE] flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsDossierExpanded((prev) => !prev)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer active:scale-95 shadow-xs ${
-                    isDossierExpanded
-                      ? 'bg-[#0B3B2C] hover:bg-[#07281D] text-white border border-[#C5A059]/60 ring-2 ring-[#C5A059]/20'
-                      : 'bg-[#0B3B2C] hover:bg-[#07281D] text-white shadow-md'
-                  }`}
-                >
-                  <Award className="w-3.5 h-3.5 text-[#DFC076]" />
-                  <span>{isDossierExpanded ? 'Collapse Royal Dossier' : 'View Full Royal Dossier'}</span>
-                  {isDossierExpanded ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-[#DFC076]" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-[#DFC076]" />
-                  )}
-                </button>
-
-                {activeScholar.availableForMentorship && (
-                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full inline-flex items-center gap-1.5 shadow-2xs">
-                    <Sparkles className="w-3 h-3 text-emerald-600" />
-                    <span>Open to Mentor Students</span>
-                  </span>
                 )}
               </div>
             </div>
@@ -650,12 +336,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             <div className="flex items-stretch justify-center gap-3 xl:gap-3.5 max-w-6xl mx-auto overflow-hidden py-3">
               {visibleScholarCards.map((scholar) => {
                 const isCurrent = scholar.id === activeScholarId;
-                const quals =
-                  scholar.qualificationsList && scholar.qualificationsList.length > 0
-                    ? scholar.qualificationsList
-                    : scholar.qualification
-                    ? [{ degree: scholar.qualification, university: scholar.university, year: scholar.batchYear }]
-                    : [];
 
                 return (
                   <div
@@ -663,298 +343,96 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     onClick={() => {
                       if (!isCurrent) {
                         setActiveScholarId(scholar.id);
-                        setIsDossierExpanded(false);
                       }
                     }}
-                    className={`overflow-hidden shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`h-[380px] overflow-hidden shrink-0 transition-[width,flex-basis,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isCurrent
-                        ? isDossierExpanded
-                          ? 'w-[860px] xl:w-[960px] min-h-[500px] rounded-3xl bg-white border border-[#C5A059] ring-2 ring-[#C5A059]/35 shadow-[0_24px_60px_rgba(11,59,44,0.18)] relative flex select-text'
-                          : 'w-[580px] xl:w-[640px] min-h-[410px] rounded-3xl bg-white border border-[#E5E0D5] shadow-xl relative flex select-text'
-                        : isDossierExpanded
-                        ? 'w-[75px] xl:w-[85px] min-h-[500px] rounded-2xl cursor-pointer relative group border border-[#E5E0D5] bg-[#FAF8F3] shadow-sm hover:shadow-md hover:-translate-y-1.5 select-none opacity-80 hover:opacity-100'
-                        : 'w-[115px] xl:w-[130px] min-h-[410px] rounded-2xl cursor-pointer relative group border border-[#E5E0D5] bg-[#FAF8F3] shadow-sm hover:shadow-md hover:-translate-y-1.5 select-none'
+                        ? 'w-[560px] xl:w-[640px] rounded-3xl bg-white border border-slate-200 shadow-lg relative flex select-text'
+                        : 'w-[115px] xl:w-[130px] rounded-2xl cursor-pointer relative group border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:-translate-y-1 select-none'
                     }`}
                     title={!isCurrent ? `View ${scholar.fullName} (Batch ${scholar.batchYear})` : undefined}
                   >
                     {isCurrent ? (
-                      /* ACTIVE CARD: 4-SIDE EXPANDING STAGE */
+                      /* ACTIVE CARD: EXPANDED SPOTLIGHT STAGE */
                       <div className="w-full h-full flex items-stretch">
-                        {/* Left Portrait Frame */}
-                        <div
-                          className={`shrink-0 p-5 bg-gradient-to-b from-[#FAF8F3] to-white flex flex-col items-center justify-between border-r border-[#E5E0D5] relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isDossierExpanded ? 'w-[250px] xl:w-[270px]' : 'w-[220px] xl:w-[240px]'
-                          }`}
-                        >
-                          <div
-                            className={`relative w-full aspect-[4/5] rounded-2xl p-1 bg-gradient-to-tr from-[#0B3B2C] via-[#C5A059] to-[#DFC076] shadow-lg ring-4 ring-[#C5A059]/20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                              isDossierExpanded ? 'max-w-[230px]' : 'max-w-[190px]'
-                            }`}
-                          >
-                            <div className="w-full h-full rounded-xl overflow-hidden bg-[#FAF8F3] relative">
-                              {scholar.photoUrl ? (
+                        {/* Left Details Pane */}
+                        <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between overflow-hidden relative z-10">
+                          <div className="space-y-3">
+                            {/* Badges: Verified Scholar + Batch */}
+                            <div className="flex items-center flex-wrap gap-2">
+                              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-2xs">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
+                                <span>Verified Scholar</span>
+                              </span>
+                              <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 border border-slate-200 text-slate-700">
+                                <span>Batch {scholar.batchYear}</span>
+                              </span>
+                            </div>
+
+                            {/* Scholar Full Name */}
+                            <div>
+                              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] tracking-tight leading-snug">
+                                {scholar.fullName}
+                              </h3>
+                              {scholar.currentRole && (
+                                <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center gap-1.5">
+                                  <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
+                                  <span>{scholar.currentRole}</span>
+                                </p>
+                              )}
+                            </div>
+
+                            {/* Scholar Quote / Bio */}
+                            <div className="relative pl-3 border-l-2 border-emerald-500 py-1">
+                              <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed line-clamp-3">
+                                {scholar.bio
+                                  ? `"${scholar.bio}"`
+                                  : '"Devoted to scholarly excellence, spiritual refinement, and dedicated service to community and faith."'}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Bottom Metadata: Degree / University / Location */}
+                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
+                            <div className="flex items-center space-x-1.5 truncate">
+                              <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
+                              <span className="truncate">{scholar.qualification || scholar.university || 'Alumni Scholar'}</span>
+                            </div>
+                            {scholar.cityCountry && (
+                              <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
+                                <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                                <span>{scholar.cityCountry}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Right Portrait Frame */}
+                        <div className="w-[220px] xl:w-[250px] shrink-0 p-3 flex items-center justify-center bg-slate-50">
+                          <div className="w-full h-full rounded-2xl overflow-hidden bg-white border border-slate-200 relative shadow-2xs">
+                            {scholar.photoUrl ? (
+                              <>
                                 <img
                                   src={scholar.photoUrl}
                                   alt={scholar.fullName}
                                   className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                                  loading="eager"
                                   onError={(e) => {
                                     e.currentTarget.style.display = 'none';
                                     const fallback = e.currentTarget.parentElement?.querySelector('.scholar-deck-fallback');
                                     if (fallback) (fallback as HTMLElement).style.display = 'flex';
                                   }}
                                 />
-                              ) : null}
-                              <div className={`scholar-deck-fallback w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF8F3] to-[#E5E3D5] text-[#0B3B2C] ${scholar.photoUrl ? 'hidden' : 'flex'}`}>
+                                <div className="scholar-deck-fallback hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+                                  <span className="text-3xl font-serif font-bold">{getInitials(scholar.fullName)}</span>
+                                  <User className="w-6 h-6 mt-1.5 opacity-40 text-[#EAB308]" />
+                                </div>
+                              </>
+                            ) : (
+                              <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
                                 <span className="text-3xl font-serif font-bold">{getInitials(scholar.fullName)}</span>
-                                <User className="w-7 h-7 mt-1.5 opacity-40 text-[#C5A059]" />
+                                <User className="w-6 h-6 mt-1.5 opacity-40 text-[#EAB308]" />
                               </div>
-                              <div className="absolute top-2 left-2">
-                                <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#0B3B2C]/90 text-[#FAF8F3] backdrop-blur-xs border border-white/20 shadow-xs font-mono">
-                                  Batch {scholar.batchYear}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Animated Gold Shimmer Seal */}
-                          <div className="mt-3 flex items-center justify-center">
-                            <div className="relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#B58D3D] via-[#DFC076] to-[#B58D3D] bg-[length:200%_100%] animate-scholar-gold-shimmer text-[#1F1B0E] border border-[#F0D999]/90 shadow-[0_3px_10px_rgba(197,160,89,0.35)] overflow-hidden">
-                              <span
-                                className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none animate-scholar-gold-sheen"
-                                aria-hidden="true"
-                              />
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1F1B0E] shrink-0 relative z-10" />
-                              <span className="relative z-10">Verified Scholar</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Right Details Pane */}
-                        <div className="flex-1 p-5 xl:p-6 flex flex-col justify-between bg-islamic-diamond-subtle relative overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                          <div className="space-y-3">
-                            {/* Status & Class */}
-                            <div className="flex items-center justify-between gap-2 flex-wrap">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF8F3] text-[#0B3B2C] border border-[#C5A059]/40 shadow-2xs flex items-center gap-1">
-                                  <Sparkles className="w-3 h-3 text-[#C5A059]" />
-                                  <span>{isDossierExpanded ? 'Royal Scholar Dossier Stage' : 'Distinguished Spotlight'}</span>
-                                </span>
-                                {(() => {
-                                  const sInfo = getScholarStatusInfo(scholar.academicStatus, scholar.customStatusLabel);
-                                  return (
-                                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B3B2C] text-[#FAF8F3] border border-[#C5A059]/40 shadow-2xs">
-                                      {sInfo.label}
-                                    </span>
-                                  );
-                                })()}
-                              </div>
-                              {scholar.classOrDivision && (
-                                <span className="text-[11px] text-slate-500 font-semibold font-mono">
-                                  {scholar.classOrDivision}
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Scholar Name */}
-                            <h3 className="text-xl xl:text-2xl font-serif font-bold text-[#1C2826] tracking-tight truncate">
-                              {scholar.fullName}
-                            </h3>
-
-                            {/* Role & Location */}
-                            {(scholar.currentRole || scholar.cityCountry) && (
-                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700">
-                                {scholar.currentRole && (
-                                  <div className="flex items-center gap-1 font-semibold text-[#0B3B2C]">
-                                    <Award className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                                    <span className="truncate">{scholar.currentRole}</span>
-                                  </div>
-                                )}
-                                {scholar.cityCountry && (
-                                  <div className="flex items-center gap-1 text-slate-600">
-                                    <MapPin className="w-3 h-3 text-[#C5A059] shrink-0" />
-                                    <span className="truncate">{scholar.cityCountry}</span>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-
-                            {/* COMPACT MODE PREVIEW */}
-                            {!isDossierExpanded && (
-                              <div className="space-y-2.5 animate-in fade-in duration-300">
-                                {scholar.bio && (
-                                  <div className="relative my-1">
-                                    <Quote className="w-4 h-4 text-[#C5A059]/30 absolute -top-1 -left-1 pointer-events-none" />
-                                    <p className="text-xs leading-relaxed text-slate-700 italic pl-3 line-clamp-2">
-                                      "{scholar.bio}"
-                                    </p>
-                                  </div>
-                                )}
-
-                                <div>
-                                  <div className="text-[9px] font-bold uppercase tracking-wider text-[#0B3B2C] mb-1.5 flex items-center gap-1">
-                                    <BookOpen className="w-3 h-3 text-[#C5A059]" />
-                                    <span>Academic Progression Track</span>
-                                  </div>
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    {quals.slice(0, 2).map((q, idx) => (
-                                      <div
-                                        key={idx}
-                                        className="bg-white rounded-xl p-2 border border-[#E5E0D5] shadow-2xs"
-                                      >
-                                        <div className="flex items-center justify-between gap-1 mb-0.5">
-                                          <span className="w-4 h-4 rounded-full bg-[#FAF8F3] text-[#0B3B2C] text-[9px] font-bold flex items-center justify-center shrink-0 border border-[#E5E0D5]">
-                                            {idx + 1}
-                                          </span>
-                                          {q.year && (
-                                            <span className="text-[9px] font-mono font-bold text-[#C5A059]">
-                                              {q.year}
-                                            </span>
-                                          )}
-                                        </div>
-                                        <h4 className="font-bold text-xs text-[#1C2826] truncate">
-                                          {q.degree || 'Degree / Award'}
-                                        </h4>
-                                        <p className="text-[10px] text-slate-500 truncate mt-0.5">
-                                          {q.university || 'University'}
-                                        </p>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              </div>
-                            )}
-
-                            {/* 4-SIDE EXPANDED STAGE (2-Column Dossier Body) */}
-                            {isDossierExpanded && (
-                              <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 pt-1 animate-in fade-in duration-400">
-                                {/* Left Column: Complete Academic Journey Timeline */}
-                                <div className="md:col-span-7 space-y-2">
-                                  <div className="text-[9px] font-bold uppercase tracking-wider text-[#0B3B2C] flex items-center gap-1">
-                                    <GraduationCap className="w-3 h-3 text-[#C5A059]" />
-                                    <span>Complete Academic Journey</span>
-                                  </div>
-                                  <div className="border-l-2 border-[#C5A059]/70 pl-3 space-y-2 relative ml-1 max-h-[175px] overflow-y-auto pr-1">
-                                    {quals.map((q, idx) => (
-                                      <div key={idx} className="relative">
-                                        <span
-                                          className="absolute -left-[17px] top-1.5 w-2 h-2 rounded-full bg-[#C5A059] ring-2 ring-white shadow-2xs"
-                                          aria-hidden="true"
-                                        />
-                                        <div className="bg-white p-2 rounded-xl border border-[#E5E0D5] shadow-2xs flex items-start justify-between gap-2">
-                                          <div className="min-w-0">
-                                            <h4 className="font-bold text-xs text-[#1C2826] truncate">
-                                              {q.degree || 'Degree / Award'}
-                                            </h4>
-                                            <p className="text-[10px] text-slate-600 flex items-center gap-1 mt-0.5 truncate">
-                                              <Building2 className="w-3 h-3 text-[#C5A059] shrink-0" />
-                                              <span className="truncate">{q.university || 'University'}</span>
-                                            </p>
-                                          </div>
-                                          {q.year && (
-                                            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FAF8F3] border border-[#C5A059]/40 text-[#0B3B2C] shrink-0">
-                                              {q.year}
-                                            </span>
-                                          )}
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-
-                                {/* Right Column: Statement, Mentorship & Connect */}
-                                <div className="md:col-span-5 space-y-2">
-                                  {scholar.bio && (
-                                    <div className="space-y-0.5">
-                                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
-                                        Scholarly Statement
-                                      </span>
-                                      <p className="text-[11px] leading-relaxed text-slate-700 italic bg-[#FAF8F3] p-2.5 rounded-xl border border-[#E5E0D5] line-clamp-3">
-                                        "{scholar.bio}"
-                                      </p>
-                                    </div>
-                                  )}
-
-                                  {scholar.availableForMentorship && (
-                                    <div className="p-2 bg-emerald-50/90 border border-emerald-200/90 rounded-xl flex items-start gap-1.5 text-xs text-emerald-900">
-                                      <Sparkles className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                                      <div>
-                                        <span className="font-bold block text-[10px]">Academic Mentorship</span>
-                                        <span className="text-emerald-800 text-[9px] leading-tight block">
-                                          Open to guide junior students in higher studies.
-                                        </span>
-                                      </div>
-                                    </div>
-                                  )}
-
-                                  {/* Direct Connect Buttons */}
-                                  {scholar.showContactPublicly &&
-                                    (scholar.email || scholar.phone || scholar.linkedinUrl) && (
-                                      <div className="pt-1 border-t border-[#E5E0D5] space-y-1">
-                                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
-                                          Connect with Scholar
-                                        </span>
-                                        <div className="flex flex-wrap items-center gap-1">
-                                          {scholar.email && (
-                                            <a
-                                              href={`mailto:${scholar.email}`}
-                                              className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#1C2826] border border-[#E5E0D5] rounded-md text-[10px] font-semibold transition-colors"
-                                            >
-                                              <Mail className="w-2.5 h-2.5 text-[#0B3B2C]" />
-                                              <span>Email</span>
-                                            </a>
-                                          )}
-                                          {scholar.phone && (
-                                            <a
-                                              href={`tel:${scholar.phone}`}
-                                              className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#1C2826] border border-[#E5E0D5] rounded-md text-[10px] font-semibold transition-colors"
-                                            >
-                                              <Phone className="w-2.5 h-2.5 text-[#0B3B2C]" />
-                                              <span>Call</span>
-                                            </a>
-                                          )}
-                                          {scholar.linkedinUrl && (
-                                            <a
-                                              href={scholar.linkedinUrl}
-                                              target="_blank"
-                                              rel="noopener noreferrer"
-                                              className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#0B3B2C] border border-[#C5A059]/40 rounded-md text-[10px] font-bold transition-colors"
-                                            >
-                                              <ExternalLink className="w-2.5 h-2.5" />
-                                              <span>LinkedIn</span>
-                                            </a>
-                                          )}
-                                        </div>
-                                      </div>
-                                    )}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Action Button: Smooth Toggle */}
-                          <div className="pt-3 mt-3 border-t border-[#FAF6EE] flex items-center justify-between gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setIsDossierExpanded((prev) => !prev)}
-                              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-xs ${
-                                isDossierExpanded
-                                  ? 'bg-[#0B3B2C] hover:bg-[#07281D] text-white border border-[#C5A059]/60 ring-2 ring-[#C5A059]/20'
-                                  : 'bg-[#0B3B2C] hover:bg-[#07281D] text-white shadow-md'
-                              }`}
-                            >
-                              <Award className="w-3.5 h-3.5 text-[#DFC076]" />
-                              <span>{isDossierExpanded ? 'Collapse Royal Dossier' : 'View Full Royal Dossier'}</span>
-                              {isDossierExpanded ? (
-                                <ChevronUp className="w-3.5 h-3.5 text-[#DFC076]" />
-                              ) : (
-                                <ChevronDown className="w-3.5 h-3.5 text-[#DFC076]" />
-                              )}
-                            </button>
-                            {scholar.availableForMentorship && (
-                              <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                                <Sparkles className="w-3 h-3 text-emerald-600" />
-                                <span>Mentorship</span>
-                              </span>
                             )}
                           </div>
                         </div>
@@ -975,16 +453,16 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                             }}
                           />
                         ) : null}
-                        <div className={`scholar-thumb-fallback w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF8F3] to-[#E5E3D5] text-[#0B3B2C] ${scholar.photoUrl ? 'hidden' : 'flex'}`}>
+                        <div className={`scholar-thumb-fallback w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A] ${scholar.photoUrl ? 'hidden' : 'flex'}`}>
                           <span className="text-xl font-bold font-serif">{getInitials(scholar.fullName)}</span>
-                          <User className="w-4 h-4 mt-1 opacity-50 text-[#C5A059]" />
+                          <User className="w-4 h-4 mt-1 opacity-50 text-[#EAB308]" />
                         </div>
-                        {/* Bottom Dark Emerald Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B3B2C]/95 via-[#0B3B2C]/35 to-transparent flex flex-col justify-end p-2 text-center">
-                          <span className="inline-block px-1 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-[#C5A059] text-[#1C2826] truncate max-w-full mb-0.5 font-bold">
+                        {/* Bottom Dark Navy Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/30 to-transparent flex flex-col justify-end p-2.5 text-center">
+                          <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#136F4A] text-white truncate max-w-full mb-1 font-mono">
                             Batch {scholar.batchYear}
                           </span>
-                          <span className="text-[11px] font-bold text-white truncate drop-shadow-xs">
+                          <span className="text-xs font-bold text-white truncate">
                             {scholar.fullName.split(' ')[0]}
                           </span>
                         </div>
@@ -1000,7 +478,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               <button
                 type="button"
                 onClick={handlePrevScholar}
-                className="p-2 rounded-xl border border-[#E5E0D5] bg-white hover:bg-[#FAF8F3] text-[#0B3B2C] transition-all cursor-pointer shadow-2xs"
+                className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
                 title="Previous Scholar"
                 aria-label="Previous Scholar"
               >
@@ -1014,7 +492,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     type="button"
                     onClick={() => {
                       setActiveScholarId(s.id);
-                      setIsDossierExpanded(false);
                     }}
                     className={`h-7 px-2.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center shrink-0 ${
                       s.id === activeScholarId
@@ -1031,7 +508,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               <button
                 type="button"
                 onClick={handleNextScholar}
-                className="p-2 rounded-xl border border-[#E2E0D0] bg-white hover:bg-[#F4F3EC] text-[#6B6A45] transition-all cursor-pointer shadow-2xs"
+                className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
                 title="Next Scholar"
                 aria-label="Next Scholar"
               >
@@ -1045,237 +522,75 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           {/* --------------------------------------------------------------------- */}
           <div className="lg:hidden w-full max-w-lg mx-auto">
             {activeScholar && (
-              <div
-                className={`rounded-3xl bg-white overflow-hidden relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isDossierExpanded
-                    ? 'border border-[#C5A059] ring-2 ring-[#C5A059]/35 shadow-[0_24px_60px_rgba(11,59,44,0.18)]'
-                    : 'border border-[#E5E0D5] shadow-xl'
-                }`}
-              >
-                <div className="h-1.5 bg-gradient-to-r from-[#0B3B2C] via-[#C5A059] to-[#0B3B2C] w-full" />
-                <div className="p-6 bg-gradient-to-b from-[#FAF8F3] to-white flex flex-col items-center border-b border-[#E5E0D5]">
-                  <div
-                    className={`relative aspect-[4/5] rounded-2xl p-1 bg-gradient-to-tr from-[#0B3B2C] via-[#C5A059] to-[#DFC076] shadow-lg ring-4 ring-[#C5A059]/20 transition-all duration-500 ${
-                      isDossierExpanded ? 'w-48' : 'w-40'
-                    }`}
-                  >
-                    <div className="w-full h-full rounded-xl overflow-hidden bg-[#FAF8F3] relative">
-                      {activeScholar.photoUrl ? (
-                        <img
-                          src={activeScholar.photoUrl}
-                          alt={activeScholar.fullName}
-                          className="w-full h-full object-cover object-top"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            const fallback = e.currentTarget.parentElement?.querySelector('.scholar-mobile-fallback');
-                            if (fallback) (fallback as HTMLElement).style.display = 'flex';
-                          }}
-                        />
-                      ) : null}
-                      <div className={`scholar-mobile-fallback w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF8F3] to-[#E5E3D5] text-[#0B3B2C] ${activeScholar.photoUrl ? 'hidden' : 'flex'}`}>
-                        <span className="text-3xl font-serif font-bold">{getInitials(activeScholar.fullName)}</span>
-                        <User className="w-7 h-7 mt-1.5 opacity-40 text-[#C5A059]" />
-                      </div>
-                      <div className="absolute top-2 left-2">
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#0B3B2C]/90 text-[#FAF8F3] backdrop-blur-xs border border-white/20 shadow-xs font-mono">
-                          Batch {activeScholar.batchYear}
-                        </span>
-                      </div>
-                    </div>
+              <div className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative">
+                {/* Portrait Frame */}
+                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-50">
+                  {activeScholar.photoUrl ? (
+                    <img
+                      src={activeScholar.photoUrl}
+                      alt={activeScholar.fullName}
+                      className="w-full h-full object-cover object-top"
+                      loading="eager"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.parentElement?.querySelector('.scholar-mobile-fallback');
+                        if (fallback) (fallback as HTMLElement).style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className={`scholar-mobile-fallback w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A] ${activeScholar.photoUrl ? 'hidden' : 'flex'}`}>
+                    <span className="text-4xl font-serif font-bold">{getInitials(activeScholar.fullName)}</span>
+                    <User className="w-7 h-7 mt-1.5 opacity-40 text-[#EAB308]" />
                   </div>
 
-                  <div className="mt-3 flex items-center justify-center">
-                    <div className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#B58D3D] via-[#DFC076] to-[#B58D3D] bg-[length:200%_100%] animate-scholar-gold-shimmer text-[#1F1B0E] border border-[#F0D999]/90 shadow-[0_3px_10px_rgba(197,160,89,0.35)] overflow-hidden">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1F1B0E] shrink-0" />
-                      <span>Verified Scholar</span>
-                    </div>
+                  {/* Batch Badge Floating Top-Left */}
+                  <div className="absolute top-3 left-3">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0F172A]/85 text-white backdrop-blur-xs border border-white/20 font-mono shadow-xs">
+                      Batch {activeScholar.batchYear}
+                    </span>
+                  </div>
+
+                  {/* Verified Seal Floating Bottom-Left */}
+                  <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                    <span>Verified Scholar</span>
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 bg-islamic-diamond-subtle space-y-3.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    {(() => {
-                      const sInfo = getScholarStatusInfo(activeScholar.academicStatus, activeScholar.customStatusLabel);
-                      return (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B3B2C] text-[#FAF8F3] border border-[#C5A059]/40 shadow-2xs">
-                          {sInfo.label}
-                        </span>
-                      );
-                    })()}
-                    {activeScholar.classOrDivision && (
-                      <span className="text-xs text-slate-500 font-semibold font-mono">
-                        {activeScholar.classOrDivision}
-                      </span>
+                {/* Details Body */}
+                <div className="p-5 sm:p-6 space-y-3">
+                  <div>
+                    <h3 className="text-xl font-serif font-bold text-[#0F172A] tracking-tight">
+                      {activeScholar.fullName}
+                    </h3>
+                    {activeScholar.currentRole && (
+                      <p className="text-xs sm:text-sm font-semibold text-[#136F4A] mt-0.5 flex items-center gap-1.5">
+                        <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
+                        <span>{activeScholar.currentRole}</span>
+                      </p>
                     )}
                   </div>
 
-                  <h3 className="text-xl font-serif font-bold text-[#1C2826]">
-                    {activeScholar.fullName}
-                  </h3>
-
-                  {(activeScholar.currentRole || activeScholar.cityCountry) && (
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700">
-                      {activeScholar.currentRole && (
-                        <div className="flex items-center gap-1 font-semibold text-[#0B3B2C]">
-                          <Award className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                          <span>{activeScholar.currentRole}</span>
-                        </div>
-                      )}
-                      {activeScholar.cityCountry && (
-                        <div className="flex items-center gap-1 text-slate-600">
-                          <MapPin className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                          <span>{activeScholar.cityCountry}</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Compact Statement */}
-                  {!isDossierExpanded && activeScholar.bio && (
-                    <p className="text-xs leading-relaxed text-slate-700 italic bg-[#FAF8F3] p-3 rounded-2xl border border-[#E5E0D5] line-clamp-3">
-                      "{activeScholar.bio}"
+                  {/* Quote / Bio */}
+                  <div className="relative pl-3 border-l-2 border-emerald-500 py-1">
+                    <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed line-clamp-3">
+                      {activeScholar.bio
+                        ? `"${activeScholar.bio}"`
+                        : '"Devoted to scholarly excellence, spiritual refinement, and dedicated service to community and faith."'}
                     </p>
-                  )}
+                  </div>
 
-                  {/* Expanded 4-Side Mobile Body */}
-                  {isDossierExpanded && (
-                    <div className="space-y-3 pt-1 animate-in fade-in duration-300">
-                      {/* Timeline */}
-                      <div className="space-y-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B3B2C] flex items-center gap-1.5">
-                          <GraduationCap className="w-3.5 h-3.5 text-[#C5A059]" />
-                          <span>Complete Academic Journey</span>
-                        </span>
-                        {(() => {
-                          const quals =
-                            activeScholar.qualificationsList && activeScholar.qualificationsList.length > 0
-                              ? activeScholar.qualificationsList
-                              : activeScholar.qualification
-                              ? [{ degree: activeScholar.qualification, university: activeScholar.university, year: activeScholar.batchYear }]
-                              : [];
-                          return (
-                            <div className="border-l-2 border-[#C5A059]/70 pl-3.5 space-y-2.5 relative ml-1">
-                              {quals.map((q, idx) => (
-                                <div key={idx} className="relative">
-                                  <span
-                                    className="absolute -left-[19px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C5A059] ring-2 ring-white shadow-2xs"
-                                    aria-hidden="true"
-                                  />
-                                  <div className="bg-white p-2.5 rounded-xl border border-[#E5E0D5] shadow-2xs flex items-start justify-between gap-2">
-                                    <div className="min-w-0">
-                                      <h4 className="font-bold text-xs text-[#1C2826] truncate">
-                                        {q.degree || 'Degree / Award'}
-                                      </h4>
-                                      <p className="text-[11px] text-slate-600 flex items-center gap-1 mt-0.5 truncate">
-                                        <Building2 className="w-3 h-3 text-[#C5A059] shrink-0" />
-                                        <span className="truncate">{q.university || 'University'}</span>
-                                      </p>
-                                    </div>
-                                    {q.year && (
-                                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FAF8F3] border border-[#C5A059]/40 text-[#0B3B2C] shrink-0">
-                                        {q.year}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          );
-                        })()}
-                      </div>
-
-                      {/* Full Bio */}
-                      {activeScholar.bio && (
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                            Scholarly Statement
-                          </span>
-                          <p className="text-xs leading-relaxed text-slate-700 italic bg-[#FAF8F3] p-3 rounded-xl border border-[#E5E0D5]">
-                            "{activeScholar.bio}"
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Mentorship */}
-                      {activeScholar.availableForMentorship && (
-                        <div className="p-3 bg-emerald-50/90 border border-emerald-200/90 rounded-xl flex items-start gap-2 text-xs text-emerald-900">
-                          <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <div>
-                            <span className="font-bold block text-[11px]">Academic Mentorship</span>
-                            <span className="text-emerald-800 text-[10px] leading-tight block">
-                              Open to guide junior students in higher studies.
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Connect Buttons */}
-                      {activeScholar.showContactPublicly &&
-                        (activeScholar.email || activeScholar.phone || activeScholar.linkedinUrl) && (
-                          <div className="pt-2 border-t border-[#E5E0D5] space-y-1.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                              Connect with Scholar
-                            </span>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {activeScholar.email && (
-                                <a
-                                  href={`mailto:${activeScholar.email}`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#1C2826] border border-[#E5E0D5] rounded-lg text-[11px] font-semibold transition-colors"
-                                >
-                                  <Mail className="w-3 h-3 text-[#0B3B2C]" />
-                                  <span>Email</span>
-                                </a>
-                              )}
-                              {activeScholar.phone && (
-                                <a
-                                  href={`tel:${activeScholar.phone}`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#1C2826] border border-[#E5E0D5] rounded-lg text-[11px] font-semibold transition-colors"
-                                >
-                                  <Phone className="w-3 h-3 text-[#0B3B2C]" />
-                                  <span>Call</span>
-                                </a>
-                              )}
-                              {activeScholar.linkedinUrl && (
-                                <a
-                                  href={activeScholar.linkedinUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FAF8F3] hover:bg-[#F0ECE1] text-[#0B3B2C] border border-[#C5A059]/40 rounded-lg text-[11px] font-bold transition-colors"
-                                >
-                                  <ExternalLink className="w-3 h-3" />
-                                  <span>LinkedIn</span>
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        )}
+                  {/* Bottom Metadata */}
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
+                    <div className="flex items-center space-x-1.5 truncate">
+                      <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
+                      <span className="truncate">{activeScholar.qualification || activeScholar.university || 'Alumni Scholar'}</span>
                     </div>
-                  )}
-
-                  {/* Mobile Actions: Smooth Toggle Button */}
-                  <div className="pt-3 border-t border-[#FAF6EE] flex flex-col gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsDossierExpanded((prev) => !prev)}
-                      className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        isDossierExpanded
-                          ? 'bg-[#0B3B2C] hover:bg-[#07281D] text-white border border-[#C5A059]/60 ring-2 ring-[#C5A059]/20'
-                          : 'bg-[#0B3B2C] hover:bg-[#07281D] text-white shadow-md'
-                      }`}
-                    >
-                      <Award className="w-3.5 h-3.5 text-[#DFC076]" />
-                      <span>{isDossierExpanded ? 'Collapse Royal Dossier' : 'View Full Royal Dossier'}</span>
-                      {isDossierExpanded ? (
-                        <ChevronUp className="w-3.5 h-3.5 text-[#DFC076]" />
-                      ) : (
-                        <ChevronDown className="w-3.5 h-3.5 text-[#DFC076]" />
-                      )}
-                    </button>
-                    {!isDossierExpanded && activeScholar.availableForMentorship && (
-                      <span className="text-xs text-center font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full flex items-center justify-center gap-1.5 shadow-2xs">
-                        <Sparkles className="w-3 h-3 text-emerald-600" />
-                        <span>Open to Mentor Students</span>
-                      </span>
+                    {activeScholar.cityCountry && (
+                      <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{activeScholar.cityCountry}</span>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -1287,7 +602,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               <button
                 type="button"
                 onClick={handlePrevScholar}
-                className="p-2 rounded-xl border border-[#E5E0D5] bg-white text-[#0B3B2C] cursor-pointer shadow-2xs hover:bg-[#FAF8F3]"
+                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50"
                 aria-label="Previous Scholar"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -1300,7 +615,6 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     type="button"
                     onClick={() => {
                       setActiveScholarId(s.id);
-                      setIsDossierExpanded(false);
                     }}
                     className={`w-7 h-7 rounded-full text-xs font-bold transition-all shrink-0 flex items-center justify-center ${
                       s.id === activeScholarId
@@ -1316,7 +630,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               <button
                 type="button"
                 onClick={handleNextScholar}
-                className="p-2 rounded-xl border border-[#E5E0D5] bg-white text-[#0B3B2C] cursor-pointer shadow-2xs hover:bg-[#FAF8F3]"
+                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50"
                 aria-label="Next Scholar"
               >
                 <ChevronRight className="w-4 h-4" />

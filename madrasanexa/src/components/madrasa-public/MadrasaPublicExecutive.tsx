@@ -6,6 +6,7 @@ import {
   Quote,
   User,
   Sparkles,
+  ArrowDownRight,
   ArrowUpRight,
   X,
   ChevronDown,
@@ -102,57 +103,68 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     ? committeeMembers
     : committeeMembers.slice(0, 6);
 
-  // Helper to render an individual card in image_62de46.jpg style
-  const renderMemberCard = (member: ExecutiveMember, isLeadership = false) => {
+  // Helper to render an individual card in cf8fcafdb85cf4b93d0d2e2810562323.jpg style
+  const renderMemberCard = (
+    member: ExecutiveMember,
+    isLeadership = false,
+    staggerClass = ''
+  ) => {
     return (
       <div
         key={member.id}
         onClick={() => setSelectedMember(member)}
-        className="bg-white rounded-[24px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden group relative cursor-pointer hover:-translate-y-1"
+        className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-hidden group relative cursor-pointer hover:-translate-y-2 ${staggerClass}`}
       >
-        {/* Top Portrait Frame with Rounded Container & Subtle Borders */}
-        <div className="relative h-60 sm:h-68 w-full overflow-hidden bg-slate-50 p-2.5 sm:p-3">
-          <div className="w-full h-full rounded-[20px] overflow-hidden relative border border-slate-200/80 bg-white">
-            {member.photoUrl ? (
-              <>
-                <img
-                  src={member.photoUrl}
-                  alt={member.fullName}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    const fb = e.currentTarget.parentElement?.querySelector('.exec-fallback-avatar');
-                    if (fb) (fb as HTMLElement).style.display = 'flex';
-                  }}
-                />
-                <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
-                  <span className="text-3xl font-serif font-bold">{getInitials(member.fullName)}</span>
-                  <User className="w-6 h-6 mt-1.5 opacity-40" />
-                </div>
-              </>
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
-                <span className="text-3xl font-serif font-bold">{getInitials(member.fullName)}</span>
-                <User className="w-6 h-6 mt-1.5 opacity-40" />
+        {/* Top Portrait Frame with Rounded Container */}
+        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
+          {member.photoUrl ? (
+            <>
+              <img
+                src={member.photoUrl}
+                alt={member.fullName}
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const fb = e.currentTarget.parentElement?.querySelector('.exec-fallback-avatar');
+                  if (fb) (fb as HTMLElement).style.display = 'flex';
+                }}
+              />
+              <div className="exec-fallback-avatar hidden w-full h-full flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+                <span className="text-4xl font-serif font-bold">{getInitials(member.fullName)}</span>
+                <User className="w-8 h-8 mt-2 opacity-40" />
               </div>
-            )}
-          </div>
+            </>
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#136F4A]">
+              <span className="text-4xl font-serif font-bold">{getInitials(member.fullName)}</span>
+              <User className="w-8 h-8 mt-2 opacity-40" />
+            </div>
+          )}
 
-          {/* Floating Pill Role Tag (image_62de46.jpg style) */}
-          <div className="absolute bottom-1 left-4 sm:left-5 z-10 max-w-[calc(100%-2rem)]">
-            <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/30 truncate">
+          {/* Gentle top gradient overlay to make floating tags pop cleanly */}
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/25 via-black/5 to-transparent pointer-events-none" />
+
+          {/* Floating Pill Role Tag with Crisp Directional Pointer Triangle (cf8fcafdb85cf4b93d0d2e2810562323.jpg style) */}
+          <div className="absolute top-4 left-4 z-20 max-w-[calc(100%-4.5rem)]">
+            <div className="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/30 backdrop-blur-xs group-hover:bg-[#0F5132] transition-colors">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0" />
               <span className="truncate">{member.position}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-emerald-200 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowDownRight className="w-3.5 h-3.5 text-emerald-200 shrink-0 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
+
+              {/* Crisp Directional Pointer Triangle Pointing Directly Toward the Portrait */}
+              <span
+                className="absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#136F4A] group-hover:border-t-[#0F5132] transition-colors"
+                aria-hidden="true"
+              />
             </div>
           </div>
 
-          {/* Floating Term Badge (top-right) */}
+          {/* Floating Term / Tenure Badge (top-right) */}
           {member.termPeriod && (
-            <div className="absolute top-4 sm:top-5 right-4 sm:right-5 z-10">
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/95 text-[#B45309] border border-amber-200/80 shadow-xs">
-                <Calendar className="w-3 h-3 text-[#B45309]" />
+            <div className="absolute top-4 right-4 z-20">
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/95 text-[#B45309] border border-amber-200/80 shadow-xs backdrop-blur-xs">
+                <Calendar className="w-3 h-3 text-[#B45309] shrink-0" />
                 <span>{member.termPeriod}</span>
               </div>
             </div>
@@ -160,7 +172,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         </div>
 
         {/* Card Body */}
-        <div className="p-5 sm:p-6 pt-4 sm:pt-5 flex flex-col justify-between flex-1 space-y-3">
+        <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-3.5 bg-white">
           <div>
             <h3 className="text-lg sm:text-xl font-serif font-bold text-[#0F172A] tracking-tight group-hover:text-[#136F4A] transition-colors line-clamp-1">
               {member.fullName}
@@ -184,11 +196,12 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             </p>
           </div>
 
-          {/* Subtle View Full Profile Indicator */}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 group-hover:text-[#136F4A] transition-colors">
+          {/* Card Footer: Subtle View Details Indicator */}
+          <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 group-hover:text-[#136F4A] transition-colors">
             <span>Official Committee Record</span>
-            <span className="inline-flex items-center gap-1 text-[#136F4A]">
-              View Details &rarr;
+            <span className="inline-flex items-center gap-1 text-[#136F4A] font-bold">
+              <span>View Dossier</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
           </div>
         </div>
@@ -241,13 +254,17 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
       {/* 1. TOP DUAL LEADERSHIP SPOTLIGHT (President & Mudir)     */}
       {/* ========================================================= */}
       {leadershipMembers.length > 0 && (
-        <div className={`max-w-5xl mx-auto px-4 sm:px-6 mb-12 sm:mb-14 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
+        <div className={`max-w-5xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
           <div
             className={`grid grid-cols-1 ${
               leadershipMembers.length > 1 ? 'md:grid-cols-2' : 'max-w-md mx-auto'
-            } gap-6 sm:gap-7`}
+            } gap-6 sm:gap-8 items-start`}
           >
-            {leadershipMembers.map((leader) => renderMemberCard(leader, true))}
+            {leadershipMembers.map((leader, idx) => {
+              // Gentle staggered elevation for dual leadership
+              const stagger = idx === 0 ? 'md:-translate-y-2' : 'md:translate-y-2';
+              return renderMemberCard(leader, true, stagger);
+            })}
           </div>
         </div>
       )}
@@ -259,7 +276,7 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
         <div className={`max-w-6xl mx-auto px-4 sm:px-6 exec-reveal-up ${isRevealed ? 'is-revealed' : ''}`}>
           {/* Subheader if Leadership Spotlight is also present */}
           {leadershipMembers.length > 0 && (
-            <div className="text-center mb-8">
+            <div className="text-center mb-8 sm:mb-10">
               <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#136F4A] px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#136F4A]" />
                 <span>Board of Management & Committee Members</span>
@@ -267,14 +284,27 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             </div>
           )}
 
-          {/* Responsive 3-Column Cards Grid (image_62de46.jpg style) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {visibleCommittee.map((member) => renderMemberCard(member, false))}
+          {/* Staggered Rhythmic 3-Column Cards Grid (cf8fcafdb85cf4b93d0d2e2810562323.jpg rhythm) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
+            {visibleCommittee.map((member, idx) => {
+              // Staggered rhythmic floating offsets on tablet and desktop
+              let stagger = '';
+              const col3 = idx % 3;
+              if (col3 === 0) {
+                stagger = 'lg:translate-y-0 sm:odd:-translate-y-1';
+              } else if (col3 === 1) {
+                stagger = 'lg:translate-y-6 sm:even:translate-y-2';
+              } else {
+                stagger = 'lg:translate-y-2 sm:odd:-translate-y-1';
+              }
+
+              return renderMemberCard(member, false, stagger);
+            })}
           </div>
 
           {/* Navigation & Pagination Controls (View All / Collapse) */}
           {committeeMembers.length > 6 && (
-            <div className="mt-8 sm:mt-10 flex flex-col items-center justify-center space-y-3">
+            <div className="mt-12 sm:mt-14 flex flex-col items-center justify-center space-y-3">
               <button
                 type="button"
                 onClick={() => setShowAllCommittee((prev) => !prev)}
@@ -338,17 +368,22 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
                 </div>
               )}
 
-              {/* Floating Role Pill Badge */}
-              <div className="absolute bottom-3 left-4 z-10">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/40">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                  <span>{selectedMember.position}</span>
-                </span>
+              {/* Floating Role Pill Badge with Pointer Triangle */}
+              <div className="absolute top-4 left-4 z-10 max-w-[calc(100%-4.5rem)]">
+                <div className="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#136F4A] text-white shadow-md border border-white/40">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0" />
+                  <span className="truncate">{selectedMember.position}</span>
+                  <ArrowDownRight className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
+                  <span
+                    className="absolute -bottom-1.5 left-5 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#136F4A]"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
 
               {/* Floating Term Badge */}
               {selectedMember.termPeriod && (
-                <div className="absolute top-4 left-4 z-10">
+                <div className="absolute top-4 right-14 z-10">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#B45309] border border-amber-200 shadow-xs">
                     <Calendar className="w-3.5 h-3.5 text-[#B45309]" />
                     <span>{selectedMember.termPeriod}</span>

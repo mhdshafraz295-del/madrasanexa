@@ -4,8 +4,6 @@ import {
   Award,
   Calendar,
   Quote,
-  ChevronLeft,
-  ChevronRight,
   User,
 } from 'lucide-react';
 import type { ExecutiveMember, MadrasaThemeTokens } from '../../services/api';
@@ -82,16 +80,41 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
 
   const activeCommitteeMember = committeeMembers[currentCommitteeIdx] || committeeMembers[0];
 
+  const handleNextCommittee = () => {
+    if (committeeMembers.length <= 1) return;
+    const nextIdx = (currentCommitteeIdx + 1) % committeeMembers.length;
+    setActiveCommitteeId(committeeMembers[nextIdx].id);
+  };
+
+  // Touch swipe support for mobile committee spotlight
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchEndX, setTouchEndX] = useState<number | null>(null);
+
   const handlePrevCommittee = () => {
     if (committeeMembers.length <= 1) return;
     const prevIdx = (currentCommitteeIdx - 1 + committeeMembers.length) % committeeMembers.length;
     setActiveCommitteeId(committeeMembers[prevIdx].id);
   };
 
-  const handleNextCommittee = () => {
-    if (committeeMembers.length <= 1) return;
-    const nextIdx = (currentCommitteeIdx + 1) % committeeMembers.length;
-    setActiveCommitteeId(committeeMembers[nextIdx].id);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.targetTouches[0].clientX);
+    setTouchEndX(null);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEndX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX === null || touchEndX === null) return;
+    const distance = touchStartX - touchEndX;
+    if (distance > 40) {
+      handleNextCommittee();
+    } else if (distance < -40) {
+      handlePrevCommittee();
+    }
+    setTouchStartX(null);
+    setTouchEndX(null);
   };
 
   // Window visible cards for persistent-card expanding track (max 5 persistent cards around active)
@@ -376,36 +399,23 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
               })}
             </div>
 
-            {/* Desktop Navigation Controls: Prev/Next & Counter */}
+            {/* Desktop Navigation Counter */}
             {committeeMembers.length > 1 && (
-              <div className="mt-5 flex items-center justify-center space-x-4">
-                <button
-                  type="button"
-                  onClick={handlePrevCommittee}
-                  aria-label="Previous Committee Member"
-                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <span className="text-xs font-semibold text-slate-700 px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
+              <div className="mt-5 flex items-center justify-center">
+                <span className="text-xs font-semibold text-slate-700 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
                   {currentCommitteeIdx + 1} of {committeeMembers.length}
                 </span>
-
-                <button
-                  type="button"
-                  onClick={handleNextCommittee}
-                  aria-label="Next Committee Member"
-                  className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
             )}
           </div>
 
           {/* MOBILE / TABLET COMMITTEE LAYOUT */}
-          <div className="block lg:hidden max-w-md mx-auto">
+          <div
+            className="block lg:hidden max-w-md mx-auto touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             {/* Single Spotlight Card */}
             <div className="w-full rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
               {/* Portrait Top Frame */}
@@ -476,27 +486,11 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             {/* Mobile Controls & Avatar Selector */}
             {committeeMembers.length > 1 && (
               <div className="mt-5 space-y-3.5">
-                {/* Prev / Next & Counter */}
-                <div className="flex items-center justify-center space-x-4">
-                  <button
-                    type="button"
-                    onClick={handlePrevCommittee}
-                    aria-label="Previous Committee Member"
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <span className="text-xs font-semibold text-slate-700 px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
+                {/* Counter */}
+                <div className="flex items-center justify-center">
+                  <span className="text-xs font-semibold text-slate-700 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
                     {currentCommitteeIdx + 1} of {committeeMembers.length}
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleNextCommittee}
-                    aria-label="Next Committee Member"
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-[#136F4A] flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
                 </div>
 
                 {/* Avatar Strip */}

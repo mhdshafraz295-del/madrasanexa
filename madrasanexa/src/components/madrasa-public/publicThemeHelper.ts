@@ -1,55 +1,56 @@
 import type { MadrasaThemeTokens } from '../../services/api';
 
 /**
- * MadrasaNexa — Canonical ACJU-Inspired Olive & White Institutional Default Theme Tokens.
- * Synchronized with backend DEFAULT_THEME_TOKENS.
+ * MadrasaNexa — Clean Institutional Royal Blue & Pure White Public Theme Tokens.
+ * Modern, clean presentation with flat royal blue (#1D63ED), crisp dark navy (#0F172A),
+ * and pure white / soft light surfaces.
  */
 export const DEFAULT_PUBLIC_THEME: MadrasaThemeTokens = {
   // Page & Backgrounds
   pageBg: '#ffffff',              // Pure White matching navbar & public canvas
   navbarBg: '#ffffff',            // Pure White
-  heroOverlay: '#504F34',         // Institutional Deep Olive
-  heroOverlayOpacity: 0.90,
+  heroOverlay: '#0F172A',         // Crisp Dark Navy Scrim Overlay
+  heroOverlayOpacity: 0.85,
   sectionBg: '#ffffff',           // Pure White
-  footerBg: '#504F34',            // Deep Institutional Olive
+  footerBg: '#0F172A',            // Crisp Dark Navy Footer
   cardBg: '#ffffff',              // Pure White
 
   // Typography
-  headingColor: '#252525',        // Charcoal
-  sectionHeadingColor: '#252525', // Charcoal
-  bodyTextColor: '#252525',       // Charcoal
-  mutedTextColor: '#666666',      // Muted Text
-  linkColor: '#504F34',           // Deep Olive
-  linkHoverColor: '#363522',      // Darker Olive
+  headingColor: '#0F172A',        // Crisp Dark Navy
+  sectionHeadingColor: '#0F172A', // Crisp Dark Navy
+  bodyTextColor: '#334155',       // Balanced Slate Charcoal
+  mutedTextColor: '#64748B',      // Slate Muted Text
+  linkColor: '#1D63ED',           // Royal/Cobalt Blue
+  linkHoverColor: '#174ec7',      // Darker Royal Blue
   heroTextColor: '#ffffff',       // Pure White
-  footerTextColor: '#f5f5f1',     // Soft Ivory
+  footerTextColor: '#F8FAFC',     // Soft Light Slate
 
   // Buttons
-  primaryBtnBg: '#504F34',        // Deep Institutional Olive
+  primaryBtnBg: '#1D63ED',        // Royal/Cobalt Blue
   primaryBtnText: '#ffffff',
-  primaryBtnHoverBg: '#3d3c27',   // Darker Olive Hover
+  primaryBtnHoverBg: '#174ec7',   // Darker Royal Blue Hover
   secondaryBtnBg: '#ffffff',      // Pure White
-  secondaryBtnText: '#252525',    // Charcoal
-  secondaryBtnBorder: '#a5a477',  // Primary Olive
+  secondaryBtnText: '#0F172A',    // Crisp Dark Navy
+  secondaryBtnBorder: '#E2E8F0',  // Crisp Light Border
 
   // Cards & Borders
-  cardBorderColor: '#e5e5df',     // Soft Border
+  cardBorderColor: '#E2E8F0',     // Crisp Light Border
   cardShadowIntensity: 'subtle',
-  dividerColor: '#e5e5df',        // Soft Border
+  dividerColor: '#E2E8F0',        // Crisp Light Border
   borderRadius: 'xl',
 
   // Form Controls
   inputBg: '#ffffff',
-  inputBorderColor: '#e5e5df',
-  inputFocusBorder: '#504F34',
-  inputText: '#252525',
-  inputPlaceholder: '#666666',
+  inputBorderColor: '#E2E8F0',
+  inputFocusBorder: '#1D63ED',
+  inputText: '#0F172A',
+  inputPlaceholder: '#94A3B8',
 };
 
 /**
  * Resolves the effective theme tokens for a public madrasa portal:
  * 1. If the madrasa has a valid published custom theme, merge it with defaults (ensures no missing keys).
- * 2. If no published custom theme exists, render the canonical Institutional Olive & White default.
+ * 2. If no published custom theme exists, render the canonical Royal Blue & Clean White default.
  */
 export function resolvePublicTheme(publishedTheme?: MadrasaThemeTokens | null): MadrasaThemeTokens {
   if (!publishedTheme) {
@@ -60,14 +61,13 @@ export function resolvePublicTheme(publishedTheme?: MadrasaThemeTokens | null): 
     ...publishedTheme,
   };
 
-  // If the stored theme still has the legacy warm ivory background '#f7f6f0',
-  // map it to the pure white '#ffffff' matching the Statistics Cards.
-  if (merged.pageBg && merged.pageBg.toLowerCase() === '#f7f6f0') {
+  // If the stored theme still has legacy warm ivory background or olive tones, map to pure white / royal blue
+  if (merged.pageBg && (merged.pageBg.toLowerCase() === '#f7f6f0' || merged.pageBg.toLowerCase() === '#faf8f3')) {
     merged.pageBg = '#ffffff';
   }
 
   // Ensure navbar background always matches the active page background
-  if (!merged.navbarBg || merged.navbarBg.toLowerCase() === '#f7f6f0') {
+  if (!merged.navbarBg || merged.navbarBg.toLowerCase() === '#f7f6f0' || merged.navbarBg.toLowerCase() === '#faf8f3') {
     merged.navbarBg = merged.pageBg || '#ffffff';
   }
 

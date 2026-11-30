@@ -637,135 +637,93 @@ html.dark body {
 .public-card,
 .glass-panel-gold {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.82) !important;
-  backdrop-filter: blur(16px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  border: 1px solid rgba(197, 160, 89, 0.38) !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 1.25rem;
-  box-shadow: 
-    0 12px 32px -4px rgba(60, 50, 30, 0.08),
-    0 4px 12px -2px rgba(60, 50, 30, 0.04),
-    0 0 18px rgba(197, 160, 89, 0.18) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02) !important;
   overflow: hidden;
   isolation: isolate;
-  transition: box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 350ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 350ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: box-shadow 250ms ease, border-color 250ms ease, transform 250ms ease !important;
 }
 
 .acju-card:hover,
 .public-card:hover,
 .glass-panel-gold:hover {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  border-color: rgba(197, 160, 89, 0.65) !important;
-  box-shadow: 
-    0 18px 40px -6px rgba(60, 50, 30, 0.12),
-    0 6px 16px -2px rgba(60, 50, 30, 0.06),
-    0 0 26px rgba(197, 160, 89, 0.32) !important;
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Elevated Frosted Glass Card for Program Cards, Data Cards, & Sections */
 .glass-card-elevated {
-  background: rgba(255, 255, 255, 0.84) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(197, 160, 89, 0.35) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 1.25rem;
-  box-shadow: 
-    0 10px 28px -4px rgba(45, 38, 24, 0.07),
-    0 4px 10px -2px rgba(45, 38, 24, 0.04),
-    0 0 14px rgba(197, 160, 89, 0.16) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
   transition: all 250ms ease !important;
 }
 
 .glass-card-elevated:hover {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-color: rgba(197, 160, 89, 0.62) !important;
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
   transform: translateY(-2px);
-  box-shadow: 
-    0 16px 36px -6px rgba(45, 38, 24, 0.12),
-    0 6px 14px -2px rgba(45, 38, 24, 0.06),
-    0 0 24px rgba(197, 160, 89, 0.28) !important;
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Interactive Filter Pills (All Disciplines, Hifz, Aalim, etc.) */
 .glass-pill-active {
-  background: linear-gradient(135deg, #0B3B2C 0%, #134E39 50%, #C5A059 100%) !important;
+  background: #1D63ED !important;
   color: #FFFFFF !important;
-  border: 1px solid rgba(223, 192, 118, 0.75) !important;
-  box-shadow: 
-    0 4px 14px rgba(11, 59, 44, 0.32),
-    0 0 15px rgba(197, 160, 89, 0.38) !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  border: 1px solid #1D63ED !important;
+  box-shadow: 0 1px 2px rgba(29, 99, 237, 0.20) !important;
+  text-shadow: none !important;
 }
 
 .glass-pill-inactive {
-  background: rgba(255, 255, 255, 0.76) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background: #FFFFFF !important;
   color: #0F172A !important;
-  border: 1px solid rgba(197, 160, 89, 0.30) !important;
-  box-shadow: 
-    0 2px 8px rgba(60, 50, 30, 0.04),
-    0 0 10px rgba(197, 160, 89, 0.12) !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
   transition: all 200ms ease !important;
 }
 
 .glass-pill-inactive:hover {
-  background: rgba(255, 255, 255, 0.96) !important;
-  color: #0B3B2C !important;
-  border-color: rgba(197, 160, 89, 0.60) !important;
-  box-shadow: 
-    0 4px 14px rgba(60, 50, 30, 0.08),
-    0 0 18px rgba(197, 160, 89, 0.28) !important;
+  background: #F8FAFC !important;
+  color: #1D63ED !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
   transform: translateY(-1px);
 }
 
-/* Admissions Luminous Glass Button */
+/* Admissions Clean Royal Blue Pill Button */
 .glass-btn-admissions {
-  background: linear-gradient(135deg, #0B3B2C 0%, #07281D 45%, #C5A059 100%) !important;
+  background: #1D63ED !important;
   color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.40) !important;
-  box-shadow: 
-    0 6px 20px rgba(11, 59, 44, 0.35),
-    0 0 20px rgba(212, 175, 55, 0.45) !important;
-  transition: all 250ms ease !important;
+  border: 1px solid #1D63ED !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 1px 3px rgba(29, 99, 237, 0.25) !important;
+  transition: all 200ms ease !important;
 }
 
 .glass-btn-admissions:hover {
-  box-shadow: 
-    0 8px 26px rgba(11, 59, 44, 0.45),
-    0 0 28px rgba(212, 175, 55, 0.65) !important;
+  background: #174ec7 !important;
+  border-color: #174ec7 !important;
+  box-shadow: 0 4px 14px rgba(29, 99, 237, 0.35) !important;
   transform: translateY(-1px);
 }
 
-/* Glass Section Container (Overview, Framework, About, Curriculum, Admissions CTA) */
+/* Section Container (Overview, Framework, About, Curriculum, Admissions CTA) */
 .glass-section-container {
-  background: rgba(255, 255, 255, 0.80) !important;
-  backdrop-filter: blur(18px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-  border: 1px solid rgba(197, 160, 89, 0.35) !important;
-  box-shadow: 
-    0 14px 36px -6px rgba(60, 50, 30, 0.08),
-    0 0 22px rgba(197, 160, 89, 0.16) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
   border-radius: 1.5rem;
 }
 
-/* Hover reveal starting from bottom-left corner */
+/* Clean Card Surface with zero obscuring dark green corner wipes */
 .acju-card::before,
 .public-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: #0B3B2C;
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l10 10-10 10-10-10L20 0zm0 20l10 10-10 10-10-10 10-10z' fill='%23FFFFFF' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  transform-origin: bottom left;
-  transform: scale(0);
-  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
+  display: none !important;
 }
 
 /* Ensure ALL card contents stay in a layer above the animated background */
@@ -789,65 +747,143 @@ html.dark body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .acju-card:hover::before,
-  .public-card:hover::before {
-    transform: scale(1);
-  }
-
   .acju-card:hover,
   .public-card:hover {
-    border-color: #0B3B2C !important;
-    box-shadow: 0 10px 28px -4px rgba(11, 59, 44, 0.22);
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08) !important;
   }
+}
 
-  .acju-card:hover .acju-card-content {
-    background-color: transparent !important;
+/* ==========================================================================
+   PUBLIC CMS SMOOTH SCROLL-DRIVEN ANIMATION ENGINE
+   Choreographed smooth reveal, diagonal motion, frame expansion, tilt and glide.
+   ========================================================================== */
+
+/* 1. Base states for smooth transitions */
+.scroll-reveal-text {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-text.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sideward / Diagonal Card Motion (Odd = from left-diagonal, Even = from right-diagonal) */
+.scroll-reveal-diagonal-left {
+  opacity: 0;
+  transform: translate3d(-26px, 22px, 0) rotate(-1.5deg);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-diagonal-left.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.scroll-reveal-diagonal-right {
+  opacity: 0;
+  transform: translate3d(26px, 22px, 0) rotate(1.5deg);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-diagonal-right.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* Showcase Frame Expansion (scale 0.95 -> 1.0, subtle smooth unfolding) */
+.scroll-reveal-frame-expand {
+  opacity: 0;
+  transform: scale(0.95) translateY(18px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-frame-expand.is-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Angled / Tilted Card or Cluster Motion */
+.scroll-reveal-tilt {
+  opacity: 0;
+  transform: translateY(24px) rotate(-1.2deg);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-tilt.is-revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+/* Card Glide Up */
+.scroll-reveal-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Horizontal card strip glide */
+.scroll-reveal-glide-row {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-glide-row.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger delay utility classes */
+.delay-100 { transition-delay: 100ms !important; }
+.delay-150 { transition-delay: 150ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-250 { transition-delay: 250ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+
+/* 2. Full accessible fallback for users with reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-text,
+  .scroll-reveal-diagonal-left,
+  .scroll-reveal-diagonal-right,
+  .scroll-reveal-frame-expand,
+  .scroll-reveal-tilt,
+  .scroll-reveal-card,
+  .scroll-reveal-glide-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
+}
 
-  /* ON HOVER: ALL card text clearly becomes white (headings, descriptions, paragraphs, read more, labels, metadata, nested elements) */
-  .acju-card:hover *:not(.acju-icon-badge):not(.acju-icon-badge *),
-  .public-card:hover *:not(.acju-icon-badge):not(.acju-icon-badge *),
-  .group:hover .acju-hover-br *:not(.acju-icon-badge):not(.acju-icon-badge *),
-  .acju-hover-br:hover *:not(.acju-icon-badge):not(.acju-icon-badge *) {
-    color: #ffffff !important;
-  }
-
-  /* Ensure text SVGs (arrows, checkmarks, etc.) outside the icon badge become white */
-  .acju-card:hover svg:not(.acju-icon-badge svg):not(.acju-icon-badge *),
-  .public-card:hover svg:not(.acju-icon-badge svg):not(.acju-icon-badge *),
-  .group:hover .acju-hover-br svg:not(.acju-icon-badge svg):not(.acju-icon-badge *),
-  .acju-hover-br:hover svg:not(.acju-icon-badge svg):not(.acju-icon-badge *) {
-    color: #ffffff !important;
-    stroke: currentColor !important;
-  }
-
-  /* Soften card internal dividers on hover */
-  .acju-card:hover .border-t,
-  .public-card:hover .border-t,
-  .group:hover .acju-hover-br .border-t {
-    border-color: rgba(255, 255, 255, 0.25) !important;
-  }
-
-  /* PRESERVE the white circular icon badge and its Deep Forest Green (#0B3B2C) icon */
-  .acju-icon-badge,
-  .acju-card:hover .acju-icon-badge,
-  .public-card:hover .acju-icon-badge,
-  .group:hover .acju-icon-badge,
-  .group:hover .acju-hover-br .acju-icon-badge,
-  .acju-hover-br:hover .acju-icon-badge {
-    background-color: #ffffff !important;
-    color: #0B3B2C !important;
-    border-color: #E5E0D5 !important;
-  }
-
-  .acju-icon-badge svg,
-  .acju-card:hover .acju-icon-badge svg,
-  .public-card:hover .acju-icon-badge svg,
-  .group:hover .acju-icon-badge svg,
-  .group:hover .acju-hover-br .acju-icon-badge svg,
-  .acju-hover-br:hover .acju-icon-badge svg {
-    color: #0B3B2C !important;
-    stroke: #0B3B2C !important;
+/* 3. Print media fallback */
+@media print {
+  .scroll-reveal-text,
+  .scroll-reveal-diagonal-left,
+  .scroll-reveal-diagonal-right,
+  .scroll-reveal-frame-expand,
+  .scroll-reveal-tilt,
+  .scroll-reveal-card,
+  .scroll-reveal-glide-row {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

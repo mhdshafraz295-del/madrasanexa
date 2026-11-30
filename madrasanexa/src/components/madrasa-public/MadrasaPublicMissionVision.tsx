@@ -16,17 +16,17 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
     <section id="mission" className="scroll-mt-28 py-6">
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 items-stretch">
 
-        {/* Mission Card */}
-        <div className="bg-white rounded-2xl border-0 p-7 sm:p-9 shadow-xs hover:shadow-xl transition-all duration-300 group hover:-translate-y-1.5 flex flex-col h-full relative overflow-hidden">
-          <div className="w-12 h-12 rounded-2xl bg-[#0B3B2C] border border-[#C5A059]/40 flex items-center justify-center text-[#DFC076] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-            <Target className="w-6 h-6 text-[#DFC076]" />
+        {/* Mission Card (Smooth Diagonal Motion Left) */}
+        <div className="scroll-reveal-diagonal-left delay-100 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group hover:-translate-y-1.5 flex flex-col h-full relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+            <Target className="w-6 h-6 text-[#1D63ED]" />
           </div>
 
-          <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider mb-1 block">
+          <span className="text-[11px] font-bold text-[#1D63ED] uppercase tracking-wider mb-1 block">
             Guiding Purpose
           </span>
 
-          <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#1C2826] group-hover:text-[#0B3B2C] transition-colors">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
             Our Mission
           </h3>
 
@@ -36,17 +36,17 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
           </p>
         </div>
 
-        {/* Vision Card */}
-        <div className="bg-white rounded-2xl border-0 p-7 sm:p-9 shadow-xs hover:shadow-xl transition-all duration-300 group hover:-translate-y-1.5 flex flex-col h-full relative overflow-hidden">
-          <div className="w-12 h-12 rounded-2xl bg-[#0B3B2C] border border-[#C5A059]/40 flex items-center justify-center text-[#DFC076] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-            <Compass className="w-6 h-6 text-[#DFC076]" />
+        {/* Vision Card (Smooth Diagonal Motion Right) */}
+        <div className="scroll-reveal-diagonal-right delay-200 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group hover:-translate-y-1.5 flex flex-col h-full relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+            <Compass className="w-6 h-6 text-[#1D63ED]" />
           </div>
 
-          <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider mb-1 block">
+          <span className="text-[11px] font-bold text-[#1D63ED] uppercase tracking-wider mb-1 block">
             Future Horizon
           </span>
 
-          <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#1C2826] group-hover:text-[#0B3B2C] transition-colors">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold mb-3 tracking-tight text-[#0F172A] group-hover:text-[#1D63ED] transition-colors">
             Our Vision
           </h3>
 
@@ -60,3 +60,5 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
     </section>
   );
 };
+
+export default MadrasaPublicMissionVision;

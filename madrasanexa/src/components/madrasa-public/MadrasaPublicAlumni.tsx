@@ -36,7 +36,7 @@ interface MadrasaPublicAlumniProps {
 export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   madrasaCode,
   madrasaName,
-  theme,
+  theme: _theme,
 }) => {
   const [alumni, setAlumni] = useState<AlumniScholarItem[]>([]);
   const [batchYears, setBatchYears] = useState<string[]>([]);
@@ -167,44 +167,22 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   return (
     <section
       id="alumni"
-      className="public-section-enter scroll-mt-28 py-8 sm:py-12 overflow-x-clip w-full max-w-full"
+      className="scroll-mt-28 py-8 sm:py-12 overflow-x-clip w-full max-w-full"
       aria-label="Alumni & Scholars Showcase"
     >
-      {/* Keyframes for Gold Shimmer & Sheen */}
-      <style>{`
-        @keyframes scholarGoldSweep {
-          0% { background-position: 200% center; }
-          100% { background-position: -200% center; }
-        }
-        @keyframes scholarGoldSheen {
-          0% { transform: translateX(-150%); opacity: 0; }
-          25% { opacity: 0.65; }
-          50% { opacity: 0.65; }
-          100% { transform: translateX(250%); opacity: 0; }
-        }
-        .animate-scholar-gold-shimmer {
-          background-size: 200% 100%;
-          animation: scholarGoldSweep 4s ease-in-out infinite;
-        }
-        .animate-scholar-gold-sheen {
-          animation: scholarGoldSheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-      `}</style>
-
       {/* Section Header */}
-      <div className="mb-8 pb-6 border-b border-[#E5E0D5] text-center sm:text-left">
+      <div className="mb-8 pb-6 border-b border-slate-200 text-center sm:text-left scroll-reveal-text">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider mb-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#C5A059]/40 text-[#0B3B2C] shadow-2xs">
-            <GraduationCap className="w-3.5 h-3.5 text-[#C5A059]" />
+          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-[#1D63ED] shadow-2xs">
+            <GraduationCap className="w-3.5 h-3.5 text-[#1D63ED]" />
             <span>Undergraduate & Scholarly Alumni</span>
           </div>
           <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-[#1C2826]"
-            style={{ color: theme.headingColor || undefined }}
+            className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-[#0F172A]"
           >
             Scholarly Alumni & Undergraduates
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-[#0B3B2C] via-[#C5A059] to-[#0B3B2C] mt-2.5 mb-2.5 rounded-full hidden sm:block" />
+          <div className="w-16 h-1 bg-[#1D63ED] mt-2.5 mb-2.5 rounded-full hidden sm:block" />
           <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
             Celebrating {madrasaName} graduates and undergraduates pursuing sacred knowledge, higher academic degrees, and community leadership worldwide.
           </p>
@@ -214,23 +192,23 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       {/* ========================================================================= */}
       {/* 1. SINGLE CENTERED SEARCH & FILTER BAR                                    */}
       {/* ========================================================================= */}
-      <div className="max-w-5xl mx-auto bg-[#FAF8F3] border border-[#E5E0D5] rounded-3xl p-4 sm:p-5 mb-10 space-y-4 shadow-xs">
+      <div className="scroll-reveal-text delay-100 max-w-5xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl p-4 sm:p-5 mb-10 space-y-4 shadow-xs">
         {/* Full-Width Search Input */}
         <div className="relative w-full">
-          <Search className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#1D63ED] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search scholar name, degree, university, role, or location..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E5E0D5] rounded-2xl text-xs sm:text-sm text-[#1C2826] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#C5A059]/40 shadow-2xs"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1D63ED]/30 shadow-2xs"
           />
         </div>
 
         {/* Status Crest Pills */}
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span className="font-semibold text-slate-700 text-xs mr-1 flex items-center gap-1 shrink-0">
-            <Filter className="w-3 h-3 text-[#C5A059]" />
+            <Filter className="w-3 h-3 text-[#1D63ED]" />
             Status:
           </span>
           {[
@@ -248,8 +226,8 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               onClick={() => setSelectedStatus(st.id)}
               className={`h-8 px-3 text-xs rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
                 selectedStatus === st.id
-                  ? 'bg-[#0B3B2C] text-white shadow-2xs font-bold border-0'
-                  : 'bg-white text-slate-700 hover:bg-[#FAF8F3] border border-[#E5E0D5] font-medium'
+                  ? 'bg-[#1D63ED] text-white shadow-2xs font-bold border-0'
+                  : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-medium'
               }`}
             >
               {st.label}
@@ -258,7 +236,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         </div>
 
         {/* Batch Year, Class/Division & Result Counter */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 items-end pt-3 border-t border-[#E5E0D5]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 items-end pt-3 border-t border-slate-200">
           <div className="lg:col-span-4 space-y-1">
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
               BATCH YEAR
@@ -266,7 +244,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             <select
               value={selectedBatch}
               onChange={(e) => setSelectedBatch(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E0D5] bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
             >
               <option value="ALL">All Batches</option>
               {batchYears.map((by) => (
@@ -284,7 +262,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E0D5] bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
+              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-hidden"
             >
               <option value="ALL">All Classes & Divisions</option>
               {classOrDivisions.map((cd) => (

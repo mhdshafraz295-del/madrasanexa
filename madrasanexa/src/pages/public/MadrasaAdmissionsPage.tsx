@@ -13,6 +13,7 @@ import type {
 } from '../../services/api';
 import { resolvePublicTheme } from '../../components/madrasa-public/publicThemeHelper';
 import { MadrasaPublicFooter } from '../../components/madrasa-public/MadrasaPublicFooter';
+import { useScrollReveal } from '../../components/madrasa-public/useScrollReveal';
 import {
   GraduationCap,
   FileText,
@@ -63,6 +64,9 @@ export const MadrasaAdmissionsPage: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<ApplicationSubmissionResult | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
+
+  // Initialize smooth scroll-driven animations
+  useScrollReveal([loading, data]);
 
   // Derive Academic Sections belonging strictly to the active madrasa (top-level hook)
   const academicSectionsList = React.useMemo(() => {
@@ -243,9 +247,9 @@ export const MadrasaAdmissionsPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6">
-        <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin mb-4" style={{ borderColor: '#504F34', borderTopColor: 'transparent' }} />
-        <p className="text-slate-600 font-medium">Loading admissions portal...</p>
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
+        <div className="w-10 h-10 border-4 border-[#1D63ED] border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-[#334155] text-sm font-medium">Loading admissions portal...</p>
       </div>
     );
   }
@@ -253,17 +257,17 @@ export const MadrasaAdmissionsPage: React.FC = () => {
   if (error || !data) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
-          <div className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-600">
-            <AlertCircle className="w-8 h-8" />
+        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <div className="w-14 h-14 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 text-rose-600">
+            <AlertCircle className="w-7 h-7" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-800 mb-2">Admissions Unavailable</h2>
-          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+          <h2 className="text-xl font-bold text-[#0F172A] mb-2">Admissions Unavailable</h2>
+          <p className="text-[#334155] text-sm mb-6 leading-relaxed">
             {error || 'This admissions portal is not currently accessible.'}
           </p>
           <Link
             to={slug ? `/madrasa/${slug}` : '/'}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-white font-medium text-sm hover:bg-slate-800 transition-colors shadow-sm"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1D63ED] text-white font-semibold text-xs uppercase tracking-wider hover:bg-[#174ec7] transition-colors"
           >
             Return to Madrasa Portal
           </Link>
@@ -277,35 +281,32 @@ export const MadrasaAdmissionsPage: React.FC = () => {
     activeAdmissionPeriods = [],
   } = data;
   const theme = resolvePublicTheme(data.theme);
-  const primaryColor = theme.primaryBtnBg || '#0B3B2C';
+  const primaryColor = theme.primaryBtnBg || '#1D63ED';
   const effectiveHeroImage = data.heroImageUrl || '/assest/images/bg.login.png';
 
   return (
     <div
-      className="min-h-screen flex flex-col font-sans selection:bg-[#F5F5F1] selection:text-[#252525]"
+      className="min-h-screen flex flex-col font-sans"
       style={{
         backgroundColor: theme.pageBg || '#FFFFFF',
-        color: theme.bodyTextColor || '#252525',
+        color: theme.bodyTextColor || '#334155',
       }}
     >
       {/* Navigation Header */}
       <header
-        className={`sticky top-0 z-30 transition-all border-b border-[#E5E5DF] dark:border-[#242936] bg-white/95 dark:!bg-[#141820]/95 backdrop-blur-md print:hidden ${
+        className={`sticky top-0 z-30 transition-all border-b border-slate-200 bg-white/95 backdrop-blur-md print:hidden ${
           submissionResult ? 'hidden print:hidden' : ''
         }`}
-        style={{
-          backgroundColor: theme.navbarBg ? `${theme.navbarBg}F2` : '#ffffffF2',
-        }}
       >
         {/* Micro theme accent bar */}
         <div className="h-0.5" style={{ backgroundColor: primaryColor }} />
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
           <Link
             to={`/madrasa/${slug}`}
-            className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold text-[#252525] dark:text-[#F9FAFB] hover:opacity-80 transition-colors px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-transparent dark:bg-[#1C222D] border border-transparent dark:border-[#242936] hover:bg-[#F5F5F1] dark:hover:bg-[#242936] min-w-0 flex-1 sm:flex-initial"
+            className="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-[#0F172A] hover:text-[#1D63ED] transition-colors px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 min-w-0 flex-1 sm:flex-initial"
           >
-            <ArrowLeft className="w-4 h-4 shrink-0 dark:!text-[#84CC16]" style={{ color: primaryColor }} />
+            <ArrowLeft className="w-4 h-4 shrink-0 text-[#1D63ED]" />
             <span className="truncate">Return to {madrasa.name}</span>
           </Link>
 
@@ -314,23 +315,18 @@ export const MadrasaAdmissionsPage: React.FC = () => {
               <img
                 src={madrasa.logoUrl}
                 alt={madrasa.name}
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl border border-[#E5E5DF] dark:border-[#242936] bg-white dark:bg-[#1C222D] p-0.5 hidden sm:block shrink-0"
+                className="w-10 h-10 object-contain rounded-xl border border-slate-200 bg-white p-0.5 hidden sm:block shrink-0"
               />
             ) : (
               <div
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-serif font-bold text-xs shadow-xs hidden sm:flex text-white border border-[#E5E5DF] dark:border-[#242936] shrink-0"
-                style={{
-                  backgroundColor: primaryColor,
-                }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs hidden sm:flex text-white border border-slate-200 shrink-0"
+                style={{ backgroundColor: primaryColor }}
               >
                 {madrasa.initials || madrasa.name.slice(0, 2).toUpperCase()}
               </div>
             )}
-            <div
-              className="flex items-center space-x-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#C5A059]/35 shadow-[0_0_12px_rgba(197,160,89,0.16)] text-[#6B6A45]"
-              style={{ color: primaryColor }}
-            >
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" style={{ color: primaryColor }} />
+            <div className="flex items-center space-x-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D63ED] border border-blue-100">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#1D63ED]" />
               <span className="hidden xs:inline sm:inline">Official Admissions Desk</span>
               <span className="xs:hidden sm:hidden">Admissions</span>
             </div>
@@ -338,63 +334,62 @@ export const MadrasaAdmissionsPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Hero Banner with Clear, Luminous Mosque Architecture */}
+      {/* Hero Banner with Clean Navy Contrast Scrim */}
       <section
         className={`relative overflow-hidden text-white py-16 sm:py-24 admissions-hero-banner print:hidden ${
           submissionResult ? 'print:hidden' : ''
         }`}
         style={{
-          backgroundColor: theme.heroOverlay || '#0B3B2C',
+          backgroundColor: theme.heroOverlay || '#0F172A',
         }}
       >
-        {/* Background Hero Image (Clear, High-Clarity Architecture) */}
+        {/* Background Hero Image */}
         <div
           className="absolute inset-0 bg-cover bg-center transition-transform duration-700"
           style={{ backgroundImage: `url(${effectiveHeroImage})` }}
         />
 
-        {/* Deep Forest Green Scrim Overlay: rich institutional tone with clear architecture and high text contrast */}
+        {/* Clean Navy Scrim Overlay */}
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 65%), linear-gradient(to bottom, rgba(11, 59, 44, 0.68) 0%, rgba(11, 59, 44, 0.82) 100%)`,
+            backgroundImage: `linear-gradient(to bottom, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.90) 100%)`,
           }}
         />
 
-        {/* Subtle Geometric Pattern Blend */}
+        {/* Subtle Diamond Pattern Blend */}
         <div
-          className="absolute inset-0 bg-islamic-diamond-pattern pointer-events-none opacity-10"
+          className="absolute inset-0 bg-islamic-diamond-pattern pointer-events-none opacity-5"
           aria-hidden="true"
         />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-[#C5A059]/40 text-white text-xs font-bold uppercase tracking-wider mb-5 shadow-[0_0_12px_rgba(197,160,89,0.22)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#DFC076]" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="scroll-reveal-text inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold uppercase tracking-wider mb-5">
+            <Sparkles className="w-3.5 h-3.5 text-blue-300" />
             <span>Official Student Enrollment</span>
           </div>
 
           <h1
-            className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight mb-4 drop-shadow-xs break-words"
-            style={{ color: theme.heroTextColor || '#FFFFFF' }}
+            className="scroll-reveal-text delay-100 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 text-white"
           >
             Admissions at {madrasa.name}
           </h1>
 
-          <p className="text-[#F5F5F1] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8 break-words drop-shadow-xs">
+          <p className="scroll-reveal-text delay-200 text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
             {data.heroSubtitle ||
               'Welcome to our online enrollment portal. Review currently open intake cycles, eligibility standards, and submit your admission application below.'}
           </p>
 
           {activeAdmissionPeriods.length > 0 && (
-            <div className="flex justify-center">
+            <div className="scroll-reveal-text delay-300 flex justify-center">
               <button
                 type="button"
                 onClick={() => handleOpenApplication(activeAdmissionPeriods[0])}
-                className="inline-flex items-center space-x-2.5 px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-[#1C2826] bg-gradient-to-r from-[#C5A059] via-[#DFC076] to-[#C5A059] hover:from-[#B58D3D] hover:via-[#C5A059] hover:to-[#B58D3D] border border-[#F0D999]/80 shadow-md hover:shadow-xl transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                className="inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-all cursor-pointer"
               >
-                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-[#1C2826]" />
+                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 <span>Apply for Open Intake</span>
-                <ChevronRight className="w-4 h-4 text-[#1C2826]" />
+                <ChevronRight className="w-4 h-4 text-white" />
               </button>
             </div>
           )}
@@ -402,102 +397,96 @@ export const MadrasaAdmissionsPage: React.FC = () => {
       </section>
 
       {/* Main Content */}
-      <main className={`flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 ${submissionResult ? 'print:hidden' : ''}`}>
+      <main className={`flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 ${submissionResult ? 'print:hidden' : ''}`}>
         {/* Active Intake Cycles */}
-        <section className="w-full max-w-xl mx-auto">
+        <section className="w-full max-w-2xl mx-auto">
           <div className="text-center mb-8">
-            <span
-              className="text-xs font-bold uppercase tracking-wider bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#C5A059]/35 shadow-[0_0_12px_rgba(197,160,89,0.16)]"
-              style={{ color: primaryColor }}
-            >
+            <span className="scroll-reveal-text inline-block text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D63ED] border border-blue-100">
               Open Admissions
             </span>
             <h2
-              className="text-2xl sm:text-3xl font-serif font-bold tracking-tight mt-2.5 mb-2 text-[#252525]"
-              style={{ color: theme.headingColor || '#252525' }}
+              className="scroll-reveal-text delay-100 text-2xl sm:text-3xl font-bold tracking-tight mt-2.5 mb-2 text-[#0F172A]"
             >
               Active Intake Cycles
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="scroll-reveal-text delay-200 text-xs sm:text-sm text-[#475569] leading-relaxed">
               Currently open admission periods accepting online candidate applications.
             </p>
             <div
-              className="w-12 h-1 mx-auto rounded-full mt-3"
-              style={{ backgroundColor: primaryColor }}
+              className="w-12 h-0.5 mx-auto rounded-full mt-3 bg-[#1D63ED]"
             />
           </div>
 
           {activeAdmissionPeriods.length > 0 ? (
             <div className="flex flex-col items-center justify-center gap-6">
-              {activeAdmissionPeriods.map((period) => (
+              {activeAdmissionPeriods.map((period, index) => (
                 <div
                   key={period.id}
-                  className="w-full max-w-[440px] bg-white rounded-3xl p-7 shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between border-0"
+                  className={`scroll-reveal-card delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-blue-200 transition-all flex flex-col justify-between`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                      <span className="text-xs font-mono font-bold px-2.5 py-1 bg-[#FAF8F3] text-[#0B3B2C] rounded-md border border-[#C5A059]/30">
+                      <span className="text-xs font-mono font-bold px-2.5 py-1 bg-slate-100 text-[#0F172A] rounded-md border border-slate-200">
                         {period.code}
                       </span>
-                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FAF8F3] text-[#0B3B2C] border border-[#C5A059]/35 shadow-2xs">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0B3B2C]" />
+                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#1D63ED] border border-blue-100">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1D63ED]" />
                         <span>Accepting Applications</span>
                       </span>
                     </div>
 
                     <h3
-                      className="text-lg sm:text-xl font-serif font-bold mb-1.5 text-[#1C2826]"
-                      style={{ color: theme.headingColor || '#1C2826' }}
+                      className="text-lg sm:text-xl font-bold mb-1.5 text-[#0F172A]"
                     >
                       {period.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#0B3B2C] mb-4">
+                    <p className="text-xs font-semibold text-[#1D63ED] mb-4">
                       Academic Year: {period.academicYear}
                     </p>
 
-                    <div className="space-y-2 text-xs text-[#1C2826] mb-5 bg-[#FAF8F3] p-4 rounded-2xl border border-[#C5A059]/25 shadow-xs">
+                    <div className="space-y-2 text-xs text-[#334155] mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200">
                       <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="text-slate-600">Application Window:</span>
-                        <span className="font-bold text-[#1C2826]">
+                        <span className="text-[#475569]">Application Window:</span>
+                        <span className="font-bold text-[#0F172A]">
                           {new Date(period.startDate).toLocaleDateString()} – {new Date(period.endDate).toLocaleDateString()}
                         </span>
                       </div>
                       {period.capacity && (
-                        <div className="flex items-center justify-between pt-1.5 border-t border-[#C5A059]/20">
-                          <span className="text-slate-600">Intake Capacity:</span>
-                          <span className="font-bold text-[#0B3B2C]">{period.capacity} Students</span>
+                        <div className="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                          <span className="text-[#475569]">Intake Capacity:</span>
+                          <span className="font-bold text-[#1D63ED]">{period.capacity} Students</span>
                         </div>
                       )}
                     </div>
 
                     {period.instructions && (
-                      <p className="text-xs text-slate-600 leading-relaxed mb-5">
+                      <p className="text-xs text-[#475569] leading-relaxed mb-5">
                         {period.instructions}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-[#F0ECE1]">
+                  <div className="pt-4 border-t border-slate-100">
                     <button
                       type="button"
                       onClick={() => handleOpenApplication(period)}
-                      className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3.5 rounded-2xl text-sm font-bold bg-[#0B3B2C] hover:bg-[#07281D] text-white transition-all shadow-md active:scale-98 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#1D63ED] hover:bg-[#174ec7] text-white transition-all cursor-pointer"
                     >
-                      <FileText className="w-4 h-4 text-[#DFC076]" />
+                      <FileText className="w-4 h-4 text-white" />
                       <span>Apply Now</span>
-                      <ChevronRight className="w-4 h-4 text-[#DFC076]" />
+                      <ChevronRight className="w-4 h-4 text-white" />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="w-full max-w-md mx-auto bg-white dark:bg-[#141820] rounded-2xl border border-[#E5E5DF] dark:border-[#242936] p-8 text-center shadow-xs">
-              <div className="w-12 h-12 rounded-full bg-[#F5F5F1] dark:bg-[#1C222D] flex items-center justify-center mx-auto mb-3 text-[#85845C] dark:text-[#84CC16]">
+            <div className="scroll-reveal-card w-full max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-8 text-center">
+              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-[#1D63ED]">
                 <Clock className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-serif font-bold text-[#252525] dark:text-[#F9FAFB] mb-1">No Open Admissions Currently</h3>
-              <p className="text-xs sm:text-sm text-[#666666] dark:text-[#9CA3AF] max-w-md mx-auto mb-4">
+              <h3 className="text-base font-bold text-[#0F172A] mb-1">No Open Admissions Currently</h3>
+              <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto mb-4">
                 The madrasa is not accepting online intake applications at this moment. Please check back later or contact the administration directly.
               </p>
             </div>
@@ -505,38 +494,37 @@ export const MadrasaAdmissionsPage: React.FC = () => {
         </section>
 
         {/* General Application Requirements */}
-        <section className="bg-white dark:bg-[#141820] rounded-2xl border border-[#E5E5DF] dark:border-[#242936] p-7 sm:p-9 shadow-xs">
-          <div className="flex items-center space-x-2.5 text-xs font-bold uppercase tracking-wider text-[#85845C] dark:text-[#84CC16] mb-3">
-            <BookOpen className="w-4 h-4 text-[#85845C] dark:text-[#84CC16]" />
+        <section className="scroll-reveal-frame-expand bg-white rounded-2xl border border-slate-200 p-7 sm:p-9">
+          <div className="flex items-center space-x-2.5 text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-3">
+            <BookOpen className="w-4 h-4 text-[#1D63ED]" />
             <span>Admissions Guidance</span>
           </div>
           <h2
-            className="text-xl sm:text-2xl font-serif font-bold mb-5 tracking-tight text-[#252525] dark:!text-[#F9FAFB]"
-            style={{ color: theme.headingColor || '#252525' }}
+            className="text-xl sm:text-2xl font-bold mb-5 tracking-tight text-[#0F172A]"
           >
             General Enrollment Guidelines
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-[#252525] dark:text-[#D1D5DB] leading-relaxed">
-            <div className="flex items-start space-x-3 p-3.5 rounded-xl bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936]">
-              <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#141820] border border-[#E5E5DF] dark:border-[#242936] flex items-center justify-center text-[#85845C] dark:text-[#84CC16] shrink-0 mt-0.5 shadow-2xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+            <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Parent / legal guardian must accompany the applicant during in-person verification.</span>
             </div>
-            <div className="flex items-start space-x-3 p-3.5 rounded-xl bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936]">
-              <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#141820] border border-[#E5E5DF] dark:border-[#242936] flex items-center justify-center text-[#85845C] dark:text-[#84CC16] shrink-0 mt-0.5 shadow-2xs">
+            <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Valid identification documentation (birth certificate, previous school records if applicable).</span>
             </div>
-            <div className="flex items-start space-x-3 p-3.5 rounded-xl bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936]">
-              <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#141820] border border-[#E5E5DF] dark:border-[#242936] flex items-center justify-center text-[#85845C] dark:text-[#84CC16] shrink-0 mt-0.5 shadow-2xs">
+            <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Basic interview and oral assessment for class assignment and baseline readiness.</span>
             </div>
-            <div className="flex items-start space-x-3 p-3.5 rounded-xl bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936]">
-              <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#141820] border border-[#E5E5DF] dark:border-[#242936] flex items-center justify-center text-[#85845C] dark:text-[#84CC16] shrink-0 mt-0.5 shadow-2xs">
+            <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <span>Commitment to institutional code of conduct and attendance discipline.</span>
@@ -545,27 +533,27 @@ export const MadrasaAdmissionsPage: React.FC = () => {
         </section>
 
         {/* Admissions Desk Contact */}
-        <section className="bg-white dark:bg-[#141820] rounded-2xl p-6 sm:p-7 border border-[#E5E5DF] dark:border-[#242936] flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xs">
+        <section className="scroll-reveal-card bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-5">
           <div>
-            <h3 className="text-base font-serif font-bold text-[#252525] dark:text-[#F9FAFB]">Have Questions About Enrollment?</h3>
-            <p className="text-xs text-[#666666] dark:text-[#9CA3AF] mt-0.5">Reach out to our admissions inquiry team directly.</p>
+            <h3 className="text-base font-bold text-[#0F172A]">Have Questions About Enrollment?</h3>
+            <p className="text-xs text-[#475569] mt-0.5">Reach out to our admissions inquiry team directly.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {madrasa.contactPhone && (
               <a
                 href={`tel:${madrasa.contactPhone}`}
-                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936] text-[#85845C] dark:text-[#84CC16] hover:bg-white dark:hover:bg-[#242936] shadow-xs transition-colors"
+                className="inline-flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#1D63ED] hover:bg-white hover:border-[#1D63ED] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#85845C] dark:text-[#84CC16]" />
+                <Phone className="w-3.5 h-3.5 text-[#1D63ED]" />
                 <span>{madrasa.contactPhone}</span>
               </a>
             )}
             {madrasa.contactEmail && (
               <a
                 href={`mailto:${madrasa.contactEmail}`}
-                className="inline-flex items-center space-x-2 max-w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936] text-[#85845C] dark:text-[#84CC16] hover:bg-white dark:hover:bg-[#242936] shadow-xs transition-colors"
+                className="inline-flex items-center space-x-2 max-w-full px-4 py-2 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-[#1D63ED] hover:bg-white hover:border-[#1D63ED] transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 shrink-0 text-[#85845C] dark:text-[#84CC16]" />
+                <Mail className="w-3.5 h-3.5 shrink-0 text-[#1D63ED]" />
                 <span className="break-all">{madrasa.contactEmail}</span>
               </a>
             )}
@@ -576,53 +564,48 @@ export const MadrasaAdmissionsPage: React.FC = () => {
       {/* Online Application Modal Form & Confirmation Receipt */}
       {selectedPeriod && (
         <div
-          className={`fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto ${
+          className={`fixed inset-0 z-50 bg-[#0F172A]/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto ${
             submissionResult ? 'print-receipt-overlay' : ''
           }`}
         >
           <div
-            className={`bg-white rounded-3xl border-0 ${
+            className={`bg-white rounded-3xl border border-slate-200 ${
               submissionResult ? 'max-w-2xl print-receipt-modal' : 'max-w-2xl'
-            } w-full my-8 p-6 sm:p-8 shadow-2xl flex flex-col max-h-[90vh]`}
+            } w-full my-8 p-6 sm:p-8 flex flex-col max-h-[90vh]`}
           >
             {/* Modal Header */}
             {!submissionResult ? (
-              <div className="flex items-center justify-between pb-4 border-b border-[#F0ECE1] shrink-0">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200 shrink-0">
                 <div>
-                  <span
-                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[#C5A059]/40 bg-[#FAF8F3] text-[#0B3B2C]"
-                  >
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-blue-200 bg-blue-50 text-[#1D63ED]">
                     {selectedPeriod.code} • {selectedPeriod.academicYear}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-900 mt-1">
+                  <h3 className="text-lg font-bold text-[#0F172A] mt-1">
                     Online Admission Application
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">{selectedPeriod.name}</p>
+                  <p className="text-xs text-[#475569]">{selectedPeriod.name}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedPeriod(null)}
-                  className="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-[#1C222D] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             ) : (
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#242936] shrink-0 screen-only-controls print:hidden">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0 screen-only-controls print:hidden">
                 <div className="flex items-center space-x-2">
-                  <span
-                    className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border dark:!bg-[#1C222D] dark:!border-[#242936] dark:!text-[#84CC16]"
-                    style={{ color: primaryColor, backgroundColor: '#F5F5F1', borderColor: '#E5E5DF' }}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-blue-200 bg-blue-50 text-[#1D63ED]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1D63ED]" />
                     <span>Application Registered</span>
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-[#9CA3AF] font-medium hidden sm:inline">Official Confirmation Receipt Ready</span>
+                  <span className="text-xs text-[#475569] font-medium hidden sm:inline">Official Confirmation Receipt Ready</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedPeriod(null)}
-                  className="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-[#1C222D] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
                   title="Close receipt"
                 >
                   <X className="w-5 h-5" />
@@ -635,14 +618,14 @@ export const MadrasaAdmissionsPage: React.FC = () => {
               {submissionResult ? (
                 /* Professional Admission Confirmation Receipt */
                 <div className="space-y-4">
-                  <div className="print-receipt-document bg-white dark:bg-[#141820] border border-slate-200 dark:border-[#242936] rounded-2xl p-5 sm:p-7 space-y-4 text-left text-slate-800 dark:text-[#D1D5DB] shadow-xs">
+                  <div className="print-receipt-document bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-4 text-left text-slate-800">
                     {/* Header: Institutional Logo, Name, and Title */}
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-200 dark:border-[#242936]">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-200">
                       <div className="flex items-center gap-3.5 min-w-0">
                         <img
                           src={madrasa.logoUrl || '/assets/logo/website.logo.png'}
                           alt={madrasa.name}
-                          className="h-14 w-auto max-w-[85px] object-contain rounded-lg border border-slate-200/80 dark:border-[#242936] bg-white dark:bg-[#1C222D] p-0.5 shrink-0"
+                          className="h-14 w-auto max-w-[85px] object-contain rounded-lg border border-slate-200 bg-white p-0.5 shrink-0"
                           onError={(e) => {
                             const target = e.currentTarget as HTMLImageElement;
                             if (!target.src.includes('website.logo.png')) {
@@ -651,48 +634,42 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           }}
                         />
                         <div>
-                          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-[#F9FAFB] tracking-tight leading-snug">
+                          <h2 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
                             {submissionResult.madrasaName || madrasa.name}
                           </h2>
-                          <div
-                            className="text-xs font-bold tracking-wider uppercase mt-0.5 dark:!text-[#84CC16]"
-                            style={{ color: primaryColor }}
-                          >
+                          <div className="text-xs font-bold tracking-wider uppercase mt-0.5 text-[#1D63ED]">
                             ONLINE ADMISSION CONFIRMATION
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF] mt-0.5">
-                            Academic Year: <span className="font-semibold text-slate-700 dark:text-[#D1D5DB]">{submissionResult.academicYear}</span> • Intake: <span className="font-semibold text-slate-700 dark:text-[#D1D5DB]">{submissionResult.intakeName}</span>
+                          <p className="text-[11px] text-[#475569] mt-0.5">
+                            Academic Year: <span className="font-semibold text-slate-700">{submissionResult.academicYear}</span> • Intake: <span className="font-semibold text-slate-700">{submissionResult.intakeName}</span>
                           </p>
                         </div>
                       </div>
 
                       <div className="sm:text-right shrink-0">
-                        <span
-                          className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase tracking-wide dark:!bg-[#1C222D] dark:!border-[#242936] dark:!text-[#84CC16]"
-                          style={{ color: primaryColor, backgroundColor: '#F5F5F1', borderColor: '#E5E5DF' }}
-                        >
-                          <CheckCircle2 className="w-3 h-3" style={{ color: primaryColor }} />
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-blue-200 bg-blue-50 text-[#1D63ED] uppercase tracking-wide">
+                          <CheckCircle2 className="w-3 h-3 text-[#1D63ED]" />
                           <span>Registered</span>
                         </span>
-                        <div className="text-[10px] font-mono text-slate-400 dark:text-[#9CA3AF] mt-1">Official Receipt</div>
+                        <div className="text-[10px] font-mono text-slate-400 mt-1">Official Receipt</div>
                       </div>
                     </div>
 
                     {/* Accent Divider */}
-                    <div className="h-1 rounded-full" style={{ backgroundColor: primaryColor }} />
+                    <div className="h-0.5 rounded-full bg-[#1D63ED]" />
 
                     {/* Application Reference Number Card */}
-                    <div className="bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                       <div className="space-y-0.5 text-center sm:text-left">
-                        <span className="text-[10px] font-bold uppercase tracking-wider block text-[#666666] dark:text-[#9CA3AF]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider block text-[#475569]">
                           Application Reference Number
                         </span>
                         <div className="flex items-center justify-center sm:justify-start space-x-3">
-                          <span className="text-2xl sm:text-3xl font-mono font-black text-[#252525] dark:text-[#F9FAFB] tracking-wider">
+                          <span className="text-2xl sm:text-3xl font-mono font-black text-[#0F172A] tracking-wider">
                             {submissionResult.applicationNo}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                        <p className="text-[11px] text-[#475569]">
                           Please retain this reference number for all status inquiries and institutional correspondence.
                         </p>
                       </div>
@@ -702,8 +679,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={handleCopyReference}
-                          className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition-colors shadow-xs cursor-pointer hover:opacity-90 dark:!bg-[#84CC16] dark:!text-[#0B0D11]"
-                          style={{ backgroundColor: primaryColor }}
+                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-colors cursor-pointer"
                           title="Copy reference number"
                         >
                           <Copy className="w-3.5 h-3.5" />
@@ -715,53 +691,53 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     {/* Application Dossier (2-Column Grid) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       {/* Box 1: Applicant Details */}
-                      <div className="bg-slate-50/80 dark:bg-[#1C222D] border border-slate-200/80 dark:border-[#242936] rounded-xl p-3.5 space-y-2">
-                        <div className="text-[10px] font-bold text-slate-500 dark:text-[#9CA3AF] uppercase tracking-wider border-b border-slate-200/60 dark:border-[#242936] pb-1 flex items-center justify-between">
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <div className="text-[10px] font-bold text-[#475569] uppercase tracking-wider border-b border-slate-200 pb-1 flex items-center justify-between">
                           <span>Applicant Details</span>
-                          <User className="w-3 h-3 text-slate-400 dark:text-[#9CA3AF]" />
+                          <User className="w-3 h-3 text-slate-400" />
                         </div>
                         <div className="space-y-1.5 text-xs">
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Applicant Name:</span>
-                            <span className="font-bold text-slate-900 dark:text-[#F9FAFB] text-right min-w-0 break-words">{submissionResult.applicantName}</span>
+                            <span className="text-[#475569] shrink-0">Applicant Name:</span>
+                            <span className="font-bold text-[#0F172A] text-right min-w-0 break-words">{submissionResult.applicantName}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Academic Section:</span>
-                            <span className="font-semibold text-slate-800 dark:text-[#D1D5DB] text-right min-w-0 break-words">{submissionResult.appliedClassName || 'General Admission / Baseline'}</span>
+                            <span className="text-[#475569] shrink-0">Academic Section:</span>
+                            <span className="font-semibold text-slate-800 text-right min-w-0 break-words">{submissionResult.appliedClassName || 'General Admission / Baseline'}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Intake Cycle:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right min-w-0 break-words">{submissionResult.intakeName}</span>
+                            <span className="text-[#475569] shrink-0">Intake Cycle:</span>
+                            <span className="font-medium text-slate-800 text-right min-w-0 break-words">{submissionResult.intakeName}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Academic Year:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right min-w-0 break-words">{submissionResult.academicYear}</span>
+                            <span className="text-[#475569] shrink-0">Academic Year:</span>
+                            <span className="font-medium text-slate-800 text-right min-w-0 break-words">{submissionResult.academicYear}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Box 2: Guardian & Submission Details */}
-                      <div className="bg-slate-50/80 dark:bg-[#1C222D] border border-slate-200/80 dark:border-[#242936] rounded-xl p-3.5 space-y-2">
-                        <div className="text-[10px] font-bold text-slate-500 dark:text-[#9CA3AF] uppercase tracking-wider border-b border-slate-200/60 dark:border-[#242936] pb-1 flex items-center justify-between">
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <div className="text-[10px] font-bold text-[#475569] uppercase tracking-wider border-b border-slate-200 pb-1 flex items-center justify-between">
                           <span>Guardian & Submission</span>
-                          <ShieldCheck className="w-3 h-3 text-slate-400 dark:text-[#9CA3AF]" />
+                          <ShieldCheck className="w-3 h-3 text-slate-400" />
                         </div>
                         <div className="space-y-1.5 text-xs">
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Parent / Guardian:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right min-w-0 break-words">{guardianName || '—'}</span>
+                            <span className="text-[#475569] shrink-0">Parent / Guardian:</span>
+                            <span className="font-medium text-slate-800 text-right min-w-0 break-words">{guardianName || '—'}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Contact Phone:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right min-w-0 break-words">{guardianPhone || '—'}</span>
+                            <span className="text-[#475569] shrink-0">Contact Phone:</span>
+                            <span className="font-medium text-slate-800 text-right min-w-0 break-words">{guardianPhone || '—'}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Registered Email:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right truncate max-w-[160px]">{guardianEmail || '—'}</span>
+                            <span className="text-[#475569] shrink-0">Registered Email:</span>
+                            <span className="font-medium text-slate-800 text-right truncate max-w-[160px]">{guardianEmail || '—'}</span>
                           </div>
                           <div className="flex justify-between gap-2">
-                            <span className="text-slate-500 dark:text-[#9CA3AF] shrink-0">Submitted On:</span>
-                            <span className="font-medium text-slate-800 dark:text-[#D1D5DB] text-right">
+                            <span className="text-[#475569] shrink-0">Submitted On:</span>
+                            <span className="font-medium text-slate-800 text-right">
                               {new Date(submissionResult.submittedAt).toLocaleDateString('en-US', {
                                 year: 'numeric',
                                 month: 'short',
@@ -774,35 +750,35 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     </div>
 
                     {/* Strict Email Notice Box */}
-                    <div className="bg-[#F5F5F1] dark:bg-[#1C222D] border border-[#E5E5DF] dark:border-[#242936] rounded-xl p-3 flex items-start space-x-2.5 text-xs text-slate-700 dark:text-[#D1D5DB]">
-                      <Mail className="w-4 h-4 shrink-0 mt-0.5" style={{ color: primaryColor }} />
+                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-slate-700">
+                      <Mail className="w-4 h-4 shrink-0 mt-0.5 text-[#1D63ED]" />
                       <div className="space-y-0.5 leading-relaxed min-w-0">
-                        <p className="font-semibold text-slate-900 dark:text-[#F9FAFB]">
+                        <p className="font-semibold text-[#0F172A]">
                           Admission decisions and status updates are communicated strictly via email.
                         </p>
-                        <p className="text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                        <p className="text-[11px] text-[#475569]">
                           An official acknowledgment has been dispatched to <strong className="break-all">{guardianEmail}</strong>. Please check your inbox and spam folder for interview schedules and admission decisions. Present this confirmation receipt during document verification.
                         </p>
                       </div>
                     </div>
 
                     {/* Official Institutional Footer */}
-                    <div className="pt-2.5 border-t border-slate-200 dark:border-[#242936] flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                    <div className="pt-2.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-[#475569]">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 justify-center sm:justify-start">
                         {madrasa.contactPhone && (
                           <span className="inline-flex items-center space-x-1">
-                            <Phone className="w-3 h-3 text-slate-400 dark:text-[#9CA3AF]" />
+                            <Phone className="w-3 h-3 text-slate-400" />
                             <span>{madrasa.contactPhone}</span>
                           </span>
                         )}
                         {madrasa.contactEmail && (
                           <span className="inline-flex items-center space-x-1">
-                            <Mail className="w-3 h-3 text-slate-400 dark:text-[#9CA3AF]" />
+                            <Mail className="w-3 h-3 text-slate-400" />
                             <span>{madrasa.contactEmail}</span>
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] font-mono text-slate-400 dark:text-[#9CA3AF] text-center sm:text-right">
+                      <div className="text-[10px] font-mono text-slate-400 text-center sm:text-right">
                         Official Electronic Confirmation • Page 1 of 1
                       </div>
                     </div>
@@ -813,8 +789,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white transition-colors shadow-sm cursor-pointer hover:opacity-90 dark:!bg-[#84CC16] dark:!text-[#0B0D11]"
-                      style={{ backgroundColor: primaryColor }}
+                      className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-[#1D63ED] hover:bg-[#174ec7] transition-colors cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Print Confirmation</span>
@@ -822,7 +797,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedPeriod(null)}
-                      className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-[#1C222D] dark:text-[#F9FAFB] dark:hover:bg-[#242936] transition-colors shadow-sm cursor-pointer"
+                      className="inline-flex items-center space-x-1.5 px-6 py-2.5 rounded-full text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       <span>Close</span>
                     </button>
@@ -832,21 +807,21 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                 /* Application Form */
                 <form id="public-admissions-form" onSubmit={handleSubmitApplication} className="space-y-6">
                   {formError && (
-                    <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-300 text-xs flex items-center space-x-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                    <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center space-x-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                       <span>{formError}</span>
                     </div>
                   )}
 
                   {/* Section 1: Applicant Information */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-bold uppercase text-slate-800 dark:text-[#F9FAFB] flex items-center space-x-1.5">
-                      <User className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                    <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
+                      <User className="w-3.5 h-3.5 text-[#1D63ED]" />
                       <span>Applicant Information</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Full Name *
                         </label>
                         <input
@@ -855,12 +830,12 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={applicantName}
                           onChange={(e) => setApplicantName(e.target.value)}
                           placeholder="e.g. Mohammed Ahmed Farhan"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Date of Birth *
                         </label>
                         <input
@@ -868,18 +843,18 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           required
                           value={dateOfBirth}
                           onChange={(e) => setDateOfBirth(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Gender *
                         </label>
                         <select
                           value={gender}
                           onChange={(e) => setGender(e.target.value as 'MALE' | 'FEMALE')}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
                         >
                           <option value="MALE">Male</option>
                           <option value="FEMALE">Female</option>
@@ -889,14 +864,14 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   </div>
 
                   {/* Section 2: Parent / Legal Guardian Details */}
-                  <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-[#242936]">
-                    <h4 className="text-xs font-bold uppercase text-slate-800 dark:text-[#F9FAFB] flex items-center space-x-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
+                    <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#1D63ED]" />
                       <span>Parent / Legal Guardian Details</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Guardian Name *
                         </label>
                         <input
@@ -905,18 +880,18 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianName}
                           onChange={(e) => setGuardianName(e.target.value)}
                           placeholder="e.g. Ahmed Farhan"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Relationship *
                         </label>
                         <select
                           value={guardianRelationship}
                           onChange={(e) => setGuardianRelationship(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
                         >
                           <option value="Father">Father</option>
                           <option value="Mother">Mother</option>
@@ -926,7 +901,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Contact Phone Number *
                         </label>
                         <input
@@ -935,12 +910,12 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianPhone}
                           onChange={(e) => setGuardianPhone(e.target.value)}
                           placeholder="e.g. +94 77 123 4567"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Parent/Guardian Email Address *
                         </label>
                         <input
@@ -949,15 +924,15 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={guardianEmail}
                           onChange={(e) => setGuardianEmail(e.target.value)}
                           placeholder="e.g. parent@example.com"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
-                        <p className="text-[10px] text-slate-400 dark:text-[#9CA3AF] mt-1">
+                        <p className="text-[10px] text-[#475569] mt-1">
                           Important: Application confirmations & status updates are sent strictly by email.
                         </p>
                       </div>
 
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Home Address *
                         </label>
                         <textarea
@@ -966,27 +941,27 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
                           placeholder="Street address, city, postal code"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Section 3: Academic Preference */}
-                  <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-[#242936]">
-                    <h4 className="text-xs font-bold uppercase text-slate-800 dark:text-[#F9FAFB] flex items-center space-x-1.5">
-                      <BookOpen className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
+                    <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-[#1D63ED]" />
                       <span>Academic Preference</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Requested Academic Section
                         </label>
                         <select
                           value={appliedClassId}
                           onChange={(e) => setAppliedClassId(e.target.value)}
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED] bg-white text-slate-900"
                         >
                           <option value="">-- Let Institution Determine --</option>
                           {academicSectionsList.map((sec) => (
@@ -998,7 +973,7 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase text-slate-600 dark:text-[#9CA3AF] mb-1">
+                        <label className="block text-[11px] font-bold uppercase text-[#475569] mb-1">
                           Previous School / Madrasa (If Any)
                         </label>
                         <input
@@ -1006,29 +981,29 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                           value={previousSchool}
                           onChange={(e) => setPreviousSchool(e.target.value)}
                           placeholder="e.g. Al-Hikmah Primary School"
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#242936] bg-white dark:bg-[#1C222D] text-slate-900 dark:text-[#F9FAFB] dark:placeholder-[#6B7280] text-sm focus:outline-none focus:ring-2 focus:ring-[#504F34] dark:focus:ring-[#84CC16]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED] focus:border-[#1D63ED]"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Section 4: Supporting Documents Upload */}
-                  <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-[#242936]">
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
                     <div className="flex flex-wrap items-center justify-between gap-1">
-                      <h4 className="text-xs font-bold uppercase text-slate-800 dark:text-[#F9FAFB] flex items-center space-x-1.5">
-                        <Upload className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                      <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
+                        <Upload className="w-3.5 h-3.5 text-[#1D63ED]" />
                         <span>Supporting Documents</span>
                       </h4>
-                      <span className="text-[11px] text-slate-400 dark:text-[#9CA3AF]">PDF, JPG, PNG (Max 5MB)</span>
+                      <span className="text-[11px] text-slate-400">PDF, JPG, PNG (Max 5MB)</span>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#1C222D] border border-slate-200/80 dark:border-[#242936] space-y-3">
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                       <div className="flex items-center space-x-3">
-                        <label className="cursor-pointer inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141820] border border-slate-200 dark:border-[#242936] hover:bg-slate-100 dark:hover:bg-[#242936] text-xs font-semibold text-slate-700 dark:text-[#F9FAFB] shadow-xs">
+                        <label className="cursor-pointer inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-[#0F172A]">
                           {uploadingDoc ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: primaryColor }} />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D63ED]" />
                           ) : (
-                            <Upload className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                            <Upload className="w-3.5 h-3.5 text-[#1D63ED]" />
                           )}
                           <span>{uploadingDoc ? 'Uploading...' : 'Attach Document'}</span>
                           <input
@@ -1041,26 +1016,26 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                             }}
                           />
                         </label>
-                        <span className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
-                          e.g. Birth Certificate, previous school certificate or report.
+                        <span className="text-[11px] text-[#475569]">
+                          e.g. Birth Certificate, previous school report.
                         </span>
                       </div>
 
                       {uploadedDocs.length > 0 && (
-                        <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-[#242936]">
+                        <div className="space-y-1.5 pt-2 border-t border-slate-200">
                           {uploadedDocs.map((doc, idx) => (
                             <div
                               key={doc.fileId || idx}
-                              className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white dark:bg-[#141820] border border-slate-200 dark:border-[#242936] text-xs text-slate-700 dark:text-[#F9FAFB]"
+                              className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700"
                             >
                               <div className="flex items-center space-x-2 min-w-0 flex-1">
-                                <FileText className="w-3.5 h-3.5 text-slate-400 dark:text-[#9CA3AF] shrink-0" />
+                                <FileText className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                                 <span className="truncate font-medium">{doc.name}</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => handleRemoveDoc(idx)}
-                                className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 shrink-0"
+                                className="text-slate-400 hover:text-rose-600 p-1 shrink-0"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1072,22 +1047,22 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   </div>
 
                   {/* Section 5: Declaration & Privacy Consent */}
-                  <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-[#242936]">
-                    <h4 className="text-xs font-bold uppercase text-slate-800 dark:text-[#F9FAFB] flex items-center space-x-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5" style={{ color: primaryColor }} />
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
+                    <h4 className="text-xs font-bold uppercase text-[#0F172A] flex items-center space-x-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#1D63ED]" />
                       <span>Declaration & Privacy Consent</span>
                     </h4>
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#1C222D] border border-slate-200/80 dark:border-[#242936]">
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                       <label className="flex items-start space-x-3 cursor-pointer">
                         <input
                           type="checkbox"
                           required
                           checked={consentAgreed}
                           onChange={(e) => setConsentAgreed(e.target.checked)}
-                          className="mt-0.5 rounded border-slate-300 dark:border-[#242936] w-4 h-4 shrink-0"
+                          className="mt-0.5 rounded border-slate-300 w-4 h-4 shrink-0"
                           style={{ accentColor: primaryColor }}
                         />
-                        <span className="text-xs text-slate-700 dark:text-[#D1D5DB] leading-relaxed">
+                        <span className="text-xs text-[#334155] leading-relaxed">
                           I hereby declare that all information and supporting documents provided in this application are authentic, true, and complete. I authorize <strong>{madrasa.name}</strong> to process these details for admission consideration and agree to receive application notifications and decisions via email.
                         </span>
                       </label>
@@ -1099,11 +1074,11 @@ export const MadrasaAdmissionsPage: React.FC = () => {
 
             {/* Modal Footer */}
             {!submissionResult && (
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-[#C5A059]/25 shrink-0">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-200 shrink-0">
                 <button
                   type="button"
                   onClick={() => setSelectedPeriod(null)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white/80 transition-colors"
+                  className="px-5 py-2.5 rounded-full text-xs font-semibold text-[#475569] hover:bg-slate-100 transition-colors"
                 >
                   Cancel
                 </button>
@@ -1111,16 +1086,16 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                   type="submit"
                   form="public-admissions-form"
                   disabled={submitting || uploadingDoc}
-                  className="bg-[#0B3B2C] hover:bg-[#07281D] inline-flex items-center space-x-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-md disabled:opacity-50 cursor-pointer"
+                  className="bg-[#1D63ED] hover:bg-[#174ec7] inline-flex items-center space-x-2 px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
-                      <span>Submitting Application...</span>
+                      <span>Submitting...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-3.5 h-3.5 text-[#DFC076]" />
+                      <Send className="w-3.5 h-3.5 text-white" />
                       <span>Submit Application</span>
                     </>
                   )}

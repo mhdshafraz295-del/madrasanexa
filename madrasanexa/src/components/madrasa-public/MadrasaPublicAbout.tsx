@@ -40,65 +40,59 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
 
   return (
     <section id="about" className="scroll-mt-28 py-6">
-      {/* Split Container: Deep Emerald Left Panel + Soft Cream Right Panel */}
-      <div className="rounded-3xl overflow-hidden border-0 shadow-lg grid grid-cols-1 lg:grid-cols-12 bg-white">
+      {/* Split Container: Crisp Dark Navy Left Panel + Soft Neutral Light Right Panel */}
+      <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 bg-white scroll-reveal-frame-expand">
 
-        {/* Left Panel: Deep Emerald / Forest Green */}
-        <div className="lg:col-span-5 bg-[#0B3B2C] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
-          {/* Subtle Islamic Motif Overlay */}
-          <div
-            className="absolute inset-0 bg-islamic-diamond-pattern opacity-15 pointer-events-none"
-            aria-hidden="true"
-          />
-
+        {/* Left Panel: Crisp Dark Navy */}
+        <div className="lg:col-span-5 bg-[#0F172A] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
-            <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#DFC076] mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-[#DFC076]/30 w-fit">
-              <Building2 className="w-3.5 h-3.5 text-[#DFC076]" />
+            <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 w-fit">
+              <Building2 className="w-3.5 h-3.5 text-blue-400" />
               <span>Heritage & Foundations</span>
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight mb-4 drop-shadow-xs">
+            <h2 className="scroll-reveal-text delay-100 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
               Welcome to {madrasaName || 'Our Madrasa'}
             </h2>
 
-            <div className="w-16 h-1 bg-[#DFC076] rounded-full mb-5" />
+            <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] rounded-full mb-5" />
 
-            <p className="text-sm sm:text-base text-[#FDFCF9]/95 leading-relaxed font-normal whitespace-pre-line">
+            <p className="scroll-reveal-text delay-200 text-sm sm:text-base text-slate-300 leading-relaxed font-normal whitespace-pre-line">
               {introduction ||
                 `${madrasaName || 'Our madrasa'} is dedicated to establishing sound religious foundations and inspiring our students toward righteousness, academic diligence, and exemplary prophetic character.`}
             </p>
           </div>
 
-          <div className="relative z-10 mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-3">
+          <div className="scroll-reveal-text delay-250 relative z-10 mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-3">
             <a
               href="#curriculum"
               onClick={(e) => handleNavClick(e, '#curriculum')}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#C5A059] via-[#DFC076] to-[#C5A059] text-[#1C2826] font-bold text-xs uppercase tracking-wider shadow-sm hover:shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white font-bold text-xs uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
             >
               <span>Explore Programs</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-white" />
             </a>
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center space-x-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer"
             >
               <span>Campus Directory</span>
             </a>
           </div>
         </div>
 
-        {/* Right Panel: Soft Cream with 2x2 Grid of Real Data */}
-        <div className="lg:col-span-7 bg-[#FDFCF9] p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
+        {/* Right Panel: Soft Neutral Light with 2x2 Grid of Clean Data Cards */}
+        <div className="lg:col-span-7 bg-slate-50/70 p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7 w-full">
 
             {/* 1. Academic & Moral Framework */}
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border-0 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div className="scroll-reveal-diagonal-left delay-100 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/40 flex items-center justify-center text-[#0B3B2C] mb-3">
-                  <BookOpen className="w-5 h-5 text-[#C5A059]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
+                  <BookOpen className="w-5 h-5 text-[#1D63ED]" />
                 </div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#1C2826] mb-1.5">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Academic Framework
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -108,12 +102,12 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 2. Guiding Purpose / Mission */}
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border-0 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div className="scroll-reveal-diagonal-right delay-150 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/40 flex items-center justify-center text-[#0B3B2C] mb-3">
-                  <Compass className="w-5 h-5 text-[#0B3B2C]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
+                  <Compass className="w-5 h-5 text-[#1D63ED]" />
                 </div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#1C2826] mb-1.5">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Mission
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -123,12 +117,12 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 3. Future Horizon / Vision */}
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border-0 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div className="scroll-reveal-diagonal-left delay-200 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/40 flex items-center justify-center text-[#0B3B2C] mb-3">
-                  <Award className="w-5 h-5 text-[#C5A059]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
+                  <Award className="w-5 h-5 text-[#1D63ED]" />
                 </div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#1C2826] mb-1.5">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Vision
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -138,12 +132,12 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 4. Institutional Discipline & Adab */}
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border-0 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div className="scroll-reveal-diagonal-right delay-250 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/40 flex items-center justify-center text-[#0B3B2C] mb-3">
-                  <ShieldCheck className="w-5 h-5 text-[#0B3B2C]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-3">
+                  <ShieldCheck className="w-5 h-5 text-[#1D63ED]" />
                 </div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#1C2826] mb-1.5">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Character & Conduct
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal line-clamp-4">
@@ -160,3 +154,5 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
     </section>
   );
 };
+
+export default MadrasaPublicAbout;

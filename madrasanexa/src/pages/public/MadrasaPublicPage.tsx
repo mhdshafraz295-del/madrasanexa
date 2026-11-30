@@ -4,6 +4,7 @@ import { apiGetPublicMadrasaProfile } from '../../services/api';
 import type { PublicMadrasaProfile } from '../../services/api';
 import { AlertCircle } from 'lucide-react';
 import { resolvePublicTheme } from '../../components/madrasa-public/publicThemeHelper';
+import { useScrollReveal } from '../../components/madrasa-public/useScrollReveal';
 import { MadrasaPublicNavbar } from '../../components/madrasa-public/MadrasaPublicNavbar';
 import { MadrasaPublicHero } from '../../components/madrasa-public/MadrasaPublicHero';
 import { MadrasaPublicKnowledgeStrip } from '../../components/madrasa-public/MadrasaPublicKnowledgeStrip';
@@ -28,6 +29,9 @@ export const MadrasaPublicPage: React.FC = () => {
   const [profile, setProfile] = useState<PublicMadrasaProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Initialize smooth scroll-driven reveal engine
+  useScrollReveal([loading, profile]);
 
   // Ensure the public madrasa website strictly stays in clean Light Mode
   useEffect(() => {
@@ -76,8 +80,8 @@ export const MadrasaPublicPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
-        <div className="w-12 h-12 border-4 border-[#85845C] border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-[#252525] font-semibold text-sm tracking-wide">Loading institutional portal...</p>
+        <div className="w-12 h-12 border-4 border-[#1D63ED] border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-[#0F172A] font-semibold text-sm tracking-wide">Loading institutional portal...</p>
       </div>
     );
   }
@@ -85,17 +89,17 @@ export const MadrasaPublicPage: React.FC = () => {
   if (error || !profile) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-[#E5E5DF] p-8 text-center">
-          <div className="w-16 h-16 bg-[#F5F5F1] rounded-full flex items-center justify-center mx-auto mb-4 text-[#85845C]">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
+          <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#1D63ED]">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-serif font-bold text-[#252525] mb-2">Portal Unavailable</h2>
-          <p className="text-[#666666] text-sm mb-6 leading-relaxed">
+          <h2 className="text-2xl font-serif font-bold text-[#0F172A] mb-2">Portal Unavailable</h2>
+          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
             {error || 'This madrasa portal has not been published yet or is temporarily inaccessible.'}
           </p>
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#85845C] text-white font-medium text-sm hover:bg-[#504F34] transition-colors shadow-xs"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#1D63ED] text-white font-medium text-sm hover:bg-[#174ec7] transition-colors shadow-xs"
           >
             Return to MadrasaNexa Home
           </Link>

@@ -116,49 +116,51 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
   return (
     <section
       ref={containerRef}
-      className="public-section-enter scroll-mt-28"
+      className="scroll-mt-28 py-6"
       aria-label="Institutional Key Statistics"
     >
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-4">
-        <div className="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0B3B2C] mb-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#C5A059]/40 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
+        <div className="scroll-reveal-text inline-flex items-center space-x-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D63ED] mb-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 shadow-2xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#1D63ED]" />
           <span>Institution By Numbers</span>
         </div>
-        <h2 className="text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#1C2826] mb-3">
+        <h2 className="scroll-reveal-text delay-100 text-2xl sm:text-4xl font-serif font-bold tracking-tight text-[#0F172A] mb-3">
           Our Living Academic Community
         </h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-[#0B3B2C] via-[#C5A059] to-[#0B3B2C] mx-auto rounded-full mb-3" />
-        <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        <div className="scroll-reveal-text delay-150 w-16 h-1 bg-[#1D63ED] mx-auto rounded-full mb-3" />
+        <p className="scroll-reveal-text delay-200 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Authentic institutional data reflecting our ongoing student enrollment and dedicated scholarly leadership.
         </p>
       </div>
 
-      {/* Centered Stats Cards Grid with Warm Cream Surface */}
+      {/* Centered Stats Cards Grid with Clean White Surfaces */}
       <div className="flex flex-wrap justify-center gap-6 sm:gap-7 items-stretch">
-        {statItems.map((item) => {
+        {statItems.map((item, idx) => {
           const Icon = item.icon;
           const count = displayValues[item.id] ?? 0;
+          const motionClass = idx === 0 ? 'scroll-reveal-diagonal-left' : idx === 1 ? 'scroll-reveal-tilt' : 'scroll-reveal-diagonal-right';
+          const delayClass = idx === 0 ? 'delay-100' : idx === 1 ? 'delay-150' : 'delay-200';
 
           return (
             <div
               key={item.id}
-              className="bg-white rounded-2xl border-0 p-7 sm:p-8 flex flex-col justify-between text-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1rem)] max-w-sm transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1.5 relative overflow-hidden group"
+              className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between text-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1rem)] max-w-sm transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-1 relative overflow-hidden group`}
             >
               <div>
-                <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 bg-[#FAF8F3] border border-[#C5A059]/40 text-[#0B3B2C] shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="w-7 h-7 text-[#0B3B2C]" />
+                <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 bg-blue-50 border border-blue-100 text-[#1D63ED] shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                  <Icon className="w-7 h-7 text-[#1D63ED]" />
                 </div>
 
-                <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono text-[#0B3B2C]">
+                <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono text-[#1D63ED]">
                   {count.toLocaleString()}
                 </div>
 
-                <div className="text-base sm:text-lg font-serif font-bold text-[#1C2826] group-hover:text-[#0B3B2C] transition-colors mb-1">
+                <div className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-1">
                   {item.label}
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-[#F0ECE1]">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
                 {item.description}
               </p>
             </div>

@@ -29,35 +29,35 @@ export const MadrasaPublicHighlightStrip: React.FC<MadrasaPublicHighlightStripPr
       : 'Islamic & Arabic Studies');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
-      <div className="bg-white rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.10)] border-0 p-4 sm:p-6 transition-all">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20 scroll-reveal-glide-row">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 transition-all">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 items-center">
 
           {/* 1. Hijri Date */}
-          <div className="flex items-center space-x-3.5 border-r border-[#F0ECE1] pr-3 sm:pr-4">
-            <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/30 flex items-center justify-center text-[#0B3B2C] shrink-0">
-              <Calendar className="w-5 h-5 text-[#C5A059]" />
+          <div className="flex items-center space-x-3.5 border-r border-slate-100 pr-3 sm:pr-4">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0">
+              <Calendar className="w-5 h-5 text-[#1D63ED]" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
                 Hijri Calendar
               </span>
-              <span className="text-xs sm:text-sm font-serif font-bold text-[#1C2826] truncate block">
+              <span className="text-xs sm:text-sm font-serif font-bold text-[#0F172A] truncate block">
                 {hijri}
               </span>
             </div>
           </div>
 
           {/* 2. Academic Enrollment Status */}
-          <div className="flex items-center space-x-3.5 border-r border-[#F0ECE1] pr-3 sm:pr-4">
-            <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/30 flex items-center justify-center text-[#0B3B2C] shrink-0">
-              <GraduationCap className="w-5 h-5 text-[#0B3B2C]" />
+          <div className="flex items-center space-x-3.5 border-r border-slate-100 pr-3 sm:pr-4">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0">
+              <GraduationCap className="w-5 h-5 text-[#1D63ED]" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
                 Admissions Status
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-[#0B3B2C] flex items-center gap-1.5 truncate">
+              <span className="text-xs sm:text-sm font-semibold text-[#1D63ED] flex items-center gap-1.5 truncate">
                 <span className={`w-2 h-2 rounded-full shrink-0 ${hasActiveAdmissions ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
                 <span className="truncate">{hasActiveAdmissions ? (activeIntakeName || 'Now Open') : 'In Session'}</span>
               </span>
@@ -65,30 +65,30 @@ export const MadrasaPublicHighlightStrip: React.FC<MadrasaPublicHighlightStripPr
           </div>
 
           {/* 3. Classical Disciplines */}
-          <div className="flex items-center space-x-3.5 border-r border-[#F0ECE1] pr-3 sm:pr-4 hidden sm:flex">
-            <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/30 flex items-center justify-center text-[#0B3B2C] shrink-0">
-              <BookOpen className="w-5 h-5 text-[#C5A059]" />
+          <div className="flex items-center space-x-3.5 border-r border-slate-100 pr-3 sm:pr-4 hidden sm:flex">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0">
+              <BookOpen className="w-5 h-5 text-[#1D63ED]" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
                 Curricula Scope
               </span>
-              <span className="text-xs sm:text-sm font-serif font-bold text-[#1C2826] truncate block">
+              <span className="text-xs sm:text-sm font-serif font-bold text-[#0F172A] truncate block">
                 {scopeLabel}
               </span>
             </div>
           </div>
 
           {/* 4. Academic Year */}
-          <div className="flex items-center space-x-3.5 border-r border-[#F0ECE1] pr-3 sm:pr-4 hidden lg:flex">
-            <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] border border-[#C5A059]/30 flex items-center justify-center text-[#0B3B2C] shrink-0">
-              <Users className="w-5 h-5 text-[#0B3B2C]" />
+          <div className="flex items-center space-x-3.5 border-r border-slate-100 pr-3 sm:pr-4 hidden lg:flex">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0">
+              <Users className="w-5 h-5 text-[#1D63ED]" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
                 Academic Session
               </span>
-              <span className="text-xs sm:text-sm font-serif font-bold text-[#1C2826] truncate block">
+              <span className="text-xs sm:text-sm font-serif font-bold text-[#0F172A] truncate block">
                 {activeAcademicYear ? `Year ${activeAcademicYear}` : 'Current Academic Term'}
               </span>
             </div>
@@ -99,18 +99,18 @@ export const MadrasaPublicHighlightStrip: React.FC<MadrasaPublicHighlightStripPr
             {hasActiveAdmissions ? (
               <a
                 href={`/madrasa/${slug}/admissions?apply=true`}
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-sm transition-all"
               >
                 <span>Apply Online</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#DFC076]" />
+                <ChevronRight className="w-3.5 h-3.5 text-white" />
               </a>
             ) : (
               <a
                 href="#curriculum"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-[#0B3B2C] hover:bg-[#07281D] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-full bg-[#1D63ED] hover:bg-[#174ec7] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-sm transition-all"
               >
                 <span>View Syllabus</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#DFC076]" />
+                <ChevronRight className="w-3.5 h-3.5 text-white" />
               </a>
             )}
           </div>
@@ -120,3 +120,5 @@ export const MadrasaPublicHighlightStrip: React.FC<MadrasaPublicHighlightStripPr
     </div>
   );
 };
+
+export default MadrasaPublicHighlightStrip;

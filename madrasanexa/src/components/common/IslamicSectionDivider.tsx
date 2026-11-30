@@ -2,44 +2,44 @@ import React from 'react';
 
 interface IslamicSectionDividerProps {
   className?: string;
-  variant?: 'olive' | 'gold' | 'light';
+  variant?: 'olive' | 'gold' | 'light' | 'blue';
 }
 
 /**
  * Islamic 8-Point Star (Rub el Hizb ۞) Section Divider
- * Thin tapering olive-gold gradient lines flanking a central 8-point geometric star and diamond accents.
+ * Thin clean tapering hairline flanking a central 8-point geometric star and diamond accents.
  * 100% responsive down to 360px mobile viewports with zero horizontal overflow.
  */
 export const IslamicSectionDivider: React.FC<IslamicSectionDividerProps> = ({
   className = '',
-  variant = 'olive',
+  variant = 'blue',
 }) => {
   const isLight = variant === 'light';
 
-  // Hairline gradient colors
+  // Hairline gradient colors: clean neutral slate with subtle cobalt/navy accents
   const lineLeft = isLight
     ? 'from-transparent via-white/30 to-white/70'
-    : 'from-transparent via-[#C5A059]/30 to-[#0B3B2C]/50';
+    : 'from-transparent via-slate-200 to-slate-300';
   const lineRight = isLight
     ? 'from-transparent via-white/30 to-white/70'
-    : 'from-transparent via-[#0B3B2C]/50 to-[#C5A059]/30';
+    : 'from-transparent via-slate-300 to-slate-200';
 
-  const starColor = isLight ? 'text-white/85' : 'text-[#C5A059]';
-  const diamondColor = isLight ? 'fill-white/60' : 'fill-[#C5A059]';
-  const centerDotFill = isLight ? '#252525' : '#0B3B2C';
+  const starColor = isLight ? 'text-white/85' : 'text-[#1D63ED]';
+  const diamondColor = isLight ? 'fill-white/60' : 'fill-slate-300';
+  const centerDotFill = isLight ? '#0F172A' : '#1D63ED';
 
   return (
     <div
-      className={`w-full max-w-5xl mx-auto px-4 sm:px-6 my-6 sm:my-10 flex items-center justify-center gap-3 sm:gap-4 overflow-hidden select-none pointer-events-none ${className}`}
+      className={`w-full max-w-5xl mx-auto px-4 sm:px-6 my-6 sm:my-10 flex items-center justify-center gap-3 sm:gap-4 overflow-hidden select-none pointer-events-none scroll-reveal-text ${className}`}
       aria-hidden="true"
     >
-      {/* Left tapering gradient hairline */}
-      <div className={`h-[1px] flex-1 bg-gradient-to-r ${lineLeft} opacity-80`} />
+      {/* Left tapering hairline */}
+      <div className={`h-[1px] flex-1 bg-gradient-to-r ${lineLeft}`} />
 
       {/* Left subtle diamond accent */}
       <svg
         viewBox="0 0 8 8"
-        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 shrink-0 ${diamondColor} opacity-80`}
+        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 shrink-0 ${diamondColor}`}
       >
         <path d="M4 0 L8 4 L4 8 L0 4 Z" />
       </svg>
@@ -48,7 +48,7 @@ export const IslamicSectionDivider: React.FC<IslamicSectionDividerProps> = ({
       <div className={`shrink-0 flex items-center justify-center ${starColor}`}>
         <svg
           viewBox="0 0 24 24"
-          className="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_1px_2px_rgba(37,37,37,0.06)]"
+          className="w-4 h-4 sm:w-5 sm:h-5"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -84,13 +84,13 @@ export const IslamicSectionDivider: React.FC<IslamicSectionDividerProps> = ({
       {/* Right subtle diamond accent */}
       <svg
         viewBox="0 0 8 8"
-        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 shrink-0 ${diamondColor} opacity-80`}
+        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 shrink-0 ${diamondColor}`}
       >
         <path d="M4 0 L8 4 L4 8 L0 4 Z" />
       </svg>
 
-      {/* Right tapering gradient hairline */}
-      <div className={`h-[1px] flex-1 bg-gradient-to-l ${lineRight} opacity-80`} />
+      {/* Right tapering hairline */}
+      <div className={`h-[1px] flex-1 bg-gradient-to-l ${lineRight}`} />
     </div>
   );
 };

@@ -117,10 +117,10 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
     return (
       <div
         key={member.id}
-        className={`overflow-visible ${staggerClass}`}
+        className={`h-full overflow-visible ${staggerClass}`.trim()}
       >
         <div
-          className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col overflow-visible group relative exec-card-drop ${
+          className={`bg-white rounded-[26px] sm:rounded-[28px] border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-500 flex flex-col justify-between h-full overflow-visible group relative exec-card-drop ${
             isRevealed ? 'is-dropped' : ''
           }`}
           style={{
@@ -331,13 +331,11 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           <div
             className={`grid grid-cols-1 ${
               leadershipMembers.length > 1 ? 'md:grid-cols-2' : 'max-w-md mx-auto'
-            } gap-6 sm:gap-8 gap-y-16 sm:gap-y-20 pt-12 sm:pt-16 items-start overflow-visible`}
+            } gap-6 sm:gap-8 gap-y-16 sm:gap-y-20 pt-12 sm:pt-16 items-stretch overflow-visible`}
           >
             {leadershipMembers.map((leader, idx) => {
-              // Gentle staggered elevation for dual leadership
-              const stagger = idx === 0 ? 'md:-translate-y-3' : 'md:translate-y-3';
               const delay = idx === 0 ? 100 : 220;
-              return renderMemberCard(leader, true, stagger, delay);
+              return renderMemberCard(leader, true, '', delay);
             })}
           </div>
         </div>
@@ -358,25 +356,14 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
             </div>
           )}
 
-          {/* Staggered Rhythmic 3-Column Cards Grid with Outside Tag Clearance */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-16 sm:gap-y-20 pt-12 sm:pt-16 items-start overflow-visible">
+          {/* Level Uniform Aligned 3-Column Cards Grid with Outside Tag Clearance */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 gap-y-16 sm:gap-y-20 pt-12 sm:pt-16 items-stretch overflow-visible">
             {visibleCommittee.map((member, idx) => {
-              // Staggered rhythmic floating offsets on tablet and desktop
-              let stagger = '';
-              const col3 = idx % 3;
-              if (col3 === 0) {
-                stagger = 'lg:translate-y-0 sm:odd:-translate-y-1.5';
-              } else if (col3 === 1) {
-                stagger = 'lg:translate-y-7 sm:even:translate-y-2.5';
-              } else {
-                stagger = 'lg:translate-y-3 sm:odd:-translate-y-1.5';
-              }
-
               // Base cascading delay for committee cards
               const baseDelay = leadershipMembers.length > 0 ? 280 + idx * 80 : 100 + idx * 80;
               const delay = showAllCommittee && idx >= 6 ? 0 : baseDelay;
 
-              return renderMemberCard(member, false, stagger, delay);
+              return renderMemberCard(member, false, '', delay);
             })}
           </div>
 

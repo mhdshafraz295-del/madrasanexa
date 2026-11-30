@@ -54,6 +54,12 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   const trackRef = useRef<HTMLDivElement>(null);
   const activeCardRef = useRef<HTMLDivElement>(null);
 
+  // Mobile touch gesture tracking (strict separation between horizontal swipe and tap)
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
+  const isSwipeGestureRef = useRef<boolean>(false);
+  const modalOpenedAtRef = useRef<number>(0);
+
   const loadAlumni = async () => {
     try {
       setLoading(true);
@@ -74,6 +80,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       loadAlumni();
     }
   }, [madrasaCode]);
+
+  // Track modal open time to prevent instant synthetic tap dismissal
+  useEffect(() => {
+    if (detailScholar) {
+      modalOpenedAtRef.current = Date.now();
+    }
+  }, [detailScholar]);
 
   // Modal keyboard listener (Escape to close) and body scroll lock
   useEffect(() => {
@@ -168,6 +181,67 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     if (displayedAlumni.length <= 1) return;
     const nextIdx = (activeScholarIdx + 1) % displayedAlumni.length;
     setActiveScholarId(displayedAlumni[nextIdx].id);
+  };
+
+  // Mobile Touch Swipe Handlers (Strictly > 40px horizontal threshold required for swiping)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
+    isSwipeGestureRef.current = false;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const diffX = Math.abs(e.touches[0].clientX - touchStartXRef.current);
+    const diffY = Math.abs(e.touches[0].clientY - touchStartYRef.current);
+
+    // If horizontal motion exceeds 15px and is greater than vertical motion, mark as swipe
+    if (diffX > 15 && diffX > diffY) {
+      isSwipeGestureRef.current = true;
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const distance = touchStartXRef.current - touchEndX;
+    const minSwipeDistance = 40; // Strictly > 40px required for horizontal swipe
+
+    if (isSwipeGestureRef.current && Math.abs(distance) >= minSwipeDistance) {
+      // Genuine horizontal touch swipe: cycle scholar card cleanly
+      if (distance > 0) {
+        handleNextScholar();
+      } else {
+        handlePrevScholar();
+      }
+    }
+
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+    // Keep isSwipeGestureRef true briefly so immediate click event is not treated as a tap
+    setTimeout(() => {
+      isSwipeGestureRef.current = false;
+    }, 120);
+  };
+
+  const handleMobileCardClick = (e: React.MouseEvent) => {
+    // If the touch action was a genuine swipe gesture, ignore click entirely to prevent unwanted actions
+    if (isSwipeGestureRef.current) {
+      e.preventDefault();
+      return;
+    }
+    // Pure tap/click: open full details cleanly
+    if (activeScholar) {
+      setDetailScholar(activeScholar);
+    }
+  };
+
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    // Only close if clicking directly on the backdrop, not modal inner content
+    if (e.target !== e.currentTarget) return;
+    // Guard against instant synthetic click dismissal (at least 250ms must have passed since opening)
+    if (Date.now() - modalOpenedAtRef.current < 250) return;
+    setDetailScholar(null);
   };
 
   const getInitials = (name: string) =>
@@ -272,7 +346,8 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         /* ========================================================================= */
         /* SINGLE SCHOLAR: CLEAN SPOTLIGHT CARD                                      */
         /* ========================================================================= */
-        <div className="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer group"
+        <div
+          className="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer group opacity-100 visible"
           onClick={() => setDetailScholar(activeScholar)}
         >
           <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
@@ -569,13 +644,16 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           </div>
 
           {/* --------------------------------------------------------------------- */}
-          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + CAROUSEL CONTROLS (< lg)         */}
+          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + TOUCH SWIPE + CONTROLS (< lg)   */}
           {/* --------------------------------------------------------------------- */}
-          <div className="lg:hidden w-full max-w-lg mx-auto px-4">
+          <div className="lg:hidden w-full max-w-lg mx-auto px-4 opacity-100 visible">
             {activeScholar && (
               <div
-                className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer"
-                onClick={() => setDetailScholar(activeScholar)}
+                className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer opacity-100 visible select-text transition-all duration-300"
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+                onClick={handleMobileCardClick}
               >
                 {/* Portrait Frame */}
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-50">
@@ -634,7 +712,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     </p>
                   </div>
 
-                  {/* Bottom Metadata & Trigger */}
+                  {/* Bottom Metadata & Trigger Button */}
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
                     <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                       <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
@@ -656,12 +734,17 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               </div>
             )}
 
+            {/* Mobile Swipe Cue */}
+            <div className="text-[11px] text-slate-400 text-center mt-2.5">
+              <span>Swipe left / right to browse • Tap for full profile</span>
+            </div>
+
             {/* Mobile Carousel Controls */}
-            <div className="flex items-center justify-between pt-4">
+            <div className="flex items-center justify-between pt-3">
               <button
                 type="button"
                 onClick={handlePrevScholar}
-                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50"
+                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50 active:scale-95 transition"
                 aria-label="Previous Scholar"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -678,7 +761,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     className={`w-7 h-7 rounded-full text-xs font-bold transition-all shrink-0 flex items-center justify-center ${
                       s.id === activeScholarId
                         ? 'bg-[#136F4A] text-white ring-2 ring-[#EAB308]'
-                        : 'bg-white text-slate-600 border border-slate-200'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                     }`}
                   >
                     {idx + 1}
@@ -689,7 +772,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
               <button
                 type="button"
                 onClick={handleNextScholar}
-                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50"
+                className="p-2 rounded-xl border border-slate-200 bg-white text-[#136F4A] cursor-pointer shadow-2xs hover:bg-slate-50 active:scale-95 transition"
                 aria-label="Next Scholar"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -700,22 +783,22 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* 3. WORKING FULL DETAILS MODAL VIEW (On Click / Dossier Expansion)          */}
+      {/* 3. WORKING FULL DETAILS MODAL / DRAWER VIEW (On Tap / Dossier Expansion)   */}
       {/* ========================================================================= */}
       {detailScholar && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-y-auto"
-          onClick={() => setDetailScholar(null)}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-y-auto"
+          onClick={handleBackdropClick}
           role="dialog"
           aria-modal="true"
           aria-labelledby="scholar-modal-title"
         >
           <div
-            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-0 sm:my-auto max-h-[90vh] flex flex-col animate-in fade-in slide-in-from-bottom-6 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Emerald Header Banner */}
-            <div className="bg-gradient-to-r from-[#136F4A] to-[#0F5132] p-6 text-white relative">
+            <div className="bg-gradient-to-r from-[#136F4A] to-[#0F5132] p-5 sm:p-6 text-white relative shrink-0">
               {/* Close Button */}
               <button
                 type="button"
@@ -728,7 +811,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
                 {/* Portrait */}
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white border-2 border-white/40 shadow-md shrink-0 relative">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white border-2 border-white/40 shadow-md shrink-0 relative">
                   {detailScholar.photoUrl ? (
                     <>
                       <img
@@ -771,14 +854,14 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     )}
                   </div>
 
-                  <h3 id="scholar-modal-title" className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+                  <h3 id="scholar-modal-title" className="text-xl sm:text-2xl font-serif font-bold text-white tracking-tight truncate">
                     {detailScholar.fullName}
                   </h3>
 
                   {detailScholar.currentRole && (
-                    <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                    <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-1 flex items-center justify-center sm:justify-start gap-1.5 truncate">
                       <Award className="w-4 h-4 text-[#EAB308] shrink-0" />
-                      <span>{detailScholar.currentRole}</span>
+                      <span className="truncate">{detailScholar.currentRole}</span>
                     </p>
                   )}
                 </div>
@@ -786,7 +869,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 space-y-5 overflow-y-auto max-h-[60vh]">
+            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto max-h-[60vh]">
               {/* Bio / Quote Callout */}
               <div className="relative pl-4 border-l-4 border-[#136F4A] bg-emerald-50/60 p-4 rounded-r-2xl">
                 <p className="text-xs sm:text-sm text-slate-800 italic leading-relaxed">
@@ -895,11 +978,11 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setDetailScholar(null)}
-                className="px-5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition shadow-2xs cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition shadow-2xs cursor-pointer active:scale-95"
               >
                 Close Profile
               </button>

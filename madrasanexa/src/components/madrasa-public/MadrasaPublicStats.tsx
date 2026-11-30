@@ -133,39 +133,50 @@ export const MadrasaPublicStats: React.FC<MadrasaPublicStatsProps> = ({ stats, t
         </p>
       </div>
 
-      {/* Centered Stats Cards Grid with Clean White Surfaces */}
-      <div className="flex flex-wrap justify-center gap-6 sm:gap-7 items-stretch">
-        {statItems.map((item, idx) => {
-          const Icon = item.icon;
-          const count = displayValues[item.id] ?? 0;
-          const motionClass = idx === 0 ? 'scroll-reveal-diagonal-left' : idx === 1 ? 'scroll-reveal-tilt' : 'scroll-reveal-diagonal-right';
-          const delayClass = idx === 0 ? 'delay-100' : idx === 1 ? 'delay-150' : 'delay-200';
+      {/* Centered Stats Cards Grid with Clean White Surfaces & Pinned Presentation */}
+      <div className="relative max-w-5xl mx-auto px-2 sm:px-4">
+        <div className="pinned-connector-line hidden lg:block" aria-hidden="true" />
 
-          return (
-            <div
-              key={item.id}
-              className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between text-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1rem)] max-w-sm transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-1 relative overflow-hidden group`}
-            >
-              <div>
-                <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 bg-blue-50 border border-blue-100 text-[#1D63ED] shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="w-7 h-7 text-[#1D63ED]" />
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-7 items-stretch relative z-10">
+          {statItems.map((item, idx) => {
+            const Icon = item.icon;
+            const count = displayValues[item.id] ?? 0;
+            const motionClass = idx === 0
+              ? 'scroll-reveal-pinned-card-left'
+              : idx === 1
+              ? 'scroll-reveal-pinned-card-center'
+              : 'scroll-reveal-pinned-card-right';
+            const delayClass = idx === 0 ? 'delay-100' : idx === 1 ? 'delay-150' : 'delay-200';
+
+            return (
+              <div
+                key={item.id}
+                className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between text-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1rem)] max-w-sm transition-all duration-300 shadow-xs hover:shadow-md relative group`}
+              >
+                {/* Minimalist Pinned Card Clasp Cue */}
+                <div className="pinned-card-cue" aria-hidden="true" />
+
+                <div>
+                  <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-5 bg-blue-50 border border-blue-100 text-[#1D63ED] shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="w-7 h-7 text-[#1D63ED]" />
+                  </div>
+
+                  <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono text-[#1D63ED]">
+                    {count.toLocaleString()}
+                  </div>
+
+                  <div className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-1">
+                    {item.label}
+                  </div>
                 </div>
 
-                <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-2 font-mono text-[#1D63ED]">
-                  {count.toLocaleString()}
-                </div>
-
-                <div className="text-base sm:text-lg font-serif font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-1">
-                  {item.label}
-                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
+                  {item.description}
+                </p>
               </div>
-
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
-                {item.description}
-              </p>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

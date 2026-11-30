@@ -141,9 +141,12 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
             ) : null}
           </div>
 
-          {/* Right Column: Floating Spotlight Card (Showcase Frame Expansion) */}
+          {/* Right Column: Floating Spotlight Card (Showcase Frame Expansion with Pinned Card Cue) */}
           <div className="lg:col-span-5 xl:col-span-4 mt-4 lg:mt-0 max-w-full">
-            <div className="scroll-reveal-frame-expand delay-150 bg-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200 text-left relative overflow-hidden max-w-full">
+            <div className="scroll-reveal-frame-expand delay-150 bg-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200 text-left relative max-w-full group">
+              {/* Minimalist Pinned Card Clasp Cue */}
+              <div className="pinned-card-cue" aria-hidden="true" />
+
               <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-4">
                 <Sparkles className="w-6 h-6 text-[#1D63ED]" />
               </div>

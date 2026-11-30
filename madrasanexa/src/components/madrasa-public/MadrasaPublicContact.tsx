@@ -34,10 +34,13 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 relative">
+        {/* Subtle Horizontal Connector Bar */}
+        <div className="pinned-connector-line hidden md:block" aria-hidden="true" />
 
         {/* Campus Address */}
-        <div className="scroll-reveal-diagonal-left delay-100 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs transition-all duration-300 hover:bg-white hover:border-blue-200 hover:shadow-md hover:-translate-y-1 group">
+        <div className="scroll-reveal-pinned-card-left delay-100 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-blue-200 hover:shadow-md relative group">
+          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <MapPin className="w-5 h-5 text-[#1D63ED]" />
           </div>
@@ -52,7 +55,8 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
         </div>
 
         {/* Official Telephone */}
-        <div className="scroll-reveal-tilt delay-150 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs transition-all duration-300 hover:bg-white hover:border-blue-200 hover:shadow-md hover:-translate-y-1 group">
+        <div className="scroll-reveal-pinned-card-center delay-150 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-blue-200 hover:shadow-md relative group">
+          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <Phone className="w-5 h-5 text-[#1D63ED]" />
           </div>
@@ -75,7 +79,8 @@ export const MadrasaPublicContact: React.FC<MadrasaPublicContactProps> = ({
         </div>
 
         {/* Official Email */}
-        <div className="scroll-reveal-diagonal-right delay-200 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs transition-all duration-300 hover:bg-white hover:border-blue-200 hover:shadow-md hover:-translate-y-1 group">
+        <div className="scroll-reveal-pinned-card-right delay-200 flex items-start space-x-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs transition-all duration-300 hover:border-blue-200 hover:shadow-md relative group">
+          <div className="pinned-card-cue" aria-hidden="true" />
           <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105">
             <Mail className="w-5 h-5 text-[#1D63ED]" />
           </div>

@@ -30,7 +30,10 @@ export const MadrasaPublicHighlightStrip: React.FC<MadrasaPublicHighlightStripPr
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20 scroll-reveal-glide-row">
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 transition-all">
+      <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-6 transition-all relative">
+        {/* Minimalist Pinned Clasp Cue */}
+        <div className="pinned-card-cue" aria-hidden="true" />
+
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 items-center">
 
           {/* 1. Hijri Date */}

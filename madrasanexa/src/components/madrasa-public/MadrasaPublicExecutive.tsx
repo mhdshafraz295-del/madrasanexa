@@ -147,14 +147,16 @@ export const MadrasaPublicExecutive: React.FC<MadrasaPublicExecutiveProps> = ({
           >
             {leadershipMembers.map((leader, lIdx) => {
               const isOdd = lIdx % 2 === 0;
-              const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
+              const motionClass = isOdd ? 'scroll-reveal-pinned-card-left' : 'scroll-reveal-pinned-card-right';
               const delayClass = lIdx === 0 ? 'delay-100' : 'delay-200';
 
               return (
                 <div
                   key={leader.id}
-                  className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col sm:flex-row relative hover:-translate-y-1.5 group`}
+                  className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row relative group`}
                 >
+                  {/* Minimalist Pinned Clasp Cue */}
+                  <div className="pinned-card-cue" aria-hidden="true" />
                   {/* Left Content Pane */}
                   <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4 relative z-10">
                     {/* Badges: Clean Royal Blue Leadership Pill + Term Period */}

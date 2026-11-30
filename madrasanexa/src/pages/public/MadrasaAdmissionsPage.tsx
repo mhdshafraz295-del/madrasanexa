@@ -419,12 +419,24 @@ export const MadrasaAdmissionsPage: React.FC = () => {
 
           {activeAdmissionPeriods.length > 0 ? (
             <div className="flex flex-col items-center justify-center gap-6">
-              {activeAdmissionPeriods.map((period, index) => (
-                <div
-                  key={period.id}
-                  className={`scroll-reveal-card delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-blue-200 transition-all flex flex-col justify-between`}
-                >
-                  <div>
+              {activeAdmissionPeriods.map((period, index) => {
+                const isSingle = activeAdmissionPeriods.length === 1;
+                const isOdd = index % 2 === 0;
+                const motionClass = isSingle
+                  ? 'scroll-reveal-pinned-card-center'
+                  : isOdd
+                  ? 'scroll-reveal-pinned-card-left'
+                  : 'scroll-reveal-pinned-card-right';
+
+                return (
+                  <div
+                    key={period.id}
+                    className={`${motionClass} delay-${Math.min(index * 100 + 100, 400)} w-full max-w-[460px] bg-white rounded-2xl p-7 border border-slate-200 hover:border-blue-200 transition-all flex flex-col justify-between relative group shadow-xs hover:shadow-md`}
+                  >
+                    {/* Minimalist Pinned Card Clasp Cue */}
+                    <div className="pinned-card-cue" aria-hidden="true" />
+
+                    <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                       <span className="text-xs font-mono font-bold px-2.5 py-1 bg-slate-100 text-[#0F172A] rounded-md border border-slate-200">
                         {period.code}
@@ -478,7 +490,8 @@ export const MadrasaAdmissionsPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+              );
+            })}
             </div>
           ) : (
             <div className="scroll-reveal-card w-full max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-8 text-center">

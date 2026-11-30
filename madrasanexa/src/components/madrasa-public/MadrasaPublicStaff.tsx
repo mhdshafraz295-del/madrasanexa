@@ -47,16 +47,18 @@ export const MadrasaPublicStaff: React.FC<MadrasaPublicStaffProps> = ({ staff, t
             .map((w) => w[0]?.toUpperCase())
             .join('');
           const isOdd = mIdx % 2 === 0;
-          const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
+          const motionClass = isOdd ? 'scroll-reveal-pinned-card-left' : 'scroll-reveal-pinned-card-right';
           const delayClass = mIdx === 0 ? 'delay-100' : mIdx === 1 ? 'delay-150' : 'delay-200';
 
           return (
             <div
               key={member.id}
-              className={`${motionClass} ${delayClass} group relative bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-300 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.2rem)] max-w-sm flex flex-col shadow-xs hover:shadow-md hover:-translate-y-1 ${
-                isExpanded ? 'shadow-md -translate-y-1 ring-2 ring-[#1D63ED]/20 border-[#1D63ED]' : ''
+              className={`${motionClass} ${delayClass} group relative bg-white rounded-2xl border border-slate-200 transition-all duration-300 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.2rem)] max-w-sm flex flex-col shadow-xs hover:shadow-md ${
+                isExpanded ? 'shadow-md -translate-y-1.5 ring-2 ring-[#1D63ED]/20 border-[#1D63ED] pinned-card-active' : ''
               }`}
             >
+              {/* Minimalist Pinned Clasp Cue */}
+              <div className="pinned-card-cue" aria-hidden="true" />
               {/* 1. Optional Individual Photograph Container */}
               {member.photoUrl ? (
                 <div className="staff-photo-container relative w-full aspect-[4/3] bg-slate-50 overflow-hidden border-b border-slate-100">

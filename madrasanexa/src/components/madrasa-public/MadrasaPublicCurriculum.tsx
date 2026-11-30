@@ -156,91 +156,105 @@ export const MadrasaPublicCurriculum: React.FC<MadrasaPublicCurriculumProps> = (
             </div>
           )}
 
-          {/* Programme Selector Cards */}
-          <div
-            className={`w-full ${
-              filteredProgrammes.length === 1
-                ? 'max-w-xl mx-auto'
-                : filteredProgrammes.length === 2
-                ? 'max-w-3xl mx-auto flex flex-col sm:flex-row gap-4'
-                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5'
-            }`}
-          >
-            {filteredProgrammes.map((prog, pIdx) => {
-              const isSelected = activeProgramme?.id === prog.id;
-              const totalSubjects = prog.levels.reduce((acc, l) => acc + l.subjects.length, 0);
-              const isOdd = pIdx % 2 === 0;
-              const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
-              const delayClass = pIdx === 0 ? 'delay-100' : pIdx === 1 ? 'delay-150' : 'delay-200';
+          {/* Programme Selector Cards (Pinned / Angled Layout with Connector Cues) */}
+          <div className="relative">
+            {filteredProgrammes.length > 1 && (
+              <div className="pinned-connector-line hidden lg:block" aria-hidden="true" />
+            )}
 
-              return (
-                <div
-                  key={prog.id}
-                  onClick={() => {
-                    setSelectedProgId(prog.id);
-                    setSelectedLevelId(prog.levels[0]?.id || null);
-                  }}
-                  className={`${motionClass} ${delayClass} relative rounded-2xl cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between overflow-hidden border ${
-                    isSelected
-                      ? 'bg-white -translate-y-1 shadow-md border-[#1D63ED] ring-2 ring-[#1D63ED]/20'
-                      : 'bg-white hover:-translate-y-1 shadow-xs hover:shadow-md border-slate-200'
-                  }`}
-                >
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      {/* Top Row: Code & Duration Badge */}
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        {prog.code ? (
-                          <span
-                            className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
-                              isSelected
-                                ? 'bg-blue-50 text-[#1D63ED] border-blue-200'
-                                : 'bg-slate-50 text-slate-600 border-slate-200'
-                            }`}
-                          >
-                            {prog.code}
+            <div
+              className={`w-full relative z-10 ${
+                filteredProgrammes.length === 1
+                  ? 'max-w-xl mx-auto'
+                  : filteredProgrammes.length === 2
+                  ? 'max-w-3xl mx-auto flex flex-col sm:flex-row gap-4'
+                  : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6'
+              }`}
+            >
+              {filteredProgrammes.map((prog, pIdx) => {
+                const isSelected = activeProgramme?.id === prog.id;
+                const totalSubjects = prog.levels.reduce((acc, l) => acc + l.subjects.length, 0);
+                const isSingle = filteredProgrammes.length === 1;
+                const isOdd = pIdx % 2 === 0;
+                const motionClass = isSingle
+                  ? 'scroll-reveal-pinned-card-center'
+                  : isOdd
+                  ? 'scroll-reveal-pinned-card-left'
+                  : 'scroll-reveal-pinned-card-right';
+                const delayClass = pIdx === 0 ? 'delay-100' : pIdx === 1 ? 'delay-150' : 'delay-200';
+
+                return (
+                  <div
+                    key={prog.id}
+                    onClick={() => {
+                      setSelectedProgId(prog.id);
+                      setSelectedLevelId(prog.levels[0]?.id || null);
+                    }}
+                    className={`${motionClass} ${delayClass} group relative rounded-2xl cursor-pointer transition-all duration-300 ease-out flex flex-col justify-between border ${
+                      isSelected
+                        ? 'bg-white -translate-y-1.5 shadow-md border-[#1D63ED] ring-2 ring-[#1D63ED]/20 pinned-card-active'
+                        : 'bg-white hover:-translate-y-1.5 shadow-xs hover:shadow-md border-slate-200'
+                    }`}
+                  >
+                    {/* Minimalist Pinned Card Clasp Cue */}
+                    <div className="pinned-card-cue" aria-hidden="true" />
+
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        {/* Top Row: Code & Duration Badge */}
+                        <div className="flex items-center justify-between gap-2 mb-2.5">
+                          {prog.code ? (
+                            <span
+                              className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                                isSelected
+                                  ? 'bg-blue-50 text-[#1D63ED] border-blue-200'
+                                  : 'bg-slate-50 text-slate-600 border-slate-200'
+                              }`}
+                            >
+                              {prog.code}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D63ED]">
+                              Academic Programme
+                            </span>
+                          )}
+
+                          {/* Clean Duration Pill Badge */}
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-[#1D63ED] border border-blue-100">
+                            <Clock className="w-3 h-3 text-[#1D63ED]" />
+                            <span>{prog.durationYears || 'Flexible'}</span>
                           </span>
-                        ) : (
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D63ED]">
-                            Academic Programme
-                          </span>
+                        </div>
+
+                        {/* Programme Name */}
+                        <h3 className="text-base sm:text-lg font-serif font-bold text-[#0F172A] leading-snug">
+                          {prog.name}
+                        </h3>
+
+                        {/* Programme Description */}
+                        {prog.description && (
+                          <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                            {prog.description}
+                          </p>
                         )}
-
-                        {/* Clean Duration Pill Badge */}
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-[#1D63ED] border border-blue-100">
-                          <Clock className="w-3 h-3 text-[#1D63ED]" />
-                          <span>{prog.durationYears || 'Flexible'}</span>
-                        </span>
                       </div>
 
-                      {/* Programme Name */}
-                      <h3 className="text-base sm:text-lg font-serif font-bold text-[#0F172A] leading-snug">
-                        {prog.name}
-                      </h3>
-
-                      {/* Programme Description */}
-                      {prog.description && (
-                        <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
-                          {prog.description}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Academic Stat Pills */}
-                    <div className="mt-4 pt-3 flex items-center justify-between text-xs font-semibold text-slate-600 border-t border-slate-100">
-                      <span className="flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-[#1D63ED]" />
-                        <span>{prog.levels.length} Levels</span>
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-[#1D63ED]" />
-                        <span>{totalSubjects} Subjects</span>
-                      </span>
+                      {/* Academic Stat Pills */}
+                      <div className="mt-4 pt-3 flex items-center justify-between text-xs font-semibold text-slate-600 border-t border-slate-100">
+                        <span className="flex items-center gap-1.5">
+                          <Layers className="w-3.5 h-3.5 text-[#1D63ED]" />
+                          <span>{prog.levels.length} Levels</span>
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <BookOpen className="w-3.5 h-3.5 text-[#1D63ED]" />
+                          <span>{totalSubjects} Subjects</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {/* Active Programme Explorer Workspace */}
@@ -362,8 +376,11 @@ export const MadrasaPublicCurriculum: React.FC<MadrasaPublicCurriculumProps> = (
                       {activeLevel.subjects.map((sub, subIdx) => (
                         <div
                           key={sub.id}
-                          className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-blue-200"
+                          className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-blue-200 relative group"
                         >
+                          {/* Minimalist Pinned Card Clasp Cue */}
+                          <div className="pinned-card-cue" aria-hidden="true" />
+
                           <div>
                             {/* Card Top: Numbered Milestone Emblem, Subject Name with dir="auto", and Compulsory Badge */}
                             <div className="flex items-start justify-between gap-3">

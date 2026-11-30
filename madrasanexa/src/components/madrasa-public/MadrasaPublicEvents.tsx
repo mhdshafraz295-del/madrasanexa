@@ -162,7 +162,7 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
           const albumImages = getEventAlbumImages(event);
           const photoCount = albumImages.length > 0 ? albumImages.length : (event.posterUrl ? 1 : 0);
           const isOdd = evIdx % 2 === 0;
-          const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
+          const motionClass = isOdd ? 'scroll-reveal-pinned-card-left' : 'scroll-reveal-pinned-card-right';
           const delayClass = evIdx === 0 ? 'delay-100' : evIdx === 1 ? 'delay-150' : 'delay-200';
 
           // Find primary cover image
@@ -182,8 +182,11 @@ export const MadrasaPublicEvents: React.FC<MadrasaPublicEventsProps> = ({
           return (
             <div
               key={event.id}
-              className={`${motionClass} ${delayClass} w-full bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden group relative border border-slate-200`}
+              className={`${motionClass} ${delayClass} w-full bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative border border-slate-200`}
             >
+              {/* Minimalist Pinned Event Clasp Cue */}
+              <div className="pinned-card-cue" aria-hidden="true" />
+
               <div>
                 {/* Full Image at Top with Badge & Date Over Image */}
                 {albumImages.length > 0 ? (

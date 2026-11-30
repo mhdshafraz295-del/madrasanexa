@@ -41,16 +41,19 @@ export const MadrasaPublicNotices: React.FC<MadrasaPublicNoticesProps> = ({
         {notices.map((notice, nIdx) => {
           const isUrgent = notice.priority === 'URGENT';
           const isOdd = nIdx % 2 === 0;
-          const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
+          const motionClass = isOdd ? 'scroll-reveal-pinned-card-left' : 'scroll-reveal-pinned-card-right';
           const delayClass = nIdx === 0 ? 'delay-100' : nIdx === 1 ? 'delay-150' : 'delay-200';
 
           return (
             <div
               key={notice.id}
-              className={`${motionClass} ${delayClass} bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group relative border border-slate-200 ${
+              className={`${motionClass} ${delayClass} bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative border border-slate-200 ${
                 isUrgent ? 'bg-amber-50/20 ring-1 ring-amber-400/40' : ''
               }`}
             >
+              {/* Minimalist Pinned Bulletin Clasp Cue */}
+              <div className="pinned-card-cue" aria-hidden="true" />
+
               <div>
                 {/* Full-width Image Poster at Top with Badge & Date Over the Image */}
                 {notice.posterUrl ? (

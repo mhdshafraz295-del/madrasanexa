@@ -836,6 +836,115 @@ html.dark body {
   transform: translateY(0);
 }
 
+/* Pinned / Angled Card Cues & Connector Lines */
+.pinned-card-cue {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #E2E8F0;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  z-index: 10;
+  pointer-events: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.group:hover .pinned-card-cue,
+.pinned-card-active .pinned-card-cue {
+  background-color: #1D63ED;
+  border-color: #1D63ED;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.pinned-card-dot {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  z-index: 10;
+  pointer-events: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.group:hover .pinned-card-dot {
+  border-color: #1D63ED;
+  transform: translateX(-50%) scale(1.15);
+}
+
+.pinned-connector-line {
+  position: absolute;
+  top: 24px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #E2E8F0 15%, #93C5FD 50%, #E2E8F0 85%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Pinned / Angled Card Scroll Reveal Motion (Left subtle angle) */
+.scroll-reveal-pinned-card-left {
+  opacity: 0;
+  transform: translate3d(-20px, 24px, 0) rotate(-2deg);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: opacity, transform;
+  transform-origin: top center;
+}
+
+.scroll-reveal-pinned-card-left.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(-1deg);
+}
+
+.scroll-reveal-pinned-card-left:hover {
+  transform: translate3d(0, -6px, 0) rotate(0deg) !important;
+}
+
+/* Pinned / Angled Card Scroll Reveal Motion (Right subtle angle) */
+.scroll-reveal-pinned-card-right {
+  opacity: 0;
+  transform: translate3d(20px, 24px, 0) rotate(2deg);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: opacity, transform;
+  transform-origin: top center;
+}
+
+.scroll-reveal-pinned-card-right.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(1deg);
+}
+
+.scroll-reveal-pinned-card-right:hover {
+  transform: translate3d(0, -6px, 0) rotate(0deg) !important;
+}
+
+/* Pinned / Angled Card Scroll Reveal Motion (Center / Neutral) */
+.scroll-reveal-pinned-card-center {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) rotate(0deg);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: opacity, transform;
+  transform-origin: top center;
+}
+
+.scroll-reveal-pinned-card-center.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.scroll-reveal-pinned-card-center:hover {
+  transform: translate3d(0, -6px, 0) rotate(0deg) !important;
+}
+
 /* Horizontal card strip glide */
 .scroll-reveal-glide-row {
   opacity: 0;
@@ -865,7 +974,10 @@ html.dark body {
   .scroll-reveal-frame-expand,
   .scroll-reveal-tilt,
   .scroll-reveal-card,
-  .scroll-reveal-glide-row {
+  .scroll-reveal-glide-row,
+  .scroll-reveal-pinned-card-left,
+  .scroll-reveal-pinned-card-right,
+  .scroll-reveal-pinned-card-center {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -881,7 +993,10 @@ html.dark body {
   .scroll-reveal-frame-expand,
   .scroll-reveal-tilt,
   .scroll-reveal-card,
-  .scroll-reveal-glide-row {
+  .scroll-reveal-glide-row,
+  .scroll-reveal-pinned-card-left,
+  .scroll-reveal-pinned-card-right,
+  .scroll-reveal-pinned-card-center {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -55,81 +55,95 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
         </p>
       </div>
 
-      {/* Responsive Cards Grid (Real Published Programs Only) with Sideward / Diagonal Card Motion */}
-      <div
-        className={`grid gap-6 sm:gap-7 items-stretch ${
-          publishedProgrammes.length === 1
-            ? 'grid-cols-1 max-w-md mx-auto'
-            : publishedProgrammes.length === 2
-            ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
-            : publishedProgrammes.length === 3
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto'
-            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-        }`}
-      >
-        {publishedProgrammes.map((prog, idx) => {
-          const Icon = ICONS[idx % ICONS.length];
-          const levelCount = prog.levels?.length || 0;
-          const isOdd = idx % 2 === 0;
-          const motionClass = isOdd ? 'scroll-reveal-diagonal-left' : 'scroll-reveal-diagonal-right';
-          const delayClass = idx === 0 ? 'delay-100' : idx === 1 ? 'delay-150' : idx === 2 ? 'delay-200' : 'delay-250';
+      {/* Responsive Cards Grid (Real Published Programs Only) with Pinned / Angled Card Presentation & Connector Cues */}
+      <div className="relative max-w-7xl mx-auto px-2 sm:px-4">
+        {publishedProgrammes.length > 1 && (
+          <div className="pinned-connector-line hidden lg:block" aria-hidden="true" />
+        )}
 
-          return (
-            <div
-              key={prog.id}
-              className={`${motionClass} ${delayClass} bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1.5 flex flex-col group p-6 sm:p-7 justify-between relative`}
-            >
-              <div>
-                {/* Emblem Icon Badge */}
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="w-6 h-6 text-[#1D63ED]" />
-                </div>
+        <div
+          className={`grid gap-6 sm:gap-7 items-stretch relative z-10 ${
+            publishedProgrammes.length === 1
+              ? 'grid-cols-1 max-w-md mx-auto'
+              : publishedProgrammes.length === 2
+              ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
+              : publishedProgrammes.length === 3
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+          }`}
+        >
+          {publishedProgrammes.map((prog, idx) => {
+            const Icon = ICONS[idx % ICONS.length];
+            const levelCount = prog.levels?.length || 0;
+            const isSingle = publishedProgrammes.length === 1;
+            const isOdd = idx % 2 === 0;
+            const motionClass = isSingle
+              ? 'scroll-reveal-pinned-card-center'
+              : isOdd
+              ? 'scroll-reveal-pinned-card-left'
+              : 'scroll-reveal-pinned-card-right';
+            const delayClass = idx === 0 ? 'delay-100' : idx === 1 ? 'delay-150' : idx === 2 ? 'delay-200' : 'delay-250';
 
-                {/* Subtitle / Code */}
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1D63ED] block mb-1.5">
-                  {prog.code ? `Code: ${prog.code}` : 'Published Program'}
-                </span>
-
-                {/* Program Title */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-2.5 leading-snug">
-                  {prog.name}
-                </h3>
-
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5 line-clamp-3">
-                  {prog.description ||
-                    (levelCount > 0
-                      ? `Structured multi-stage pathway encompassing ${levelCount} formal academic level${levelCount > 1 ? 's' : ''}.`
-                      : 'Authentic syllabus focusing on core academic mastery, spiritual refinement, and scholarly excellence.')}
-                </p>
-
-                {/* Metadata Pills */}
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                  {levelCount > 0 && (
-                    <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                      {levelCount} {levelCount === 1 ? 'Level' : 'Levels'}
-                    </span>
-                  )}
-                  {prog.durationYears ? (
-                    <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                      {prog.durationYears} {prog.durationYears === 1 ? 'Year' : 'Years'}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* Bottom Navigation Link */}
-              <a
-                href="#curriculum"
-                onClick={(e) => handleNavClick(e, '#curriculum')}
-                className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1D63ED] hover:text-blue-700 transition-colors pt-4 border-t border-slate-100 w-full"
+            return (
+              <div
+                key={prog.id}
+                className={`${motionClass} ${delayClass} bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col group p-6 sm:p-7 justify-between relative`}
               >
-                <span>Explore Syllabus</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-          );
-        })}
+                {/* Minimalist Pinned Card Clasp Cue */}
+                <div className="pinned-card-cue" aria-hidden="true" />
+
+                <div>
+                  {/* Emblem Icon Badge */}
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D63ED] mb-5 transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="w-6 h-6 text-[#1D63ED]" />
+                  </div>
+
+                  {/* Subtitle / Code */}
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1D63ED] block mb-1.5">
+                    {prog.code ? `Code: ${prog.code}` : 'Published Program'}
+                  </span>
+
+                  {/* Program Title */}
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#1D63ED] transition-colors mb-2.5 leading-snug">
+                    {prog.name}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5 line-clamp-3">
+                    {prog.description ||
+                      (levelCount > 0
+                        ? `Structured multi-stage pathway encompassing ${levelCount} formal academic level${levelCount > 1 ? 's' : ''}.`
+                        : 'Authentic syllabus focusing on core academic mastery, spiritual refinement, and scholarly excellence.')}
+                  </p>
+
+                  {/* Metadata Pills */}
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    {levelCount > 0 && (
+                      <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                        {levelCount} {levelCount === 1 ? 'Level' : 'Levels'}
+                      </span>
+                    )}
+                    {prog.durationYears ? (
+                      <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                        {prog.durationYears} {prog.durationYears === 1 ? 'Year' : 'Years'}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Bottom Navigation Link */}
+                <a
+                  href="#curriculum"
+                  onClick={(e) => handleNavClick(e, '#curriculum')}
+                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1D63ED] hover:text-blue-700 transition-colors pt-4 border-t border-slate-100 w-full"
+                >
+                  <span>Explore Syllabus</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -65,7 +65,7 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
 
       {/* Deep Forest Green & Crisp Dark Navy Scrim Overlay: high contrast and clean typography */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/92 via-[#0F5132]/85 to-[#0F172A]/65 sm:bg-gradient-to-r sm:from-[#0F172A]/95 sm:via-[#0F5132]/85 sm:via-55% sm:to-[#0F172A]/50 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/70 via-[#0F5132]/40 to-[#0F172A]/50 sm:bg-gradient-to-r sm:from-[#0F172A]/78 sm:via-[#0F5132]/35 sm:via-50% sm:to-[#0F172A]/15 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -141,12 +141,9 @@ export const MadrasaPublicHero: React.FC<MadrasaPublicHeroProps> = ({
             ) : null}
           </div>
 
-          {/* Right Column: Floating Spotlight Card (Showcase Frame Expansion with Pinned Card Cue) */}
+          {/* Right Column: Floating Spotlight Card (Showcase Frame Expansion) */}
           <div className="lg:col-span-5 xl:col-span-4 mt-4 lg:mt-0 max-w-full">
             <div className="scroll-reveal-frame-expand delay-150 bg-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200 text-left relative max-w-full group">
-              {/* Minimalist Pinned Card Clasp Cue */}
-              <div className="pinned-card-cue" aria-hidden="true" />
-
               <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-4">
                 <Sparkles className="w-6 h-6 text-[#EAB308]" />
               </div>

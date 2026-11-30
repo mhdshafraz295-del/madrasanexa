@@ -15,16 +15,10 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
   return (
     <section id="mission" className="scroll-mt-28 py-6">
       <div className="max-w-5xl mx-auto relative px-2 sm:px-4">
-        {/* Subtle Horizontal Connector Bar */}
-        <div className="pinned-connector-line hidden md:block" aria-hidden="true" />
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 items-stretch relative z-10">
 
-          {/* Mission Card (Pinned / Angled Left) */}
-          <div className="scroll-reveal-pinned-card-left delay-100 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col h-full relative">
-            {/* Minimalist Pinned Card Clasp Cue */}
-            <div className="pinned-card-cue" aria-hidden="true" />
-
+          {/* Mission Card (Deep Forest Green Accent) */}
+          <div className="scroll-reveal-pinned-card-left delay-100 bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#136F4A] p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col h-full relative">
             <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
               <Target className="w-6 h-6 text-[#136F4A]" />
             </div>
@@ -43,16 +37,13 @@ export const MadrasaPublicMissionVision: React.FC<MadrasaPublicMissionVisionProp
             </p>
           </div>
 
-          {/* Vision Card (Pinned / Angled Right) */}
-          <div className="scroll-reveal-pinned-card-right delay-200 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col h-full relative">
-            {/* Minimalist Pinned Card Clasp Cue */}
-            <div className="pinned-card-cue" aria-hidden="true" />
-
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-              <Compass className="w-6 h-6 text-[#EAB308]" />
+          {/* Vision Card (Warm Golden-Amber Accent) */}
+          <div className="scroll-reveal-pinned-card-right delay-200 bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#EAB308] p-7 sm:p-9 shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col h-full relative">
+            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#B45309] mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+              <Compass className="w-6 h-6 text-[#B45309]" />
             </div>
 
-            <span className="text-[11px] font-bold text-[#136F4A] uppercase tracking-wider mb-1 block">
+            <span className="text-[11px] font-bold text-[#B45309] uppercase tracking-wider mb-1 block">
               Future Horizon
             </span>
 

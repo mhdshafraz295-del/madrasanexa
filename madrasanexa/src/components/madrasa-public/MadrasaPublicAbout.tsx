@@ -87,11 +87,15 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7 w-full">
 
             {/* 1. Academic & Moral Framework */}
-            <div className="scroll-reveal-pinned-card-left delay-100 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
-              <div className="pinned-card-cue" aria-hidden="true" />
+            <div className="scroll-reveal-pinned-card-left delay-100 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 border-t-4 border-t-[#136F4A] shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-3">
-                  <BookOpen className="w-5 h-5 text-[#136F4A]" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A]">
+                    <BookOpen className="w-5 h-5 text-[#136F4A]" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#136F4A] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-100">
+                    Academics
+                  </span>
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Academic Framework
@@ -103,11 +107,15 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 2. Guiding Purpose / Mission */}
-            <div className="scroll-reveal-pinned-card-right delay-150 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
-              <div className="pinned-card-cue" aria-hidden="true" />
+            <div className="scroll-reveal-pinned-card-right delay-150 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 border-t-4 border-t-[#EAB308] shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-3">
-                  <Compass className="w-5 h-5 text-[#EAB308]" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#B45309]">
+                    <Compass className="w-5 h-5 text-[#B45309]" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B45309] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/60">
+                    Purpose
+                  </span>
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Mission
@@ -119,11 +127,15 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 3. Future Horizon / Vision */}
-            <div className="scroll-reveal-pinned-card-left delay-200 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
-              <div className="pinned-card-cue" aria-hidden="true" />
+            <div className="scroll-reveal-pinned-card-left delay-200 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 border-t-4 border-t-[#136F4A] shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A] mb-3">
-                  <Award className="w-5 h-5 text-[#136F4A]" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#136F4A]">
+                    <Award className="w-5 h-5 text-[#136F4A]" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#136F4A] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-100">
+                    Horizon
+                  </span>
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Our Vision
@@ -135,11 +147,15 @@ export const MadrasaPublicAbout: React.FC<MadrasaPublicAboutProps> = ({
             </div>
 
             {/* 4. Institutional Discipline & Adab */}
-            <div className="scroll-reveal-pinned-card-right delay-250 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
-              <div className="pinned-card-cue" aria-hidden="true" />
+            <div className="scroll-reveal-pinned-card-right delay-250 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 border-t-4 border-t-[#B45309] shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative group">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#EAB308] mb-3">
-                  <ShieldCheck className="w-5 h-5 text-[#EAB308]" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#B45309]">
+                    <ShieldCheck className="w-5 h-5 text-[#B45309]" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B45309] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/60">
+                    Conduct
+                  </span>
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-[#0F172A] mb-1.5">
                   Character & Conduct

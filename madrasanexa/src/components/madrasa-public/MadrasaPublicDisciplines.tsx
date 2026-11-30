@@ -42,6 +42,9 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
+  // Hover state tracking for subtle lift & tilt responsiveness
+  const [hoveredDiff, setHoveredDiff] = useState<number | null>(null);
+
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -180,7 +183,6 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                   key={prog.id}
                   className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col p-6 sm:p-8 justify-between relative"
                 >
-                  <div className="pinned-card-cue" aria-hidden="true" />
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#136F4A] px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-100">
@@ -236,7 +238,7 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
           </div>
         ) : (
           /* Multi-Card Stacked Deck Carousel with Offset Peeking Cards */
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-2xl mx-auto sm:pr-8">
             {/* Visual Header Strip with Program Title and Cycle Pill */}
             <div className="flex items-center justify-between mb-4 px-2">
               <div className="flex items-center space-x-2">
@@ -261,7 +263,7 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
             >
               {/* Invisible structural spacer card sizing the container to the largest content item */}
               <div
-                className="invisible pointer-events-none select-none p-6 sm:p-8 rounded-3xl border border-transparent flex flex-col justify-between"
+                className="invisible pointer-events-none select-none w-[calc(100%-60px)] sm:w-[calc(100%-120px)] p-6 sm:p-8 rounded-3xl border border-transparent flex flex-col justify-between"
                 aria-hidden="true"
               >
                 <div>
@@ -299,9 +301,10 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                 const diff = (idx - activeIndex + totalPrograms) % totalPrograms;
                 const isFront = diff === 0;
                 const isGlidingCurrent = isFront && glidingState?.isGliding;
+                const isHovered = hoveredDiff === diff;
 
-                // Calculate visual transform and stacking order
-                let transform = 'translate3d(0, 0, 0) scale(1)';
+                // Calculate visual transform and stacking order with authentic physical angle/tilt & peek
+                let transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
                 let opacity = 1;
                 let zIndex = 30;
                 let pointerEvents: 'auto' | 'none' = 'auto';
@@ -322,9 +325,9 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                 } else if (isGlidingCurrent) {
                   // Active card currently gliding out
                   if (glidingState.direction === 'next') {
-                    transform = 'translate3d(-112%, 12px, 0) rotate(-6deg)';
+                    transform = 'translate3d(-115%, 16px, 0) rotate(-7deg) scale(0.95)';
                   } else {
-                    transform = 'translate3d(112%, 12px, 0) rotate(6deg)';
+                    transform = 'translate3d(115%, 16px, 0) rotate(7deg) scale(0.95)';
                   }
                   opacity = 0;
                   zIndex = 35;
@@ -334,74 +337,86 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                   if (glidingState.direction === 'next') {
                     if (diff === 1) {
                       // Second card scaling up to front
-                      transform = 'translate3d(0, 0, 0) scale(1)';
+                      transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
                       opacity = 1;
                       zIndex = 30;
                       pointerEvents = 'auto';
                     } else if (diff === 2) {
                       // Third card advancing to second peek
                       transform = isMobile
-                        ? 'translate3d(18px, -8px, 0) scale(0.96)'
-                        : 'translate3d(36px, -10px, 0) scale(0.96)';
-                      opacity = 0.85;
+                        ? 'translate3d(24px, -6px, 0) rotate(3deg) scale(0.96)'
+                        : 'translate3d(58px, -10px, 0) rotate(4.5deg) scale(0.96)';
+                      opacity = 0.9;
                       zIndex = 20;
                       pointerEvents = 'auto';
                     } else {
                       transform = isMobile
-                        ? 'translate3d(32px, -16px, 0) scale(0.92)'
-                        : 'translate3d(70px, -20px, 0) scale(0.92)';
-                      opacity = diff === 3 ? 0.55 : 0;
+                        ? 'translate3d(46px, -12px, 0) rotate(5.8deg) scale(0.92)'
+                        : 'translate3d(112px, -20px, 0) rotate(8.5deg) scale(0.92)';
+                      opacity = diff === 3 ? 0.6 : 0;
                       zIndex = diff === 3 ? 10 : 0;
                       pointerEvents = 'none';
                     }
                   } else {
                     // Gliding prev
                     if (diff === totalPrograms - 1) {
-                      transform = 'translate3d(0, 0, 0) scale(1)';
+                      transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
                       opacity = 1;
                       zIndex = 30;
                       pointerEvents = 'auto';
                     } else if (diff === 0) {
                       transform = isMobile
-                        ? 'translate3d(18px, -8px, 0) scale(0.96)'
-                        : 'translate3d(36px, -10px, 0) scale(0.96)';
-                      opacity = 0.85;
+                        ? 'translate3d(24px, -6px, 0) rotate(3deg) scale(0.96)'
+                        : 'translate3d(58px, -10px, 0) rotate(4.5deg) scale(0.96)';
+                      opacity = 0.9;
                       zIndex = 20;
                       pointerEvents = 'auto';
                     } else {
                       transform = isMobile
-                        ? 'translate3d(32px, -16px, 0) scale(0.92)'
-                        : 'translate3d(70px, -20px, 0) scale(0.92)';
-                      opacity = diff === 1 ? 0.55 : 0;
+                        ? 'translate3d(46px, -12px, 0) rotate(5.8deg) scale(0.92)'
+                        : 'translate3d(112px, -20px, 0) rotate(8.5deg) scale(0.92)';
+                      opacity = diff === 1 ? 0.6 : 0;
                       zIndex = diff === 1 ? 10 : 0;
                       pointerEvents = 'none';
                     }
                   }
                 } else {
-                  // Standard stacked deck resting state
+                  // Standard stacked deck resting & hover states
                   if (diff === 0) {
-                    transform = 'translate3d(0, 0, 0) scale(1)';
+                    transform = isHovered
+                      ? 'translate3d(0, -6px, 0) rotate(0deg) scale(1.008)'
+                      : 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
                     opacity = 1;
                     zIndex = 30;
                     pointerEvents = 'auto';
                   } else if (diff === 1) {
+                    // Peek Card 1: Clear right-side offset and noticeable tilt angle
                     transform = isMobile
-                      ? 'translate3d(18px, -8px, 0) scale(0.96)'
-                      : 'translate3d(36px, -10px, 0) scale(0.96)';
-                    opacity = 0.85;
+                      ? isHovered
+                        ? 'translate3d(30px, -10px, 0) rotate(4deg) scale(0.97)'
+                        : 'translate3d(24px, -6px, 0) rotate(3deg) scale(0.96)'
+                      : isHovered
+                        ? 'translate3d(68px, -16px, 0) rotate(5.5deg) scale(0.97)'
+                        : 'translate3d(58px, -10px, 0) rotate(4.5deg) scale(0.96)';
+                    opacity = 0.92;
                     zIndex = 20;
                     pointerEvents = 'auto';
                   } else if (diff === 2) {
+                    // Peek Card 2: Stronger right-side offset and prominent tilt angle
                     transform = isMobile
-                      ? 'translate3d(32px, -16px, 0) scale(0.92)'
-                      : 'translate3d(70px, -20px, 0) scale(0.92)';
-                    opacity = 0.55;
+                      ? isHovered
+                        ? 'translate3d(52px, -16px, 0) rotate(6.8deg) scale(0.93)'
+                        : 'translate3d(46px, -12px, 0) rotate(5.8deg) scale(0.92)'
+                      : isHovered
+                        ? 'translate3d(122px, -26px, 0) rotate(9.8deg) scale(0.93)'
+                        : 'translate3d(112px, -20px, 0) rotate(8.5deg) scale(0.92)';
+                    opacity = 0.65;
                     zIndex = 10;
                     pointerEvents = 'auto';
                   } else {
                     transform = isMobile
-                      ? 'translate3d(32px, -16px, 0) scale(0.88)'
-                      : 'translate3d(70px, -20px, 0) scale(0.88)';
+                      ? 'translate3d(52px, -16px, 0) rotate(6.8deg) scale(0.88)'
+                      : 'translate3d(122px, -26px, 0) rotate(9.8deg) scale(0.88)';
                     opacity = 0;
                     zIndex = 0;
                     pointerEvents = 'none';
@@ -420,23 +435,23 @@ export const MadrasaPublicDisciplines: React.FC<MadrasaPublicDisciplinesProps> =
                         setActiveIndex(idx);
                       }
                     }}
+                    onMouseEnter={() => setHoveredDiff(diff)}
+                    onMouseLeave={() => setHoveredDiff(null)}
                     style={{
                       transform,
+                      transformOrigin: 'bottom left',
                       opacity,
                       zIndex,
                       pointerEvents,
                       transition,
                     }}
-                    className={`absolute inset-0 bg-white rounded-3xl border flex flex-col p-6 sm:p-8 justify-between select-none ${
+                    className={`absolute top-0 left-0 w-[calc(100%-60px)] sm:w-[calc(100%-120px)] bg-white rounded-3xl border flex flex-col p-6 sm:p-8 justify-between select-none ${
                       isFront
                         ? 'border-slate-300 shadow-sm ring-1 ring-emerald-500/25 cursor-default'
-                        : 'border-slate-200 shadow-xs cursor-pointer hover:border-emerald-300'
+                        : 'border-slate-200 shadow-xs cursor-pointer hover:border-emerald-400 hover:shadow-md'
                     }`}
                     title={!isFront ? `View ${prog.name}` : undefined}
                   >
-                    {/* Minimalist Pinned Clasp Cue */}
-                    <div className="pinned-card-cue" aria-hidden="true" />
-
                     <div>
                       {/* Top Header Strip: Code Badge & Level Count */}
                       <div className="flex items-center justify-between gap-2 mb-4">

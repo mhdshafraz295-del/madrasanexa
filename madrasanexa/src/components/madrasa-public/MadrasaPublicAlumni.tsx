@@ -8,6 +8,8 @@ import {
   Loader2,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   User,
   X,
   ExternalLink,
@@ -47,10 +49,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
   // Expanding Deck active scholar
   const [activeScholarId, setActiveScholarId] = useState<string | null>(null);
 
-  // Full Details Modal state
+  // Desktop Full Details Modal state
   const [detailScholar, setDetailScholar] = useState<AlumniScholarItem | null>(null);
 
-  // Horizontal track references for smooth auto-centering
+  // Mobile inline full profile expansion state
+  const [isMobileExpanded, setIsMobileExpanded] = useState<boolean>(false);
+
+  // Horizontal track references for smooth auto-centering on desktop
   const trackRef = useRef<HTMLDivElement>(null);
   const activeCardRef = useRef<HTMLDivElement>(null);
 
@@ -81,7 +86,12 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
     }
   }, [madrasaCode]);
 
-  // Track modal open time to prevent instant synthetic tap dismissal
+  // Reset mobile expansion when active scholar changes
+  useEffect(() => {
+    setIsMobileExpanded(false);
+  }, [activeScholarId]);
+
+  // Track modal open time to prevent instant synthetic tap dismissal on desktop/dialog
   useEffect(() => {
     if (detailScholar) {
       modalOpenedAtRef.current = Date.now();
@@ -218,28 +228,13 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
 
     touchStartXRef.current = null;
     touchStartYRef.current = null;
-    // Keep isSwipeGestureRef true briefly so immediate click event is not treated as a tap
     setTimeout(() => {
       isSwipeGestureRef.current = false;
     }, 120);
   };
 
-  const handleMobileCardClick = (e: React.MouseEvent) => {
-    // If the touch action was a genuine swipe gesture, ignore click entirely to prevent unwanted actions
-    if (isSwipeGestureRef.current) {
-      e.preventDefault();
-      return;
-    }
-    // Pure tap/click: open full details cleanly
-    if (activeScholar) {
-      setDetailScholar(activeScholar);
-    }
-  };
-
   const handleBackdropClick = (e: React.MouseEvent) => {
-    // Only close if clicking directly on the backdrop, not modal inner content
     if (e.target !== e.currentTarget) return;
-    // Guard against instant synthetic click dismissal (at least 250ms must have passed since opening)
     if (Date.now() - modalOpenedAtRef.current < 250) return;
     setDetailScholar(null);
   };
@@ -445,7 +440,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
         /* ========================================================================= */
         <div className="w-full">
           {/* --------------------------------------------------------------------- */}
-          {/* DESKTOP EXPANDING DECK TRACK                                          */}
+          {/* DESKTOP EXPANDING DECK TRACK (lg+)                                    */}
           {/* --------------------------------------------------------------------- */}
           <div className="hidden lg:block max-w-6xl mx-auto px-4">
             <div
@@ -644,16 +639,15 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
           </div>
 
           {/* --------------------------------------------------------------------- */}
-          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + TOUCH SWIPE + CONTROLS (< lg)   */}
+          {/* MOBILE VIEW: SINGLE SPOTLIGHT CARD + INLINE EXPAND + SWIPE (< lg)     */}
           {/* --------------------------------------------------------------------- */}
           <div className="lg:hidden w-full max-w-lg mx-auto px-4 opacity-100 visible">
             {activeScholar && (
               <div
-                className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative cursor-pointer opacity-100 visible select-text transition-all duration-300"
+                className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden relative opacity-100 visible select-text transition-all duration-300"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
-                onClick={handleMobileCardClick}
               >
                 {/* Portrait Frame */}
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-50">
@@ -690,7 +684,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                 </div>
 
                 {/* Details Body */}
-                <div className="p-5 sm:p-6 space-y-3">
+                <div className="p-5 sm:p-6 space-y-3.5">
                   <div>
                     <h3 className="text-xl font-serif font-bold text-[#0F172A] tracking-tight">
                       {activeScholar.fullName}
@@ -712,31 +706,171 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
                     </p>
                   </div>
 
-                  {/* Bottom Metadata & Trigger Button */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
+                  {/* Degree & Location Summary Row */}
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
                     <div className="flex items-center space-x-1.5 truncate min-w-0 flex-1">
                       <GraduationCap className="w-4 h-4 text-[#136F4A] shrink-0" />
                       <span className="truncate">{activeScholar.qualification || activeScholar.university || 'Alumni Scholar'}</span>
                     </div>
+                    {activeScholar.cityCountry && (
+                      <div className="flex items-center space-x-1 shrink-0 text-slate-500 text-[11px]">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{activeScholar.cityCountry}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Toggle Button for Full Profile (No empty blank area!) */}
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setDetailScholar(activeScholar);
+                        setIsMobileExpanded((prev) => !prev);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold transition shadow-2xs hover:shadow-sm cursor-pointer shrink-0"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#136F4A] hover:bg-[#0F5132] text-white text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-98"
                     >
-                      <Eye className="w-3.5 h-3.5 text-[#EAB308]" />
-                      <span>Full Details</span>
+                      <Eye className="w-4 h-4 text-[#EAB308]" />
+                      <span>{isMobileExpanded ? 'Collapse Profile' : 'View Full Profile'}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${isMobileExpanded ? 'rotate-180' : ''}`}
+                      />
                     </button>
                   </div>
+
+                  {/* Inline Expanded Full Details (Immediate, rich details with zero blank space) */}
+                  {isMobileExpanded && (
+                    <div className="pt-3 border-t border-slate-200/80 space-y-3.5 animate-in fade-in duration-300">
+                      {/* Academic Status / Custom Label */}
+                      {(activeScholar.customStatusLabel || activeScholar.academicStatus) && (
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Status:</span>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#136F4A] border border-emerald-200">
+                            {activeScholar.customStatusLabel || activeScholar.academicStatus.replace(/_/g, ' ')}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Complete Bio / Scholarly Statement */}
+                      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#136F4A] block">
+                          Scholarly Statement & Bio
+                        </span>
+                        <p className="text-xs text-slate-800 leading-relaxed italic">
+                          {activeScholar.bio
+                            ? `"${activeScholar.bio}"`
+                            : '"Devoted to scholarly excellence, spiritual refinement, and dedicated service to community and faith."'}
+                        </p>
+                      </div>
+
+                      {/* Full Academic & Theological Qualifications */}
+                      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                          <GraduationCap className="w-4 h-4 text-[#136F4A]" />
+                          <span>Academic Qualifications</span>
+                        </h4>
+                        <div className="space-y-2">
+                          <div className="flex items-start gap-2.5">
+                            <BookOpen className="w-4 h-4 text-[#136F4A] shrink-0 mt-0.5" />
+                            <div>
+                              <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                                {activeScholar.qualification || 'Islamic Studies Graduate'}
+                              </p>
+                              <p className="text-xs text-slate-600 flex items-center flex-wrap gap-1 mt-0.5">
+                                <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                <span>{activeScholar.university || 'Jamia Naleemia'}</span>
+                                {activeScholar.facultyOrDepartment && (
+                                  <span className="text-slate-400">• {activeScholar.facultyOrDepartment}</span>
+                                )}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Multi-qualifications if present */}
+                          {activeScholar.qualificationsList && activeScholar.qualificationsList.length > 0 && (
+                            <div className="pt-2 border-t border-slate-200 space-y-1.5">
+                              {activeScholar.qualificationsList.map((ql, qIdx) => (
+                                <div key={qIdx} className="flex items-start gap-2 text-xs text-slate-700">
+                                  <Award className="w-3.5 h-3.5 text-[#EAB308] shrink-0 mt-0.5" />
+                                  <div>
+                                    <span className="font-semibold text-slate-800">{ql.degree}</span>
+                                    <span className="text-slate-500"> — {ql.university}</span>
+                                    {ql.year && <span className="text-slate-400"> ({ql.year})</span>}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Mentorship Badge */}
+                      {activeScholar.availableForMentorship && (
+                        <div className="flex items-center gap-2 p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-xs text-[#0F5132]">
+                          <CheckCircle2 className="w-4 h-4 text-[#136F4A] shrink-0" />
+                          <span className="font-semibold">Open to Mentorship & Academic Guidance</span>
+                        </div>
+                      )}
+
+                      {/* Public Contact Links */}
+                      {activeScholar.showContactPublicly && (activeScholar.email || activeScholar.phone || activeScholar.linkedinUrl) && (
+                        <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                          {activeScholar.linkedinUrl && (
+                            <a
+                              href={activeScholar.linkedinUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                            >
+                              <Link2 className="w-3.5 h-3.5 text-[#136F4A]" />
+                              <span>LinkedIn</span>
+                              <ExternalLink className="w-3 h-3 text-slate-400" />
+                            </a>
+                          )}
+                          {activeScholar.email && (
+                            <a
+                              href={`mailto:${activeScholar.email}`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                            >
+                              <Mail className="w-3.5 h-3.5 text-[#136F4A]" />
+                              <span>{activeScholar.email}</span>
+                            </a>
+                          )}
+                          {activeScholar.phone && (
+                            <a
+                              href={`tel:${activeScholar.phone}`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+                            >
+                              <Phone className="w-3.5 h-3.5 text-[#136F4A]" />
+                              <span>{activeScholar.phone}</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Bottom Quick Collapse Button */}
+                      <div className="pt-2 flex justify-center">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsMobileExpanded(false);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center gap-1.5 active:scale-95"
+                        >
+                          <ChevronUp className="w-4 h-4 text-slate-500" />
+                          <span>Collapse Profile</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
 
             {/* Mobile Swipe Cue */}
             <div className="text-[11px] text-slate-400 text-center mt-2.5">
-              <span>Swipe left / right to browse • Tap for full profile</span>
+              <span>Swipe left / right to browse • Tap "View Full Profile" for full details</span>
             </div>
 
             {/* Mobile Carousel Controls */}
@@ -783,18 +917,18 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* 3. WORKING FULL DETAILS MODAL / DRAWER VIEW (On Tap / Dossier Expansion)   */}
+      {/* 3. WORKING FULL DETAILS MODAL VIEW (For Desktop / Dialog)                  */}
       {/* ========================================================================= */}
       {detailScholar && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-y-auto"
           onClick={handleBackdropClick}
           role="dialog"
           aria-modal="true"
           aria-labelledby="scholar-modal-title"
         >
           <div
-            className="relative w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-0 sm:my-auto max-h-[90vh] flex flex-col animate-in fade-in slide-in-from-bottom-6 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200"
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Emerald Header Banner */}
@@ -869,7 +1003,7 @@ export const MadrasaPublicAlumni: React.FC<MadrasaPublicAlumniProps> = ({
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto max-h-[60vh]">
+            <div className="flex-1 min-h-0 p-5 sm:p-6 space-y-4 overflow-y-auto">
               {/* Bio / Quote Callout */}
               <div className="relative pl-4 border-l-4 border-[#136F4A] bg-emerald-50/60 p-4 rounded-r-2xl">
                 <p className="text-xs sm:text-sm text-slate-800 italic leading-relaxed">

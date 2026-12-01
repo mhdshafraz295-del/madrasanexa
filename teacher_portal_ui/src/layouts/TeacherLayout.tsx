@@ -25,6 +25,7 @@ import { authApi, profileApi, notificationsApi, resolveAssetUrl, AUTH_STORAGE_KE
 import { teacherAiService } from '../services/ai.service';
 import { TEACHER_NAV_ITEMS, type TeacherNavItem as NavItem } from '../components/layout/TeacherNavigation';
 import NotificationDrawer from '../components/notifications/NotificationDrawer';
+import LecturePushReminderCard from '../components/notifications/LecturePushReminderCard';
 import ThemeToggle from '../components/common/ThemeToggle';
 import { PwaInstallButton } from '../components/common/PwaInstallButton';
 import { PwaInstallToast } from '../components/common/PwaInstallToast';
@@ -440,6 +441,10 @@ export default function TeacherLayout() {
 
         {/* Page Content Outlet */}
         <main className="flex-1 p-3 sm:p-5 md:p-8 max-w-7xl mx-auto w-full min-w-0 print:p-0 print:m-0 print:max-w-none print:w-full print:block print:border-none print:shadow-none">
+          {!location.pathname.startsWith('/timetable') &&
+            !location.pathname.startsWith('/settings') && (
+              <LecturePushReminderCard variant="active-bar" />
+            )}
           <Outlet />
         </main>
 
@@ -460,6 +465,9 @@ export default function TeacherLayout() {
 
       {/* Global Persistent Slide-Over AI Copilot Side Drawer */}
       <GlobalAiCopilotDrawer />
+
+      {/* Entry PWA/VAPID 15-Minute Lecture Push Notification Pop-up Message Box */}
+      <LecturePushReminderCard variant="popup" />
 
       {/* Non-intrusive bottom PWA install card/toast (portal-only) */}
       <PwaInstallToast appTitle="MadrasaNexa Ustadh Portal" />

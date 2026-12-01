@@ -71,6 +71,8 @@ async function getActiveServiceWorkerRegistration(
   }
 }
 
+const LECTURE_PUSH_SYNC_EVENT = 'teacher:lecture-push-updated';
+
 export function useLecturePushReminders(): LecturePushState {
   const [isSupported] = useState<boolean>(() => checkPushSupport());
   const [permission, setPermission] = useState<PushPermissionState>(() =>
@@ -141,10 +143,16 @@ export function useLecturePushReminders(): LecturePushState {
       }
     };
 
+    const handlePushSync = () => {
+      void refresh();
+    };
+
     window.addEventListener('focus', handleVisibilityOrFocus);
+    window.addEventListener(LECTURE_PUSH_SYNC_EVENT, handlePushSync);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
       window.removeEventListener('focus', handleVisibilityOrFocus);
+      window.removeEventListener(LECTURE_PUSH_SYNC_EVENT, handlePushSync);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, [refresh]);
@@ -214,6 +222,7 @@ export function useLecturePushReminders(): LecturePushState {
       setIsSubscribed(true);
       setActiveDeviceCount(res?.activeDeviceCount ?? 1);
       setSuccessMessage('15-minute lecture phone alerts are now active on this device.');
+      window.dispatchEvent(new CustomEvent(LECTURE_PUSH_SYNC_EVENT));
       return true;
     } catch (err: any) {
       setError(err?.message || 'Failed to enable phone lecture reminders.');
@@ -242,6 +251,7 @@ export function useLecturePushReminders(): LecturePushState {
 
       setIsSubscribed(false);
       setSuccessMessage('15-minute lecture phone alerts turned off on this device.');
+      window.dispatchEvent(new CustomEvent(LECTURE_PUSH_SYNC_EVENT));
       return true;
     } catch (err: any) {
       setError(err?.message || 'Failed to disable phone lecture reminders.');

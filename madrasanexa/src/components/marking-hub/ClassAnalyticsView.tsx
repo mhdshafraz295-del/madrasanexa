@@ -20,6 +20,7 @@ import {
   ArrowDownRight,
 } from 'lucide-react';
 import type { ClassAnalyticsData } from '../../services/marking-hub.service';
+import { formatOrdinalRank, getRankBadgeClasses } from '../../services/marking-hub.service';
 
 interface ClassAnalyticsViewProps {
   analytics: ClassAnalyticsData;
@@ -238,8 +239,13 @@ export const ClassAnalyticsView: React.FC<ClassAnalyticsViewProps> = ({ analytic
               {topStudents.map((st) => (
                 <div key={st.studentId} className="py-2.5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="w-6 h-6 rounded-full bg-stone-100 text-stone-800 font-bold text-xs flex items-center justify-center shrink-0">
-                      #{st.position}
+                    <span
+                      className={`min-w-8 px-2 py-0.5 rounded-full font-bold text-xs flex items-center justify-center shrink-0 ${getRankBadgeClasses(
+                        st.position
+                      )}`}
+                      title={`Class Standing: ${formatOrdinalRank(st.position)}`}
+                    >
+                      {formatOrdinalRank(st.position)}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-stone-900 truncate" title={st.fullName}>{st.fullName}</p>
@@ -248,7 +254,9 @@ export const ClassAnalyticsView: React.FC<ClassAnalyticsViewProps> = ({ analytic
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-xs font-bold text-emerald-700">{st.overallPercentage.toFixed(2)}%</p>
-                    <p className="text-[10px] text-stone-500">GPA: {st.gpa.toFixed(2)}</p>
+                    <p className="text-[10px] text-stone-500">
+                      GPA: {st.gpa !== null && st.gpa !== undefined ? st.gpa.toFixed(2) : '-'}
+                    </p>
                   </div>
                 </div>
               ))}

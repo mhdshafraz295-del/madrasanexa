@@ -13,6 +13,8 @@ import {
   saveAssessmentMarks,
   finalizeAssessment,
   reopenAssessment,
+  formatOrdinalRank,
+  getRankBadgeClasses,
 } from '../../services/marking-hub.service';
 
 interface MarkEntryGridProps {
@@ -335,11 +337,21 @@ export const MarkEntryGrid: React.FC<MarkEntryGridProps> = ({
                     {/* Position */}
                     <td className="p-3 md:sticky md:left-0 md:z-10 bg-inherit font-semibold text-stone-700 border-r border-stone-100 text-center">
                       {calculated?.position ? (
-                        <span className="inline-block px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-800 text-[11px] font-bold">
-                          #{calculated.position}
+                        <span
+                          className={`inline-block px-1.5 py-0.5 rounded-md text-[11px] font-bold ${getRankBadgeClasses(
+                            calculated.position
+                          )}`}
+                          title={`Class Standing: ${formatOrdinalRank(calculated.position)}`}
+                        >
+                          {formatOrdinalRank(calculated.position)}
                         </span>
                       ) : (
-                        <span className="text-stone-300">-</span>
+                        <span
+                          className="text-stone-300"
+                          title="Incomplete — enter all subject marks and save to rank"
+                        >
+                          -
+                        </span>
                       )}
                     </td>
 

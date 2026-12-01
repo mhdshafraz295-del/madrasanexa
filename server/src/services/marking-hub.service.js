@@ -7,6 +7,7 @@ import {
   validateGpaScale,
   calculateStudentResults,
   calculateClassAnalytics,
+  formatOrdinalPosition,
 } from './marking-calculation.service.js';
 import { renderRawHtmlToPdf, escapeHtml, embeddedFontsCss } from './pdf-report.service.js';
 import { resolveLogoDataUri } from './branding.service.js';
@@ -710,7 +711,8 @@ export async function generateAllStudentsPdf(madrasaId, assessmentId) {
     const totalDisplay = student.isComplete ? `${student.totalObtained} / ${student.maxPossible}` : '—';
     const averageDisplay = student.isComplete && student.overallPercentage !== null ? `${student.overallPercentage}%` : '—';
     const gpaDisplay = student.isComplete && student.gpa !== null ? Number(student.gpa).toFixed(2) : '—';
-    const positionDisplay = student.isComplete && student.position !== null ? `${student.position} / ${analytics.summary.completedStudents}` : '—';
+    const ordinalPos = student.isComplete && student.position !== null ? formatOrdinalPosition(student.position) : null;
+    const positionDisplay = ordinalPos ? `${ordinalPos} / ${analytics.summary.completedStudents}` : '—';
 
     const resultBadgeBg = student.overallStatus === 'PASS' ? '#DEF7EC' : student.overallStatus === 'FAIL' ? '#FDE8E8' : '#F3F4F6';
     const resultBadgeColor = student.overallStatus === 'PASS' ? '#03543F' : student.overallStatus === 'FAIL' ? '#9B1C1C' : '#374151';

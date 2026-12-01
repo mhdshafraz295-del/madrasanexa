@@ -144,6 +144,45 @@ export interface GpaBandItem {
   gpa: number;
 }
 
+/**
+ * Formats a positive integer class rank into its ordinal label (1st, 2nd, 3rd, 4th, 11th, 21st...).
+ */
+export function formatOrdinalRank(position: number | null | undefined): string {
+  if (position === null || position === undefined || !Number.isInteger(position) || position < 1) {
+    return '-';
+  }
+  const mod100 = position % 100;
+  if (mod100 >= 11 && mod100 <= 13) {
+    return `${position}th`;
+  }
+  switch (position % 10) {
+    case 1:
+      return `${position}st`;
+    case 2:
+      return `${position}nd`;
+    case 3:
+      return `${position}rd`;
+    default:
+      return `${position}th`;
+  }
+}
+
+/**
+ * Returns subtle standing badge classes for 1st, 2nd, 3rd, and subsequent class ranks.
+ */
+export function getRankBadgeClasses(position: number | null | undefined): string {
+  if (position === 1) {
+    return 'bg-amber-50 text-amber-800 border border-amber-200';
+  }
+  if (position === 2) {
+    return 'bg-slate-100 text-slate-700 border border-slate-300';
+  }
+  if (position === 3) {
+    return 'bg-orange-50 text-orange-800 border border-orange-200';
+  }
+  return 'bg-stone-100 text-stone-700 border border-stone-200';
+}
+
 // ==========================================
 // API CLIENT FUNCTIONS
 // ==========================================

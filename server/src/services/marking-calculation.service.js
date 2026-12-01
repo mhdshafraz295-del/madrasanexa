@@ -206,6 +206,33 @@ export function calculateStudentResults({
 }
 
 /**
+ * Formats a positive integer class rank into its English ordinal form (1st, 2nd, 3rd, 4th, 11th, 21st...).
+ * Returns null for null/undefined or non-positive values.
+ *
+ * @param {number|null|undefined} position
+ * @returns {string|null}
+ */
+export function formatOrdinalPosition(position) {
+  if (position === null || position === undefined || !Number.isInteger(position) || position < 1) {
+    return null;
+  }
+  const mod100 = position % 100;
+  if (mod100 >= 11 && mod100 <= 13) {
+    return `${position}th`;
+  }
+  switch (position % 10) {
+    case 1:
+      return `${position}st`;
+    case 2:
+      return `${position}nd`;
+    case 3:
+      return `${position}rd`;
+    default:
+      return `${position}th`;
+  }
+}
+
+/**
  * Assigns competition ranking (1, 2, 2, 4) to completed students.
  * Incomplete students receive position = null.
  *
@@ -217,10 +244,13 @@ export function calculateClassPositions(studentResults) {
   const completed = studentResults.filter((s) => s.isComplete && s.overallPercentage !== null);
   const incomplete = studentResults.filter((s) => !s.isComplete || s.overallPercentage === null);
 
-  // Sort completed by overall percentage descending
-  completed.sort((a, b) => b.overallPercentage - a.overallPercentage);
+  // Sort completed by overall percentage descending (deterministic admissionNo tie-break)
+  completed.sort((a, b) => {
+    const pctDiff = b.overallPercentage - a.overallPercentage;
+    if (pctDiff !== 0) return pctDiff;
+    return String(a.admissionNo || '').localeCompare(String(b.admissionNo || ''));
+  });
 
-  let currentRank = 1;
   for (let i = 0; i < completed.length; i++) {
     if (i > 0) {
       const prev = completed[i - 1];
@@ -342,9 +372,13 @@ export function calculateClassAnalytics({ studentResults = [], assessmentSubject
     };
   });
 
-  // Top 5 students
-  const topStudents = completedStudents
-    .sort((a, b) => (a.position || 9999) - (b.position || 9999))
+  // Top 5 students (deterministic tie-break by admissionNo without mutating completedStudents)
+  const topStudents = [...completedStudents]
+    .sort((a, b) => {
+      const posDiff = (a.position || 9999) - (b.position || 9999);
+      if (posDiff !== 0) return posDiff;
+      return String(a.admissionNo || '').localeCompare(String(b.admissionNo || ''));
+    })
     .slice(0, 5)
     .map((s) => ({
       studentId: s.studentId,

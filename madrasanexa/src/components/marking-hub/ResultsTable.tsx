@@ -18,6 +18,8 @@ import type {
 import {
   downloadAllStudentsPdf,
   downloadClassCsv,
+  formatOrdinalRank,
+  getRankBadgeClasses,
 } from '../../services/marking-hub.service';
 
 interface ResultsTableProps {
@@ -25,10 +27,11 @@ interface ResultsTableProps {
 }
 
 export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
-  const { assessment, results } = data;
+  const { assessment, results, analytics } = data;
 
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'PASS' | 'FAIL' | 'INCOMPLETE'>('ALL');
+  const [sortBy, setSortBy] = useState<'rank' | 'admissionNo'>('rank');
   const [selectedStudent, setSelectedStudent] = useState<CalculatedStudentResult | null>(null);
 
   // Download loading states
@@ -36,9 +39,9 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
   const [isDownloadingCsv, setIsDownloadingCsv] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
-  // Filtered results
+  // Filtered and sorted results
   const filteredResults = useMemo(() => {
-    return results.filter((st) => {
+    const filtered = results.filter((st) => {
       // Search
       const matchesSearch =
         st.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -53,7 +56,18 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
       if (statusFilter === 'INCOMPLETE') return st.overallStatus === 'INCOMPLETE';
       return true;
     });
-  }, [results, searchTerm, statusFilter]);
+
+    if (sortBy === 'rank') {
+      return [...filtered].sort((a, b) => {
+        const rankA = a.position ?? Number.MAX_SAFE_INTEGER;
+        const rankB = b.position ?? Number.MAX_SAFE_INTEGER;
+        if (rankA !== rankB) return rankA - rankB;
+        return a.admissionNo.localeCompare(b.admissionNo);
+      });
+    }
+
+    return [...filtered].sort((a, b) => a.admissionNo.localeCompare(b.admissionNo));
+  }, [results, searchTerm, statusFilter, sortBy]);
 
   // Download PDF handler
   const handleDownloadPdf = async () => {
@@ -109,7 +123,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
             {isDownloadingPdf ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" />
             ) : (
               <Download className="w-4 h-4" />
             )}
@@ -123,7 +137,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-stone-800 hover:bg-stone-900 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
             {isDownloadingCsv ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" />
             ) : (
               <FileSpreadsheet className="w-4 h-4" />
             )}
@@ -140,7 +154,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -153,22 +167,50 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
           />
         </div>
 
-        {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl text-xs font-medium self-start sm:self-auto">
-          {(['ALL', 'PASS', 'FAIL', 'INCOMPLETE'] as const).map((st) => (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Sort Order Toggle */}
+          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl text-xs font-medium">
             <button
-              key={st}
               type="button"
-              onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                statusFilter === st
+              onClick={() => setSortBy('rank')}
+              className={`px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                sortBy === 'rank'
                   ? 'bg-white text-stone-900 shadow-xs font-semibold'
                   : 'text-stone-500 hover:text-stone-800'
               }`}
             >
-              {st === 'ALL' ? 'All' : st === 'PASS' ? 'Passed' : st === 'FAIL' ? 'Failed' : 'Incomplete'}
+              Sort: Rank
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setSortBy('admissionNo')}
+              className={`px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                sortBy === 'admissionNo'
+                  ? 'bg-white text-stone-900 shadow-xs font-semibold'
+                  : 'text-stone-500 hover:text-stone-800'
+              }`}
+            >
+              Admission No
+            </button>
+          </div>
+
+          {/* Status Filter Tabs */}
+          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-xl text-xs font-medium">
+            {(['ALL', 'PASS', 'FAIL', 'INCOMPLETE'] as const).map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  statusFilter === st
+                    ? 'bg-white text-stone-900 shadow-xs font-semibold'
+                    : 'text-stone-500 hover:text-stone-800'
+                }`}
+              >
+                {st === 'ALL' ? 'All' : st === 'PASS' ? 'Passed' : st === 'FAIL' ? 'Failed' : 'Incomplete'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -207,11 +249,25 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
                     {/* Rank */}
                     <td className="p-3 text-center font-bold">
                       {r.position ? (
-                        <span className="inline-block px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 text-xs font-bold">
-                          #{r.position}
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded-md text-xs font-bold ${getRankBadgeClasses(
+                            r.position
+                          )}`}
+                          title={`Class Standing: ${formatOrdinalRank(r.position)}${
+                            analytics?.summary?.completedStudents
+                              ? ` of ${analytics.summary.completedStudents}`
+                              : ''
+                          }`}
+                        >
+                          {formatOrdinalRank(r.position)}
                         </span>
                       ) : (
-                        <span className="text-stone-300">-</span>
+                        <span
+                          className="text-stone-300"
+                          title="Incomplete — enter all subject marks to calculate rank"
+                        >
+                          -
+                        </span>
                       )}
                     </td>
 
@@ -306,7 +362,7 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
       {/* Student Breakdown Modal / Drawer */}
       {selectedStudent && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+          <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
               <div className="flex items-center gap-3">
@@ -335,7 +391,13 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({ data }) => {
                 <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 text-center">
                   <div className="text-[10px] uppercase font-semibold text-stone-400">Class Rank</div>
                   <div className="text-lg font-bold text-stone-900 mt-0.5">
-                    {selectedStudent.position ? `#${selectedStudent.position}` : '-'}
+                    {selectedStudent.position
+                      ? `${formatOrdinalRank(selectedStudent.position)}${
+                          analytics?.summary?.completedStudents
+                            ? ` / ${analytics.summary.completedStudents}`
+                            : ''
+                        }`
+                      : '-'}
                   </div>
                 </div>
                 <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 text-center">

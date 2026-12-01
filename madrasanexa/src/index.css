@@ -1472,16 +1472,21 @@ html.dark body {
 }
 
 /* ==========================================================================
-   MADRASA ADMIN PORTAL — WARM SOFT GOLDEN-AMBER BUTTON & ACTIVE STATE SYSTEM
+   MADRASA ADMIN PORTAL — LIGHT WARM GOLDEN-AMBER BUTTON & ACTIVE STATE SYSTEM
    Scoped strictly to .madrasa-admin-portal (zero impact on Public CMS / Super Admin)
-   Uses exact Tailwind class selectors so hover:bg-* on inactive tabs never falsely match.
+   4-Layer Cascade:
+     1. Primary / Submit / CTA buttons -> Soft warm golden-amber
+     2. Secondary / Bordered neutral buttons -> Light warm cream/ivory
+     3. Inactive segmented / toggle / filter buttons -> Clean light neutral
+     4. Active / Selected / Pressed buttons -> Distinct light warm gold + crisp amber border
    ========================================================================== */
 @media screen {
-  /* 1. Default / Standard / Primary / Action / Modal / Toast Buttons — Soft Warm Golden-Amber */
+  /* Layer 1: Primary / Action / Submit / CTA / Modal Action Buttons — Soft Warm Golden-Amber */
   .madrasa-admin-portal :is(
     button[type="submit"],
     button.bg-\[\#0B3B2C\],
     button.bg-\[\#07281D\],
+    button.bg-\[\#193B32\],
     button.bg-\[\#0F172A\],
     button.bg-\[\#136F4A\],
     button.bg-\[\#0D9488\],
@@ -1506,16 +1511,7 @@ html.dark body {
     button.bg-blue-700,
     button.bg-indigo-600,
     button.bg-indigo-700,
-    button.bg-slate-100[class*="px-"],
-    button.bg-gray-100[class*="px-"],
-    button.border-slate-200[class*="px-"],
-    button.border-slate-300[class*="px-"],
-    button.border-\[\#E7E9EE\][class*="px-"],
-    button.border-\[\#E2E8F0\][class*="px-"],
-    button[class*="px-"][class*="border-emerald-"],
-    [role="dialog"] button[class*="px-"],
-    [role="alertdialog"] button[class*="px-"],
-    .fixed button[class*="px-"],
+    button.bg-gradient-to-r[class*="px-"],
     aside[aria-label*="Install"] button[class*="px-"],
     [role="region"] button[class*="px-"],
     main a.bg-\[\#0B3B2C\][class*="px-"],
@@ -1530,18 +1526,18 @@ html.dark body {
     main a.bg-indigo-600[class*="px-"],
     main label.cursor-pointer[class*="px-"]:is(.bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-teal-600, .bg-teal-700, .bg-slate-900, .bg-slate-800, .bg-blue-600, .bg-indigo-600)
   ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) {
-    background-color: #FDE08D !important;
-    background-image: linear-gradient(180deg, #FDE49B 0%, #FCD678 100%) !important;
+    background-color: #FEF0B8 !important;
+    background-image: linear-gradient(180deg, #FEF5CC 0%, #FDE38F 100%) !important;
     color: #1C1917 !important;
-    border: 1px solid #EBC258 !important;
-    box-shadow: 0 1px 2px rgba(120, 83, 12, 0.14) !important;
+    border: 1px solid #E5C15C !important;
+    box-shadow: 0 1px 2px rgba(180, 130, 24, 0.12) !important;
   }
 
-  /* Hover state for standard golden-amber buttons */
   .madrasa-admin-portal :is(
     button[type="submit"],
     button.bg-\[\#0B3B2C\],
     button.bg-\[\#07281D\],
+    button.bg-\[\#193B32\],
     button.bg-\[\#0F172A\],
     button.bg-\[\#136F4A\],
     button.bg-\[\#0D9488\],
@@ -1566,16 +1562,7 @@ html.dark body {
     button.bg-blue-700,
     button.bg-indigo-600,
     button.bg-indigo-700,
-    button.bg-slate-100[class*="px-"],
-    button.bg-gray-100[class*="px-"],
-    button.border-slate-200[class*="px-"],
-    button.border-slate-300[class*="px-"],
-    button.border-\[\#E7E9EE\][class*="px-"],
-    button.border-\[\#E2E8F0\][class*="px-"],
-    button[class*="px-"][class*="border-emerald-"],
-    [role="dialog"] button[class*="px-"],
-    [role="alertdialog"] button[class*="px-"],
-    .fixed button[class*="px-"],
+    button.bg-gradient-to-r[class*="px-"],
     aside[aria-label*="Install"] button[class*="px-"],
     [role="region"] button[class*="px-"],
     main a.bg-\[\#0B3B2C\][class*="px-"],
@@ -1590,16 +1577,75 @@ html.dark body {
     main a.bg-indigo-600[class*="px-"],
     main label.cursor-pointer[class*="px-"]:is(.bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-teal-600, .bg-teal-700, .bg-slate-900, .bg-slate-800, .bg-blue-600, .bg-indigo-600)
   ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):not(:disabled):hover {
-    background-color: #F8CC62 !important;
-    background-image: linear-gradient(180deg, #FBD674 0%, #F5C249 100%) !important;
-    border-color: #DDA938 !important;
+    background-color: #FDE68A !important;
+    background-image: linear-gradient(180deg, #FEF0B3 0%, #FCD672 100%) !important;
+    border-color: #D9A12B !important;
     color: #141210 !important;
-    box-shadow: 0 4px 12px rgba(217, 159, 28, 0.28) !important;
+    box-shadow: 0 3px 8px rgba(180, 130, 24, 0.20) !important;
   }
 
-  /* 2. Distinct High-Contrast Active / Selected / Pressed Button State
-        Immediately unmistakable across segmented bars (This Month, 3M, 6M, 12M, This Year),
-        filter tabs, toggle controls, pagination current page, and pressed actions. */
+  /* Layer 2: Secondary / Neutral Bordered Action Buttons (e.g. Flip, Print, Cancel, Export)
+              Very light warm cream/ivory tint so primary & active buttons stay clearly distinct */
+  .madrasa-admin-portal :is(
+    button.bg-slate-100[class*="px-"],
+    button.bg-gray-100[class*="px-"],
+    button.bg-white.border-slate-200[class*="px-"],
+    button.bg-white.border-slate-300[class*="px-"],
+    button.bg-white.border-stone-200[class*="px-"],
+    button.bg-white.border-\[\#E7E9EE\][class*="px-"],
+    button.bg-white.border-\[\#E2E8F0\][class*="px-"],
+    button.border-slate-200[class*="px-"]:not([class*="bg-"]),
+    button.border-slate-300[class*="px-"]:not([class*="bg-"]),
+    button.border-stone-200[class*="px-"]:not([class*="bg-"])
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) {
+    background-color: #FFFBF0 !important;
+    background-image: none !important;
+    color: #292524 !important;
+    border: 1px solid #E9D8A6 !important;
+    box-shadow: 0 1px 2px rgba(120, 90, 20, 0.06) !important;
+  }
+
+  .madrasa-admin-portal :is(
+    button.bg-slate-100[class*="px-"],
+    button.bg-gray-100[class*="px-"],
+    button.bg-white.border-slate-200[class*="px-"],
+    button.bg-white.border-slate-300[class*="px-"],
+    button.bg-white.border-stone-200[class*="px-"],
+    button.bg-white.border-\[\#E7E9EE\][class*="px-"],
+    button.bg-white.border-\[\#E2E8F0\][class*="px-"],
+    button.border-slate-200[class*="px-"]:not([class*="bg-"]),
+    button.border-slate-300[class*="px-"]:not([class*="bg-"]),
+    button.border-stone-200[class*="px-"]:not([class*="bg-"])
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):not(:disabled):hover {
+    background-color: #FEF3C7 !important;
+    border-color: #DFB958 !important;
+    color: #1C1917 !important;
+  }
+
+  /* Layer 3: Inactive Segmented / Toggle / Filter Buttons (e.g. Horizontal CR80, Back Side, 3M..This Year)
+              Kept noticeably lighter & calm so the clicked/active option stands out immediately */
+  .madrasa-admin-portal :is(.p-1.rounded-xl, .p-1.rounded-2xl, .p-2.rounded-2xl) button:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current="page"]):not([data-state="active"]):not([data-active="true"]):not(.active):not(.is-active):not(.selected):not(.bg-\[\#193B32\]):not(.bg-\[\#0B3B2C\]):not(.bg-\[\#0F172A\]):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-teal-600):not(.bg-blue-600):not(.bg-slate-900):not(.bg-white):not([class*="bg-red-"]):not([class*="bg-rose-"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: #57534E !important;
+    font-weight: 600 !important;
+  }
+
+  .dark .madrasa-admin-portal :is(.p-1.rounded-xl, .p-1.rounded-2xl, .p-2.rounded-2xl) button:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current="page"]):not([data-state="active"]):not([data-active="true"]):not(.active):not(.is-active):not(.selected):not(.bg-\[\#193B32\]):not(.bg-\[\#0B3B2C\]):not(.bg-\[\#0F172A\]):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-teal-600):not(.bg-blue-600):not(.bg-slate-900):not(.bg-white):not([class*="bg-red-"]):not([class*="bg-rose-"]) {
+    color: #9CA3AF !important;
+  }
+
+  .madrasa-admin-portal :is(.p-1.rounded-xl, .p-1.rounded-2xl, .p-2.rounded-2xl) button:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current="page"]):not([data-state="active"]):not([data-active="true"]):not(.active):not(.is-active):not(.selected):not(.bg-\[\#193B32\]):not(.bg-\[\#0B3B2C\]):not(.bg-\[\#0F172A\]):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-teal-600):not(.bg-blue-600):not(.bg-slate-900):not(.bg-white):not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled):hover {
+    background-color: rgba(254, 240, 184, 0.45) !important;
+    border-color: rgba(229, 193, 92, 0.45) !important;
+    color: #1C1917 !important;
+  }
+
+  /* Layer 4: Light, Refined & Unmistakably Distinct Active / Selected / Pressed State
+              Soft luminous warm-gold (#FEF0B3 -> #FCD97B) + crisp warm border (#D99B26)
+              + subtle golden ring + clear dark ink (#1C1917) — never heavy or over-saturated */
   .madrasa-admin-portal :is(
     button[aria-pressed="true"],
     button[aria-selected="true"],
@@ -1609,34 +1655,26 @@ html.dark body {
     button.active,
     button.is-active,
     button.selected,
-    .p-1.rounded-xl button:is(.bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-blue-600, .bg-white),
-    .p-1.rounded-2xl button:is(.bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-blue-600, .bg-white),
-    .p-2.rounded-2xl button:is(.bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-blue-600),
-    button:is(.bg-\[\#0B3B2C\], .bg-emerald-700).shadow-xs,
-    button:is(.bg-\[\#0B3B2C\], .bg-emerald-700).shadow-sm
+    .p-1.rounded-xl button:is(.bg-\[\#193B32\], .bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-teal-600, .bg-blue-600, .bg-slate-900, .bg-white),
+    .p-1.rounded-2xl button:is(.bg-\[\#193B32\], .bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-teal-600, .bg-blue-600, .bg-slate-900, .bg-white),
+    .p-2.rounded-2xl button:is(.bg-\[\#193B32\], .bg-\[\#0B3B2C\], .bg-\[\#0F172A\], .bg-emerald-600, .bg-emerald-700, .bg-teal-600, .bg-blue-600, .bg-slate-900)
   ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]),
   .madrasa-admin-portal button:not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):not(:disabled):active {
-    background-color: #F5B82E !important;
-    background-image: linear-gradient(180deg, #F9CB4E 0%, #EBA81B 100%) !important;
-    color: #14110A !important;
-    font-weight: 800 !important;
-    border: 1.5px solid #B87B08 !important;
-    box-shadow: 0 3px 10px rgba(184, 123, 8, 0.34), inset 0 1px 0 rgba(255, 251, 235, 0.55) !important;
-  }
-
-  /* Subtle warm hover preview for inactive segmented/tab buttons (clearly distinct from active) */
-  .madrasa-admin-portal :is(.p-1.rounded-xl, .p-1.rounded-2xl, .p-2.rounded-2xl) button:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current="page"]):not([data-state="active"]):not([data-active="true"]):not(.active):not(.is-active):not(.selected):not(.bg-\[\#0B3B2C\]):not(.bg-\[\#0F172A\]):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-blue-600):not(.bg-white):not(:disabled):hover {
-    background-color: rgba(253, 224, 141, 0.28) !important;
+    background-color: #FDE68A !important;
+    background-image: linear-gradient(180deg, #FEF0B3 0%, #FCD97B 100%) !important;
     color: #1C1917 !important;
+    font-weight: 700 !important;
+    border: 1px solid #D99B26 !important;
+    box-shadow: 0 2px 6px rgba(217, 155, 38, 0.22), 0 0 0 1px rgba(217, 155, 38, 0.14) !important;
   }
 
   /* Keyboard focus-visible ring */
   .madrasa-admin-portal :is(button, a[class*="px-"]):focus-visible {
-    outline: 2px solid #B87B08 !important;
+    outline: 2px solid #D99B26 !important;
     outline-offset: 2px !important;
   }
 
-  /* Ensure dark crisp legibility on icons & light-text spans inside golden-amber buttons */
+  /* Crisp dark ink on icons & light-text spans inside styled golden-amber / active buttons */
   .madrasa-admin-portal :is(
     button[type="submit"],
     button[aria-pressed="true"],
@@ -1649,6 +1687,7 @@ html.dark body {
     button.selected,
     button.bg-\[\#0B3B2C\],
     button.bg-\[\#07281D\],
+    button.bg-\[\#193B32\],
     button.bg-\[\#0F172A\],
     button.bg-\[\#136F4A\],
     button.bg-\[\#0D9488\],
@@ -1673,18 +1712,9 @@ html.dark body {
     button.bg-blue-700,
     button.bg-indigo-600,
     button.bg-indigo-700,
-    button.bg-slate-100[class*="px-"],
-    button.bg-gray-100[class*="px-"],
-    button.border-slate-200[class*="px-"],
-    button.border-slate-300[class*="px-"],
-    button.border-\[\#E7E9EE\][class*="px-"],
-    button.border-\[\#E2E8F0\][class*="px-"],
-    button[class*="px-"][class*="border-emerald-"],
+    button.bg-gradient-to-r[class*="px-"],
     .p-1.rounded-xl button.bg-white,
     .p-1.rounded-2xl button.bg-white,
-    [role="dialog"] button[class*="px-"],
-    [role="alertdialog"] button[class*="px-"],
-    .fixed button[class*="px-"],
     aside[aria-label*="Install"] button[class*="px-"],
     [role="region"] button[class*="px-"],
     main a.bg-\[\#0B3B2C\][class*="px-"],
@@ -1697,8 +1727,8 @@ html.dark body {
     main a.bg-slate-800[class*="px-"],
     main a.bg-blue-600[class*="px-"],
     main a.bg-indigo-600[class*="px-"]
-  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) :is(svg.lucide, .text-white, .text-\[\#DFC076\], .text-emerald-200, .text-slate-200, .text-slate-400, .text-slate-500) {
-    color: #14110A !important;
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) :is(svg.lucide, .text-white, .text-\[\#DFC076\], .text-\[\#C5A059\], .text-emerald-200, .text-slate-200) {
+    color: #1C1917 !important;
   }
 
   .madrasa-admin-portal button:disabled {

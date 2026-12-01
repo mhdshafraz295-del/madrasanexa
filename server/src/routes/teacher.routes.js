@@ -35,6 +35,12 @@ import {
 } from '../controllers/teacher.controller.js';
 import * as pollController from '../controllers/poll.controller.js';
 import { getTeacherAlumniList } from '../controllers/scholar-alumni.controller.js';
+import {
+  getVapidPublicKey,
+  getPushStatus,
+  subscribePush,
+  unsubscribePush,
+} from '../controllers/teacher-push.controller.js';
 import multer from 'multer';
 
 const upload = multer({
@@ -155,5 +161,13 @@ router.post('/polls/:id/vote', pollController.submitVote);
 // Module 14: Alumni & Scholar Directory (Read-only)
 // =============================================================================
 router.get('/alumni', getTeacherAlumniList);
+
+// =============================================================================
+// Module 15: Web Push Lecture Reminders (15-Minute Prior Alerts)
+// =============================================================================
+router.get('/push/vapid-public-key', getVapidPublicKey);
+router.get('/push/status', getPushStatus);
+router.post('/push/subscribe', subscribePush);
+router.post('/push/unsubscribe', unsubscribePush);
 
 export default router;

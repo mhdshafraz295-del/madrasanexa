@@ -5,6 +5,7 @@ import { initSubscriptionStatusJob, stopSubscriptionStatusJob } from './jobs/sub
 import { startNotificationWorker, stopNotificationWorker } from './jobs/notification-worker.job.js';
 import { startGateEmailWorker, stopGateEmailWorker } from './jobs/gate-email-worker.job.js';
 import { startAutoSealPeriodAttendanceJob, stopAutoSealPeriodAttendanceJob } from './jobs/auto-seal-period-attendance.job.js';
+import { startLectureReminderJob, stopLectureReminderJob } from './jobs/lecture-reminder.job.js';
 
 const PORT = env.PORT || 5000;
 
@@ -25,6 +26,8 @@ const server = app.listen(PORT, () => {
     startGateEmailWorker();
     // Start nightly period attendance auto-seal job
     startAutoSealPeriodAttendanceJob();
+    // Start 15-minute prior teacher lecture push reminder scheduler
+    startLectureReminderJob();
   }
 });
 
@@ -35,6 +38,7 @@ const gracefulShutdown = (signal) => {
   stopNotificationWorker();
   stopGateEmailWorker();
   stopAutoSealPeriodAttendanceJob();
+  stopLectureReminderJob();
   server.close(() => {
     console.log('Http server closed.');
     process.exit(0);

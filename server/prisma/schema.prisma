@@ -299,6 +299,7 @@ model User {
   pollVotes                     PlatformPollVote[]              @relation("UserPollVotes")
   reviewedAlumniScholars        AlumniScholar[]                 @relation("ScholarReviewedByUser")
   aiSubscriptionRequests        AiSubscriptionRequest[]
+  teacherPushSubscriptions      TeacherPushSubscription[]
 
   @@unique([id, madrasaId])
   @@index([madrasaId])
@@ -397,6 +398,8 @@ model Madrasa {
   aiEnabled                      Boolean                         @default(false) @map("ai_enabled")
   aiExpiresAt                    DateTime?                       @map("ai_expires_at")
   aiSubscriptionRequests         AiSubscriptionRequest[]
+  teacherPushSubscriptions       TeacherPushSubscription[]
+  lectureReminderLogs            LectureReminderLog[]
 
   @@index([status])
   @@map("madrasas")
@@ -1434,6 +1437,8 @@ model Ustadh {
   studentMeetings        StudentMeeting[]               @relation("MeetingUstadh")
   assignedFollowUps      StudentFollowUp[]              @relation("FollowUpAssignedToUstadh")
   staffNoticeReads       StaffNoticeRead[]
+  pushSubscriptions      TeacherPushSubscription[]
+  lectureReminderLogs    LectureReminderLog[]
 
   @@unique([id, madrasaId])
   @@unique([userId, madrasaId])
@@ -1468,6 +1473,7 @@ model UstadhSchedule {
   classroom         Classroom?                     @relation(fields: [classroomId, madrasaId], references: [id, madrasaId], onDelete: Restrict)
   attendanceRecords UstadhAttendanceRecord[]
   cpaSessions       ClassPeriodAttendanceSession[]
+  reminderLogs      LectureReminderLog[]
 
   @@unique([id, madrasaId])
   @@unique([id, ustadhId, madrasaId])
@@ -2993,6 +2999,58 @@ model ExecutiveMember {
 
   @@index([madrasaId, isActive, displayOrder])
   @@map("madrasa_executive_members")
+}
+
+/// Web Push Subscription for Teacher 15-Minute Prior Lecture Reminders
+model TeacherPushSubscription {
+  id           String    @id @default(cuid())
+  madrasaId    String
+  ustadhId     String
+  userId       String
+  endpoint     String    @db.Text
+  endpointHash String    @db.VarChar(64)
+  p256dh       String    @db.VarChar(255)
+  auth         String    @db.VarChar(255)
+  userAgent    String?   @db.VarChar(512)
+  isActive     Boolean   @default(true)
+  lastUsedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  madrasa Madrasa @relation(fields: [madrasaId], references: [id], onDelete: Restrict)
+  ustadh  Ustadh  @relation(fields: [ustadhId, madrasaId], references: [id, madrasaId], onDelete: Restrict)
+  user    User    @relation(fields: [userId, madrasaId], references: [id, madrasaId], onDelete: Restrict)
+
+  @@unique([madrasaId, ustadhId, endpointHash])
+  @@index([madrasaId, ustadhId, isActive])
+  @@index([madrasaId, userId, isActive])
+  @@map("teacher_push_subscriptions")
+}
+
+/// Deduplication & Delivery Log for 15-Minute Prior Teacher Lecture Reminders
+model LectureReminderLog {
+  id             String   @id @default(cuid())
+  madrasaId      String
+  ustadhId       String
+  scheduleId     String
+  reminderDate   String   @db.VarChar(10) // Tenant local YYYY-MM-DD
+  startMinutes   Int
+  deliveredCount Int      @default(0)
+  failedCount    Int      @default(0)
+  status         String   @default("SENT") @db.VarChar(32) // SENT | NO_SUBSCRIPTIONS | FAILED
+  errorSummary   String?  @db.Text
+  sentAt         DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  madrasa  Madrasa        @relation(fields: [madrasaId], references: [id], onDelete: Restrict)
+  ustadh   Ustadh         @relation(fields: [ustadhId, madrasaId], references: [id, madrasaId], onDelete: Restrict)
+  schedule UstadhSchedule @relation(fields: [scheduleId, ustadhId, madrasaId], references: [id, ustadhId, madrasaId], onDelete: Cascade)
+
+  @@unique([madrasaId, scheduleId, reminderDate])
+  @@index([madrasaId, reminderDate])
+  @@index([madrasaId, ustadhId, reminderDate])
+  @@map("lecture_reminder_logs")
 }
 
 

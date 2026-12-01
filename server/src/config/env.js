@@ -159,6 +159,15 @@ export const envSchema = z.object({
     .regex(/^[0-9a-fA-F]{64}$/, 'EMAIL_CREDENTIAL_ENCRYPTION_KEY must be a valid hex string')
     .optional()
     .default('00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff'),
+
+  // Web Push (VAPID) for Teacher 15-Minute Prior Lecture Reminders
+  VAPID_PUBLIC_KEY: z.string().trim().optional(),
+  VAPID_PRIVATE_KEY: z.string().trim().optional(),
+  VAPID_SUBJECT: z
+    .string()
+    .trim()
+    .optional()
+    .default('mailto:support@madrasanexa.lk'),
 }).superRefine((data, ctx) => {
   if (data.EMAIL_PROVIDER === 'smtp' && data.SMTP_HOST) {
     if (data.SMTP_PORT === 587 && data.SMTP_SECURE === true) {

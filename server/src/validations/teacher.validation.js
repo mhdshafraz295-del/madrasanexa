@@ -226,3 +226,47 @@ export const teacherPreferencesUpdateSchema = z.object({
   whatsappAlerts: z.boolean().optional(),
   language: z.enum(['en', 'ar', 'ta', 'si']).optional(),
 });
+
+/**
+ * Web Push Subscribe Schema (POST /api/teacher/push/subscribe)
+ * Strictly accepts browser PushSubscription fields only — tenant/teacher identity
+ * is always derived exclusively from verified auth/tenant middleware.
+ */
+export const teacherPushSubscribeSchema = z.object({
+  endpoint: z
+    .string({ required_error: 'Push subscription endpoint is required.' })
+    .trim()
+    .url('Push subscription endpoint must be a valid URL.')
+    .max(2048, 'Push subscription endpoint exceeds maximum length.'),
+  keys: z.object({
+    p256dh: z
+      .string({ required_error: 'Push p256dh key is required.' })
+      .trim()
+      .min(10, 'Invalid p256dh key.')
+      .max(255, 'Invalid p256dh key.'),
+    auth: z
+      .string({ required_error: 'Push auth key is required.' })
+      .trim()
+      .min(10, 'Invalid auth key.')
+      .max(255, 'Invalid auth key.'),
+  }),
+  userAgent: z.string().trim().max(512).optional().nullable(),
+});
+
+/**
+ * Web Push Unsubscribe Schema (POST /api/teacher/push/unsubscribe)
+ */
+export const teacherPushUnsubscribeSchema = z.object({
+  endpoint: z
+    .string({ required_error: 'Push subscription endpoint is required.' })
+    .trim()
+    .url('Push subscription endpoint must be a valid URL.')
+    .max(2048, 'Push subscription endpoint exceeds maximum length.'),
+});
+
+/**
+ * Web Push Status Query Schema (GET /api/teacher/push/status)
+ */
+export const teacherPushStatusQuerySchema = z.object({
+  endpoint: z.string().trim().url('Invalid endpoint URL.').max(2048).optional(),
+});

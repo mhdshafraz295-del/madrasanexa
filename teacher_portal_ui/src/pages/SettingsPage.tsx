@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { settingsApi, authApi, AUTH_STORAGE_KEYS, TeacherSettingsData } from '../services/api';
 import { LoadingState } from '../components/common/LoadingState';
+import LecturePushReminderCard from '../components/notifications/LecturePushReminderCard';
 
 export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
@@ -246,6 +247,9 @@ export default function SettingsPage() {
               </h2>
             </div>
             <div className="mt-4 space-y-3.5 text-xs">
+              {/* 15-Minute Prior Lecture Phone Push Reminders */}
+              <LecturePushReminderCard variant="settings" />
+
               <label className="flex items-start justify-between gap-3 p-3 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer">
                 <div>
                   <div className="font-bold text-slate-900">Email Examination Alerts</div>

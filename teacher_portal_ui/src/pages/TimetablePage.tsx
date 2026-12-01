@@ -14,6 +14,7 @@ import { timetableApi, profileApi, authApi, resolveAssetUrl, TeacherProfile } fr
 import LoadingState from '../components/common/LoadingState';
 import ErrorState from '../components/common/ErrorState';
 import EmptyState from '../components/common/EmptyState';
+import LecturePushReminderCard from '../components/notifications/LecturePushReminderCard';
 
 type DayFilter = 'All' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
 type ViewMode = 'cards' | 'grid';
@@ -302,6 +303,9 @@ export default function TimetablePage() {
 
       {/* Screen Interactive Workspace (Hidden during Print) */}
       <div className="space-y-6 print:hidden">
+        {/* Subtle Opt-In Banner for 15-Minute Prior Lecture Phone Reminders */}
+        <LecturePushReminderCard variant="banner" />
+
         {/* 1. Header & Controls Card */}
         <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>

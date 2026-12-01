@@ -86,3 +86,86 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// 4. Web Push Notification Listener (15-Minute Prior Teacher Lecture Reminders)
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'Lecture starts in 15 minutes',
+    body: 'You have an upcoming scheduled lecture.',
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-192x192.png',
+    tag: 'lecture-reminder',
+    renotify: false,
+    requireInteraction: true,
+    url: '/timetable',
+    data: { url: '/timetable' },
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') {
+        payload = {
+          ...payload,
+          ...parsed,
+          data: {
+            ...(payload.data || {}),
+            ...(parsed.data || {}),
+            url: parsed.url || parsed.data?.url || '/timetable',
+          },
+        };
+      }
+    } catch (_) {
+      const text = event.data.text();
+      if (text) {
+        payload.body = text;
+      }
+    }
+  }
+
+  const options = {
+    body: payload.body,
+    icon: payload.icon || '/icons/icon-192x192.png',
+    badge: payload.badge || '/icons/icon-192x192.png',
+    tag: payload.tag || 'lecture-reminder',
+    renotify: Boolean(payload.renotify),
+    requireInteraction: payload.requireInteraction !== false,
+    vibrate: [200, 100, 200],
+    data: payload.data || { url: '/timetable' },
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(
+      payload.title || 'Lecture starts in 15 minutes',
+      options
+    )
+  );
+});
+
+// 5. Notification Click Handler — Focus or Open Teacher Portal Safely (Same-Origin Only)
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+
+  const rawUrl = event.notification?.data?.url || '/timetable';
+  const safePath =
+    typeof rawUrl === 'string' && rawUrl.startsWith('/') && !rawUrl.startsWith('//')
+      ? rawUrl
+      : '/timetable';
+  const targetUrl = new URL(safePath, self.location.origin).href;
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then((clientList) => {
+        for (const client of clientList) {
+          if (client.url && client.url.startsWith(self.location.origin)) {
+            if ('navigate' in client && client.url !== targetUrl) {
+              return client.navigate(targetUrl).then((navigated) => (navigated ? navigated.focus() : client.focus()));
+            }
+            return client.focus();
+          }
+        }
+        return self.clients.openWindow(targetUrl);
+      })
+  );
+});

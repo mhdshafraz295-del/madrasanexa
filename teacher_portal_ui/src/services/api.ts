@@ -334,6 +334,26 @@ export const authApi = {
   },
 
   logout(): void {
+    const token = localStorage.getItem(AUTH_STORAGE_KEYS.TEACHER_TOKEN);
+    if (token && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      // Best-effort deactivate this device's push subscription for the outgoing teacher session
+      navigator.serviceWorker
+        .getRegistration()
+        .then((reg) => reg?.pushManager?.getSubscription())
+        .then((sub) => {
+          if (!sub?.endpoint) return;
+          return fetch(`${BASE_URL}/teacher/push/unsubscribe`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ endpoint: sub.endpoint }),
+            keepalive: true,
+          }).catch(() => {});
+        })
+        .catch(() => {});
+    }
     localStorage.removeItem(AUTH_STORAGE_KEYS.TEACHER_TOKEN);
     localStorage.removeItem(AUTH_STORAGE_KEYS.TEACHER_USER);
     window.dispatchEvent(new CustomEvent('teacher:logout'));
@@ -799,6 +819,62 @@ export interface TeacherAlumniItem {
 export const alumniApi = {
   getAlumniList(): Promise<TeacherAlumniItem[]> {
     return request<TeacherAlumniItem[]>('/teacher/alumni', { method: 'GET' });
+  },
+};
+
+// =============================================================================
+// 16. Web Push Lecture Reminders API (15-Minute Prior Alerts)
+// =============================================================================
+export interface TeacherPushVapidResponse {
+  configured: boolean;
+  publicKey: string | null;
+}
+
+export interface TeacherPushStatusResponse {
+  configured: boolean;
+  subscribed: boolean;
+  activeDeviceCount: number;
+  currentDeviceSubscribed: boolean;
+}
+
+export interface TeacherPushMutationResponse {
+  id?: string;
+  subscribed: boolean;
+  currentDeviceSubscribed: boolean;
+  activeDeviceCount: number;
+  deactivatedCount?: number;
+}
+
+export const pushNotificationsApi = {
+  getVapidPublicKey(): Promise<TeacherPushVapidResponse> {
+    return request<TeacherPushVapidResponse>('/teacher/push/vapid-public-key', {
+      method: 'GET',
+    });
+  },
+
+  getStatus(endpoint?: string): Promise<TeacherPushStatusResponse> {
+    const query = endpoint ? `?endpoint=${encodeURIComponent(endpoint)}` : '';
+    return request<TeacherPushStatusResponse>(`/teacher/push/status${query}`, {
+      method: 'GET',
+    });
+  },
+
+  subscribe(payload: {
+    endpoint: string;
+    keys: { p256dh: string; auth: string };
+    userAgent?: string;
+  }): Promise<TeacherPushMutationResponse> {
+    return request<TeacherPushMutationResponse>('/teacher/push/subscribe', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  unsubscribe(endpoint: string): Promise<TeacherPushMutationResponse> {
+    return request<TeacherPushMutationResponse>('/teacher/push/unsubscribe', {
+      method: 'POST',
+      body: JSON.stringify({ endpoint }),
+    });
   },
 };
 

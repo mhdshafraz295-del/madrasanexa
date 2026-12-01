@@ -185,6 +185,7 @@ export async function processUpcomingLectureReminders(
         where: {
           madrasaId: madrasa.id,
           ustadhId: schedule.ustadhId,
+          ...(schedule.ustadh.userId ? { userId: schedule.ustadh.userId } : {}),
           isActive: true,
           user: {
             madrasaId: madrasa.id,

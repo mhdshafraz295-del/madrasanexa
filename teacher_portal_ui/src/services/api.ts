@@ -334,26 +334,6 @@ export const authApi = {
   },
 
   logout(): void {
-    const token = localStorage.getItem(AUTH_STORAGE_KEYS.TEACHER_TOKEN);
-    if (token && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-      // Best-effort deactivate this device's push subscription for the outgoing teacher session
-      navigator.serviceWorker
-        .getRegistration()
-        .then((reg) => reg?.pushManager?.getSubscription())
-        .then((sub) => {
-          if (!sub?.endpoint) return;
-          return fetch(`${BASE_URL}/teacher/push/unsubscribe`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ endpoint: sub.endpoint }),
-            keepalive: true,
-          }).catch(() => {});
-        })
-        .catch(() => {});
-    }
     localStorage.removeItem(AUTH_STORAGE_KEYS.TEACHER_TOKEN);
     localStorage.removeItem(AUTH_STORAGE_KEYS.TEACHER_USER);
     window.dispatchEvent(new CustomEvent('teacher:logout'));

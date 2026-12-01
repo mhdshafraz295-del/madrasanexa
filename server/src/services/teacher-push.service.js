@@ -170,41 +170,59 @@ export async function subscribeTeacherPush({
   const endpointHash = hashPushEndpoint(normalizedEndpoint);
   const cleanUserAgent = userAgent ? String(userAgent).trim().slice(0, 512) : null;
 
-  const record = await prisma.teacherPushSubscription.upsert({
-    where: {
-      madrasaId_ustadhId_endpointHash: {
+  const record = await prisma.$transaction(async (tx) => {
+    const saved = await tx.teacherPushSubscription.upsert({
+      where: {
+        madrasaId_ustadhId_endpointHash: {
+          madrasaId,
+          ustadhId,
+          endpointHash,
+        },
+      },
+      create: {
         madrasaId,
         ustadhId,
+        userId,
+        endpoint: normalizedEndpoint,
         endpointHash,
+        p256dh: keys.p256dh.trim(),
+        auth: keys.auth.trim(),
+        userAgent: cleanUserAgent,
+        isActive: true,
+        lastUsedAt: new Date(),
       },
-    },
-    create: {
-      madrasaId,
-      ustadhId,
-      userId,
-      endpoint: normalizedEndpoint,
-      endpointHash,
-      p256dh: keys.p256dh.trim(),
-      auth: keys.auth.trim(),
-      userAgent: cleanUserAgent,
-      isActive: true,
-      lastUsedAt: new Date(),
-    },
-    update: {
-      userId,
-      endpoint: normalizedEndpoint,
-      p256dh: keys.p256dh.trim(),
-      auth: keys.auth.trim(),
-      userAgent: cleanUserAgent,
-      isActive: true,
-      lastUsedAt: new Date(),
-    },
-    select: {
-      id: true,
-      isActive: true,
-      createdAt: true,
-      updatedAt: true,
-    },
+      update: {
+        userId,
+        endpoint: normalizedEndpoint,
+        p256dh: keys.p256dh.trim(),
+        auth: keys.auth.trim(),
+        userAgent: cleanUserAgent,
+        isActive: true,
+        lastUsedAt: new Date(),
+      },
+      select: {
+        id: true,
+        isActive: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    // Strict shared-device isolation: bind this physical browser push endpoint exclusively
+    // to the currently authenticated (madrasaId, ustadhId, userId) by deactivating any
+    // stale active rows for the exact same endpoint belonging to another teacher/tenant.
+    await tx.teacherPushSubscription.updateMany({
+      where: {
+        endpointHash,
+        isActive: true,
+        id: { not: saved.id },
+      },
+      data: {
+        isActive: false,
+      },
+    });
+
+    return saved;
   });
 
   const activeDeviceCount = await prisma.teacherPushSubscription.count({

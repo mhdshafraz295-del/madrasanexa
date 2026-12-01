@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { pushNotificationsApi } from '../services/api';
+import { authApi, pushNotificationsApi } from '../services/api';
 
 export type PushPermissionState = NotificationPermission | 'unsupported';
 
@@ -16,6 +16,44 @@ export interface LecturePushState {
   enableReminders: () => Promise<boolean>;
   disableReminders: () => Promise<boolean>;
   refresh: () => Promise<void>;
+}
+
+const LECTURE_PUSH_SYNC_EVENT = 'teacher:lecture-push-updated';
+
+/**
+ * Returns a tenant + teacher scoped localStorage key for explicit manual opt-out
+ * so logging out/in preserves alerts unless the teacher explicitly clicked "Turn Off".
+ */
+function getScopedOptOutKey(): string | null {
+  const user = authApi.getStoredUser();
+  if (!user?.id || !user?.madrasaId) return null;
+  return `mnx_lecture_push_opt_out:${user.madrasaId}:${user.id}`;
+}
+
+function isExplicitlyOptedOut(): boolean {
+  if (typeof window === 'undefined') return false;
+  const key = getScopedOptOutKey();
+  if (!key) return false;
+  try {
+    return localStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setExplicitOptOut(optedOut: boolean): void {
+  if (typeof window === 'undefined') return;
+  const key = getScopedOptOutKey();
+  if (!key) return;
+  try {
+    if (optedOut) {
+      localStorage.setItem(key, '1');
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 /**
@@ -44,7 +82,7 @@ function checkPushSupport(): boolean {
 }
 
 /**
- * Resolves the active Service Worker registration safely on page load/refresh
+ * Resolves the active Service Worker registration safely on page load/refresh/login
  * with a bounded timeout so the UI never hangs if SW registration is still settling.
  */
 async function getActiveServiceWorkerRegistration(
@@ -70,8 +108,6 @@ async function getActiveServiceWorkerRegistration(
     return undefined;
   }
 }
-
-const LECTURE_PUSH_SYNC_EVENT = 'teacher:lecture-push-updated';
 
 export function useLecturePushReminders(): LecturePushState {
   const [isSupported] = useState<boolean>(() => checkPushSupport());
@@ -102,30 +138,59 @@ export function useLecturePushReminders(): LecturePushState {
       setServerConfigured(isConfigured);
       setVapidPublicKey(vapidRes?.publicKey || null);
 
-      let currentEndpoint: string | undefined;
+      let existingSub: PushSubscription | null = null;
       if (supported) {
         try {
           const registration = await getActiveServiceWorkerRegistration();
-          const existingSub = await registration?.pushManager?.getSubscription();
-          if (existingSub?.endpoint) {
-            currentEndpoint = existingSub.endpoint;
-          }
+          existingSub = (await registration?.pushManager?.getSubscription()) || null;
         } catch {
           // Non-blocking fallback if pushManager is temporarily unavailable
         }
       }
 
+      const currentEndpoint = existingSub?.endpoint || undefined;
       const statusRes = await pushNotificationsApi.getStatus(currentEndpoint);
-      setServerConfigured(Boolean(statusRes?.configured && vapidRes?.publicKey));
-      setActiveDeviceCount(statusRes?.activeDeviceCount ?? 0);
+      const serverReady = Boolean(statusRes?.configured && vapidRes?.publicKey);
+      setServerConfigured(serverReady);
 
-      // Device is active when browser permission is granted, SW holds an endpoint,
-      // and the tenant-scoped backend confirms this endpoint is active.
-      const deviceActive = Boolean(
+      let deviceActive = Boolean(
         livePermission === 'granted' &&
           currentEndpoint &&
           statusRes?.currentDeviceSubscribed
       );
+      let deviceCount = statusRes?.activeDeviceCount ?? 0;
+
+      // Preserve active alerts across logout/login and page refreshes:
+      // If browser already holds granted permission + active PushSubscription and this teacher
+      // has not explicitly opted out, re-sync/bind the subscription to the currently authenticated
+      // (madrasaId, ustadhId, userId) on the server without re-prompting "Enable Alerts".
+      if (
+        !deviceActive &&
+        serverReady &&
+        livePermission === 'granted' &&
+        existingSub &&
+        !isExplicitlyOptedOut()
+      ) {
+        const subJson = existingSub.toJSON();
+        if (subJson.endpoint && subJson.keys?.p256dh && subJson.keys?.auth) {
+          try {
+            const syncRes = await pushNotificationsApi.subscribe({
+              endpoint: subJson.endpoint,
+              keys: {
+                p256dh: subJson.keys.p256dh,
+                auth: subJson.keys.auth,
+              },
+              userAgent: navigator.userAgent,
+            });
+            deviceActive = Boolean(syncRes?.currentDeviceSubscribed ?? true);
+            deviceCount = syncRes?.activeDeviceCount ?? Math.max(deviceCount, 1);
+          } catch {
+            // Leave deviceActive false if sync fails so user can manually re-enable
+          }
+        }
+      }
+
+      setActiveDeviceCount(deviceCount);
       setIsSubscribed(deviceActive);
     } catch (err: any) {
       setError(err?.message || 'Unable to verify lecture push notification status.');
@@ -219,6 +284,7 @@ export function useLecturePushReminders(): LecturePushState {
         userAgent: navigator.userAgent,
       });
 
+      setExplicitOptOut(false);
       setIsSubscribed(true);
       setActiveDeviceCount(res?.activeDeviceCount ?? 1);
       setSuccessMessage('15-minute lecture phone alerts are now active on this device.');
@@ -249,6 +315,7 @@ export function useLecturePushReminders(): LecturePushState {
         }
       }
 
+      setExplicitOptOut(true);
       setIsSubscribed(false);
       setSuccessMessage('15-minute lecture phone alerts turned off on this device.');
       window.dispatchEvent(new CustomEvent(LECTURE_PUSH_SYNC_EVENT));

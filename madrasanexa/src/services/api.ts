@@ -633,10 +633,20 @@ export const apiResetMadrasaAdminPassword = async (
   madrasaId: string,
   adminUserId: string,
   temporaryPassword?: string
-): Promise<{ adminUserId: string; email: string; temporaryPassword?: string }> => {
+): Promise<{
+  adminUserId: string;
+  name?: string;
+  email: string;
+  temporaryPassword: string;
+  mustChangePassword?: boolean;
+}> => {
+  const payload =
+    typeof temporaryPassword === 'string' && temporaryPassword.trim() !== ''
+      ? { temporaryPassword }
+      : {};
   const response = await apiClient.post<ApiResponse<any>>(
     `/super-admin/madrasas/${madrasaId}/admins/${adminUserId}/reset-password`,
-    { temporaryPassword }
+    payload
   );
   return response.data.data;
 };

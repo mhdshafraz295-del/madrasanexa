@@ -65,11 +65,15 @@ export default function MadrasaDetailPage() {
   const [resetAdminUser, setResetAdminUser] = useState<any | null>(null);
   const [customTempPassword, setCustomTempPassword] = useState('');
   const [isResetting, setIsResetting] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
   const [resetCredentialResult, setResetCredentialResult] = useState<{
+    name?: string;
     email: string;
     temporaryPassword: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedPassword, setCopiedPassword] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   // Renewal Modal
   const [isRenewOpen, setIsRenewOpen] = useState(false);
@@ -82,9 +86,12 @@ export default function MadrasaDetailPage() {
   const [isRenewing, setIsRenewing] = useState(false);
   const [renewError, setRenewError] = useState<string | null>(null);
 
-  const fetchMadrasa = async (signal?: AbortSignal) => {
+  const fetchMadrasa = async (signal?: AbortSignal, options?: { silent?: boolean }) => {
     if (!id) return;
-    setIsLoading(true);
+    const silent = Boolean(options?.silent);
+    if (!silent) {
+      setIsLoading(true);
+    }
     try {
       const data = await apiGetMadrasa(id, signal);
       setMadrasa(data);
@@ -98,9 +105,11 @@ export default function MadrasaDetailPage() {
       if (axios.isCancel(err) || err?.name === 'CanceledError') {
         return;
       }
-      setError(err.response?.data?.message || err.message || 'Failed to load madrasa details');
+      if (!silent) {
+        setError(err.response?.data?.message || err.message || 'Failed to load madrasa details');
+      }
     } finally {
-      if (!signal?.aborted) {
+      if (!signal?.aborted && !silent) {
         setIsLoading(false);
       }
     }
@@ -199,25 +208,93 @@ export default function MadrasaDetailPage() {
     }
   };
 
+  const openResetModal = (adm: any) => {
+    setResetAdminUser(adm);
+    setCustomTempPassword('');
+    setResetError(null);
+    setCopied(false);
+    setCopiedPassword(false);
+    setCopyError(null);
+  };
+
+  const closeResetModal = () => {
+    if (isResetting) return;
+    setResetAdminUser(null);
+    setCustomTempPassword('');
+    setResetError(null);
+  };
+
+  const closeCredentialModal = () => {
+    setResetCredentialResult(null);
+    setCopied(false);
+    setCopiedPassword(false);
+    setCopyError(null);
+  };
+
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!id || !resetAdminUser) return;
+    setResetError(null);
+
+    const hasCustomPassword = customTempPassword.trim().length > 0;
+    if (hasCustomPassword) {
+      if (customTempPassword.length < 10) {
+        setResetError('Temporary password must be at least 10 characters long.');
+        return;
+      }
+      if (customTempPassword.length > 100) {
+        setResetError('Temporary password cannot exceed 100 characters.');
+        return;
+      }
+      const hasLetter = /[a-zA-Z]/.test(customTempPassword);
+      const hasNumberOrSymbol = /[\d!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(customTempPassword);
+      if (!hasLetter || !hasNumberOrSymbol) {
+        setResetError(
+          'Temporary password must contain at least one letter and at least one number or symbol.'
+        );
+        return;
+      }
+    }
+
     setIsResetting(true);
     try {
+      const targetAdmin = resetAdminUser;
       const res = await apiResetMadrasaAdminPassword(
         id,
-        resetAdminUser.id,
-        customTempPassword || undefined
+        targetAdmin.id,
+        hasCustomPassword ? customTempPassword : undefined
       );
+
+      if (!res?.temporaryPassword) {
+        setResetError(
+          'Password reset did not return a temporary password. Please try again.'
+        );
+        return;
+      }
+
+      const resolvedEmail = res.email || targetAdmin.email;
+      const resolvedName = res.name || targetAdmin.name;
+
       setResetAdminUser(null);
       setCustomTempPassword('');
+      setResetError(null);
+      setCopied(false);
+      setCopiedPassword(false);
+      setCopyError(null);
       setResetCredentialResult({
-        email: res.email,
-        temporaryPassword: res.temporaryPassword || '',
+        name: resolvedName,
+        email: resolvedEmail,
+        temporaryPassword: res.temporaryPassword,
       });
-      fetchMadrasa();
+      setFeedbackNotice({
+        type: 'success',
+        message: `Password reset for ${resolvedEmail}. Active sessions were revoked and a password change will be required on next sign-in.`,
+      });
+      fetchMadrasa(undefined, { silent: true });
     } catch (err: any) {
-      alert(err.response?.data?.message || 'Password reset failed');
+      setResetError(
+        err.response?.data?.message || err.message || 'Password reset failed. Please try again.'
+      );
     } finally {
       setIsResetting(false);
     }
@@ -243,19 +320,63 @@ export default function MadrasaDetailPage() {
     }
   };
 
-  const copyResetCredentials = () => {
+  const copyTextToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback to textarea copy below
+    }
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const succeeded = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return succeeded;
+    } catch {
+      return false;
+    }
+  };
+
+  const copyResetCredentials = async () => {
     if (!resetCredentialResult || !madrasa) return;
+    setCopyError(null);
+    const loginUrl = `${window.location.origin}/login`;
     const text =
       `MadrasaNexa Password Reset\n` +
       `Institution: ${madrasa.name} (${madrasa.code})\n` +
+      (resetCredentialResult.name ? `Administrator: ${resetCredentialResult.name}\n` : '') +
       `Admin Email: ${resetCredentialResult.email}\n` +
       `Temporary Password: ${resetCredentialResult.temporaryPassword}\n` +
-      `Login URL: ${window.location.origin}/login\n\n` +
-      `Note: You will be prompted to change your password immediately upon signing in.`;
+      `Login URL: ${loginUrl}\n\n` +
+      `Note: Previous sessions have been signed out. You will be prompted to set a new permanent password immediately upon signing in.`;
 
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } else {
+      setCopyError('Could not access clipboard automatically. Please select and copy the password manually.');
+    }
+  };
+
+  const copyTemporaryPasswordOnly = async () => {
+    if (!resetCredentialResult?.temporaryPassword) return;
+    setCopyError(null);
+    const ok = await copyTextToClipboard(resetCredentialResult.temporaryPassword);
+    if (ok) {
+      setCopiedPassword(true);
+      setTimeout(() => setCopiedPassword(false), 2500);
+    } else {
+      setCopyError('Could not access clipboard automatically. Please select and copy the password manually.');
+    }
   };
 
   if (isLoading) {
@@ -379,7 +500,7 @@ export default function MadrasaDetailPage() {
       {/* Dynamic Feedback Banner */}
       {feedbackNotice && (
         <div
-          className={`p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 animate-in fade-in ${
+          className={`p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 animate-in fade-in motion-reduce:animate-none ${
             feedbackNotice.type === 'success'
               ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : 'bg-red-50 border-red-200 text-red-800'
@@ -577,7 +698,8 @@ export default function MadrasaDetailPage() {
                   </td>
                   <td className="px-5 py-3 text-right space-x-2">
                     <button
-                      onClick={() => setResetAdminUser(adm)}
+                      type="button"
+                      onClick={() => openResetModal(adm)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFD978] hover:bg-[#ffe18f] text-[#0F172A] rounded-xl text-[11px] font-semibold transition cursor-pointer shadow-xs"
                     >
                       <Key className="w-3 h-3" />
@@ -940,18 +1062,31 @@ export default function MadrasaDetailPage() {
                 </p>
               </div>
               <button
-                onClick={() => setResetAdminUser(null)}
-                className="p-1 text-[#7C8A9A] hover:text-[#0F172A] rounded-lg cursor-pointer"
+                type="button"
+                disabled={isResetting}
+                onClick={closeResetModal}
+                className="p-1 text-[#7C8A9A] hover:text-[#0F172A] rounded-lg cursor-pointer disabled:opacity-50"
+                aria-label="Close reset password modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
+            {resetError && (
+              <div
+                role="alert"
+                className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-start gap-2"
+              >
+                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>{resetError}</span>
+              </div>
+            )}
+
             <form onSubmit={handleResetPassword} className="space-y-3 text-xs">
               <p className="text-[#7C8A9A]">
-                Resetting this administrator's password will enforce{' '}
-                <code className="text-[#0F172A]">mustChangePassword = true</code>. They will be
-                forced to choose a new secure password upon logging in.
+                Resetting this administrator&apos;s password will immediately revoke active sessions and
+                enforce <code className="text-[#0F172A]">mustChangePassword = true</code>. They will be
+                required to choose a new permanent password upon signing in.
               </p>
 
               <div>
@@ -960,32 +1095,41 @@ export default function MadrasaDetailPage() {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={customTempPassword}
-                  onChange={(e) => setCustomTempPassword(e.target.value)}
+                  onChange={(e) => {
+                    setCustomTempPassword(e.target.value);
+                    if (resetError) setResetError(null);
+                  }}
                   placeholder="Leave empty to auto-generate a secure password"
                   className="w-full px-3 py-2 rounded-xl border border-[#E7E9EE] font-mono text-xs"
                 />
+                <p className="text-[11px] text-[#7C8A9A] mt-1">
+                  If provided, must be at least 10 characters and include at least one letter and one
+                  number or symbol.
+                </p>
               </div>
 
               <div className="pt-3 border-t border-[#E7E9EE] flex justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setResetAdminUser(null)}
-                  className="px-4 py-2 bg-[#F7F6F1] text-[#0F172A] rounded-xl font-semibold cursor-pointer"
+                  disabled={isResetting}
+                  onClick={closeResetModal}
+                  className="px-4 py-2 bg-[#F7F6F1] text-[#0F172A] hover:bg-[#E7E9EE] rounded-xl font-semibold cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isResetting}
-                  className="px-4 py-2 bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] rounded-xl font-semibold cursor-pointer flex items-center gap-1.5 shadow-xs"
+                  className="px-4 py-2 bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] rounded-xl font-semibold cursor-pointer flex items-center gap-1.5 shadow-xs disabled:opacity-60"
                 >
                   {isResetting ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
                   ) : (
                     <Key className="w-3.5 h-3.5" />
                   )}
-                  <span>Confirm Reset</span>
+                  <span>{isResetting ? 'Resetting...' : 'Confirm Reset'}</span>
                 </button>
               </div>
             </form>
@@ -1002,40 +1146,80 @@ export default function MadrasaDetailPage() {
                 <Key className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-[#0F172A]">Password Reset Successfully</h3>
-              <p className="text-xs text-[#7C8A9A]">New temporary credentials provisioned.</p>
+              <p className="text-xs text-[#7C8A9A]">
+                New one-time temporary credentials provisioned.
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#0F172A] text-white space-y-2 font-mono text-xs">
+            <div className="p-4 rounded-2xl bg-[#0F172A] text-white space-y-2.5 font-mono text-xs">
+              {resetCredentialResult.name && (
+                <div className="flex flex-wrap justify-between gap-2">
+                  <span className="text-slate-400">Administrator:</span>
+                  <span className="text-white break-all">{resetCredentialResult.name}</span>
+                </div>
+              )}
               <div className="flex flex-wrap justify-between gap-2">
                 <span className="text-slate-400">Admin Email:</span>
                 <span className="text-white break-all">{resetCredentialResult.email}</span>
               </div>
               <div className="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-white/10">
                 <span className="text-[#FFD978] font-bold">Temporary Password:</span>
-                <span className="font-bold text-sm text-[#FFD978] bg-white/10 px-2 py-0.5 rounded break-all">
-                  {resetCredentialResult.temporaryPassword}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-bold text-sm text-[#FFD978] bg-white/10 px-2 py-0.5 rounded break-all select-all">
+                    {resetCredentialResult.temporaryPassword}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyTemporaryPasswordOnly}
+                    className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                    title="Copy temporary password"
+                    aria-label="Copy temporary password"
+                  >
+                    {copiedPassword ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+              <div className="flex flex-wrap justify-between gap-2 pt-2 border-t border-white/10">
+                <span className="text-slate-400">Login URL:</span>
+                <span className="text-emerald-300 break-all">{`${window.location.origin}/login`}</span>
               </div>
             </div>
+
+            {copyError && (
+              <div
+                role="alert"
+                className="p-3 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 flex items-start gap-2"
+              >
+                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>{copyError}</span>
+              </div>
+            )}
 
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 flex items-start gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Note:</strong> This temporary password will NOT be shown again. Please copy
-                and provide it to the administrator securely now.
+                <strong>Login Guidance:</strong> This temporary password will NOT be shown again.
+                Share it securely with the administrator. All prior sessions have been signed out,
+                and they will be prompted to set a permanent password immediately after signing in.
               </span>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2 pt-2">
               <button
+                type="button"
                 onClick={copyResetCredentials}
                 className="flex-1 h-11 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold bg-[#FFD978] text-[#0F172A] hover:bg-[#ffe18f] transition cursor-pointer shadow-xs"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? 'Credentials Copied!' : 'Copy Credentials'}</span>
+                <span>{copied ? 'Credentials Copied!' : 'Copy Credentials & Login Info'}</span>
               </button>
               <button
-                onClick={() => setResetCredentialResult(null)}
+                type="button"
+                onClick={closeCredentialModal}
                 className="px-5 h-11 bg-[#F7F6F1] text-[#0F172A] hover:bg-[#E7E9EE] rounded-xl text-xs font-semibold cursor-pointer"
               >
                 Done

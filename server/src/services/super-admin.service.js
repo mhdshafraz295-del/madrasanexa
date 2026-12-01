@@ -1739,7 +1739,11 @@ export async function resetMadrasaAdminPassword(
     throw new NotFoundError('Madrasa administrator not found for this institution.');
   }
 
-  const rawTemporaryPassword = temporaryPassword || (crypto.randomBytes(6).toString('hex') + '!Aa1');
+  const customTemporaryPassword =
+    typeof temporaryPassword === 'string' && temporaryPassword.trim() !== ''
+      ? temporaryPassword
+      : null;
+  const rawTemporaryPassword = customTemporaryPassword || (crypto.randomBytes(6).toString('hex') + '!Aa1');
   const passwordValidation = validatePasswordStrength(rawTemporaryPassword);
   if (!passwordValidation.valid) {
     throw new BadRequestError(passwordValidation.message || 'Temporary password does not meet security requirements.');
@@ -1747,30 +1751,34 @@ export async function resetMadrasaAdminPassword(
 
   const newPasswordHash = await hashPassword(rawTemporaryPassword);
 
-  await prisma.user.update({
-    where: { id: adminUserId },
-    data: {
-      passwordHash: newPasswordHash,
-      mustChangePassword: true,
-      tokenVersion: { increment: 1 },
-    },
-  });
-
-  await prisma.activityLog.create({
-    data: {
-      action: 'MADRASA_ADMIN_PASSWORD_RESET',
-      userId: performedByUserId,
-      madrasaId,
-      entityType: 'User',
-      entityId: adminUserId,
-      ipAddress,
-      userAgent,
-    },
-  });
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: adminUserId },
+      data: {
+        passwordHash: newPasswordHash,
+        mustChangePassword: true,
+        tokenVersion: { increment: 1 },
+      },
+    }),
+    prisma.activityLog.create({
+      data: {
+        action: 'MADRASA_ADMIN_PASSWORD_RESET',
+        userId: performedByUserId,
+        madrasaId,
+        entityType: 'User',
+        entityId: adminUserId,
+        ipAddress: ipAddress ? String(ipAddress).slice(0, 45) : null,
+        userAgent: userAgent ? String(userAgent).slice(0, 500) : null,
+      },
+    }),
+  ]);
 
   return {
+    adminUserId: user.id,
+    name: user.name,
     email: user.email,
     temporaryPassword: rawTemporaryPassword,
+    mustChangePassword: true,
   };
 }
 

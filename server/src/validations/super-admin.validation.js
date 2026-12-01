@@ -226,7 +226,14 @@ export const renewSubscriptionSchema = z.object({
 }).strict();
 
 export const adminPasswordResetSchema = z.object({
-  temporaryPassword: z.string().min(10).max(100).optional(),
+  temporaryPassword: z.preprocess(
+    (val) => (typeof val === 'string' && val.trim() === '' ? undefined : val),
+    z
+      .string()
+      .min(10, 'Temporary password must be at least 10 characters long.')
+      .max(100, 'Temporary password cannot exceed 100 characters.')
+      .optional()
+  ),
 }).strict();
 
 export const listMadrasasQuerySchema = z.object({

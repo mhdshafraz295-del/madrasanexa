@@ -264,7 +264,7 @@ export const archiveMadrasa = async (req, res, next) => {
 
 export const resetMadrasaAdminPassword = async (req, res, next) => {
   try {
-    const validated = adminPasswordResetSchema.parse(req.body);
+    const validated = adminPasswordResetSchema.parse(req.body ?? {});
     const ipAddress = req.ip || req.connection.remoteAddress;
     const userAgent = req.get('user-agent');
 

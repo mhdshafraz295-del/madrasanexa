@@ -1471,5 +1471,311 @@ html.dark body {
   }
 }
 
+/* ==========================================================================
+   MADRASA ADMIN PORTAL — WARM SOFT GOLDEN-AMBER BUTTON SYSTEM
+   Scoped strictly to .madrasa-admin-portal (zero impact on Public CMS / Super Admin)
+   ========================================================================== */
+@media screen {
+  .madrasa-admin-portal :is(
+    button[type="submit"],
+    button[class*="bg-[#0B3B2C]"],
+    button[class*="bg-[#07281D]"],
+    button[class*="bg-[#0F172A]"],
+    button[class*="bg-[#136F4A]"],
+    button[class*="bg-[#0D9488]"],
+    button[class*="bg-[#37C6A3]"],
+    button[class*="bg-[#1C2826]"],
+    button[class*="bg-[#FAF8F3]"],
+    button[class*="bg-emerald-6"],
+    button[class*="bg-emerald-7"],
+    button[class*="bg-emerald-8"],
+    button[class*="bg-emerald-9"],
+    button[class*="bg-teal-6"],
+    button[class*="bg-teal-7"],
+    button[class*="bg-teal-8"],
+    button[class*="bg-green-6"],
+    button[class*="bg-green-7"],
+    button[class*="bg-green-8"],
+    button[class*="bg-slate-900"],
+    button[class*="bg-slate-800"],
+    button[class*="bg-gray-900"],
+    button[class*="bg-zinc-900"],
+    button[class*="bg-blue-6"],
+    button[class*="bg-blue-7"],
+    button[class*="bg-indigo-6"],
+    button[class*="bg-indigo-7"],
+    button[class*="px-"][class*="bg-slate-100"],
+    button[class*="px-"][class*="bg-gray-100"],
+    button[class*="px-"][class*="border-slate-200"],
+    button[class*="px-"][class*="border-slate-300"],
+    button[class*="px-"][class*="border-[#E7E9EE]"],
+    button[class*="px-"][class*="border-[#E2E8F0]"],
+    button[class*="px-"][class*="border-emerald-"],
+    [role="dialog"] button[class*="px-"],
+    [role="alertdialog"] button[class*="px-"],
+    .fixed button[class*="px-"],
+    aside[aria-label*="Install"] button[class*="px-"],
+    [role="region"] button[class*="px-"],
+    main a[class*="px-"][class*="bg-[#0B3B2C]"],
+    main a[class*="px-"][class*="bg-[#0F172A]"],
+    main a[class*="px-"][class*="bg-emerald-6"],
+    main a[class*="px-"][class*="bg-emerald-7"],
+    main a[class*="px-"][class*="bg-teal-6"],
+    main a[class*="px-"][class*="bg-teal-7"],
+    main a[class*="px-"][class*="bg-slate-900"],
+    main a[class*="px-"][class*="bg-slate-800"],
+    main a[class*="px-"][class*="bg-blue-6"],
+    main a[class*="px-"][class*="bg-indigo-6"],
+    main label[class*="cursor-pointer"][class*="px-"][class*="bg-"]
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) {
+    background-color: #FDE08D !important;
+    background-image: linear-gradient(180deg, #FDE49B 0%, #FCD678 100%) !important;
+    color: #1C1917 !important;
+    border: 1px solid #EBC258 !important;
+    box-shadow: 0 1px 2px rgba(120, 83, 12, 0.14) !important;
+  }
+
+  .madrasa-admin-portal :is(
+    button[type="submit"],
+    button[class*="bg-[#0B3B2C]"],
+    button[class*="bg-[#07281D]"],
+    button[class*="bg-[#0F172A]"],
+    button[class*="bg-[#136F4A]"],
+    button[class*="bg-[#0D9488]"],
+    button[class*="bg-[#37C6A3]"],
+    button[class*="bg-[#1C2826]"],
+    button[class*="bg-[#FAF8F3]"],
+    button[class*="bg-emerald-6"],
+    button[class*="bg-emerald-7"],
+    button[class*="bg-emerald-8"],
+    button[class*="bg-emerald-9"],
+    button[class*="bg-teal-6"],
+    button[class*="bg-teal-7"],
+    button[class*="bg-teal-8"],
+    button[class*="bg-green-6"],
+    button[class*="bg-green-7"],
+    button[class*="bg-green-8"],
+    button[class*="bg-slate-900"],
+    button[class*="bg-slate-800"],
+    button[class*="bg-gray-900"],
+    button[class*="bg-zinc-900"],
+    button[class*="bg-blue-6"],
+    button[class*="bg-blue-7"],
+    button[class*="bg-indigo-6"],
+    button[class*="bg-indigo-7"],
+    button[class*="px-"][class*="bg-slate-100"],
+    button[class*="px-"][class*="bg-gray-100"],
+    button[class*="px-"][class*="border-slate-200"],
+    button[class*="px-"][class*="border-slate-300"],
+    button[class*="px-"][class*="border-[#E7E9EE]"],
+    button[class*="px-"][class*="border-[#E2E8F0]"],
+    button[class*="px-"][class*="border-emerald-"],
+    [role="dialog"] button[class*="px-"],
+    [role="alertdialog"] button[class*="px-"],
+    .fixed button[class*="px-"],
+    aside[aria-label*="Install"] button[class*="px-"],
+    [role="region"] button[class*="px-"],
+    main a[class*="px-"][class*="bg-[#0B3B2C]"],
+    main a[class*="px-"][class*="bg-[#0F172A]"],
+    main a[class*="px-"][class*="bg-emerald-6"],
+    main a[class*="px-"][class*="bg-emerald-7"],
+    main a[class*="px-"][class*="bg-teal-6"],
+    main a[class*="px-"][class*="bg-teal-7"],
+    main a[class*="px-"][class*="bg-slate-900"],
+    main a[class*="px-"][class*="bg-slate-800"],
+    main a[class*="px-"][class*="bg-blue-6"],
+    main a[class*="px-"][class*="bg-indigo-6"],
+    main label[class*="cursor-pointer"][class*="px-"][class*="bg-"]
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):not(:disabled):hover {
+    background-color: #F8CC62 !important;
+    background-image: linear-gradient(180deg, #FBD674 0%, #F5C249 100%) !important;
+    border-color: #DDA938 !important;
+    color: #141210 !important;
+    box-shadow: 0 4px 12px rgba(217, 159, 28, 0.28) !important;
+  }
+
+  .madrasa-admin-portal :is(
+    button[type="submit"],
+    button[class*="bg-[#0B3B2C]"],
+    button[class*="bg-[#07281D]"],
+    button[class*="bg-[#0F172A]"],
+    button[class*="bg-[#136F4A]"],
+    button[class*="bg-[#0D9488]"],
+    button[class*="bg-[#37C6A3]"],
+    button[class*="bg-[#1C2826]"],
+    button[class*="bg-[#FAF8F3]"],
+    button[class*="bg-emerald-6"],
+    button[class*="bg-emerald-7"],
+    button[class*="bg-emerald-8"],
+    button[class*="bg-emerald-9"],
+    button[class*="bg-teal-6"],
+    button[class*="bg-teal-7"],
+    button[class*="bg-teal-8"],
+    button[class*="bg-green-6"],
+    button[class*="bg-green-7"],
+    button[class*="bg-green-8"],
+    button[class*="bg-slate-900"],
+    button[class*="bg-slate-800"],
+    button[class*="bg-gray-900"],
+    button[class*="bg-zinc-900"],
+    button[class*="bg-blue-6"],
+    button[class*="bg-blue-7"],
+    button[class*="bg-indigo-6"],
+    button[class*="bg-indigo-7"],
+    button[class*="px-"][class*="bg-slate-100"],
+    button[class*="px-"][class*="bg-gray-100"],
+    button[class*="px-"][class*="border-slate-200"],
+    button[class*="px-"][class*="border-slate-300"],
+    button[class*="px-"][class*="border-[#E7E9EE]"],
+    button[class*="px-"][class*="border-[#E2E8F0]"],
+    button[class*="px-"][class*="border-emerald-"],
+    [role="dialog"] button[class*="px-"],
+    [role="alertdialog"] button[class*="px-"],
+    .fixed button[class*="px-"],
+    aside[aria-label*="Install"] button[class*="px-"],
+    [role="region"] button[class*="px-"],
+    main a[class*="px-"][class*="bg-[#0B3B2C]"],
+    main a[class*="px-"][class*="bg-[#0F172A]"],
+    main a[class*="px-"][class*="bg-emerald-6"],
+    main a[class*="px-"][class*="bg-emerald-7"],
+    main a[class*="px-"][class*="bg-teal-6"],
+    main a[class*="px-"][class*="bg-teal-7"],
+    main a[class*="px-"][class*="bg-slate-900"],
+    main a[class*="px-"][class*="bg-slate-800"],
+    main a[class*="px-"][class*="bg-blue-6"],
+    main a[class*="px-"][class*="bg-indigo-6"],
+    main label[class*="cursor-pointer"][class*="px-"][class*="bg-"]
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):not(:disabled):active {
+    background-color: #F2BE46 !important;
+    background-image: linear-gradient(180deg, #F5C34C 0%, #ECB538 100%) !important;
+    border-color: #C99626 !important;
+  }
+
+  .madrasa-admin-portal :is(
+    button[type="submit"],
+    button[class*="bg-[#0B3B2C]"],
+    button[class*="bg-[#07281D]"],
+    button[class*="bg-[#0F172A]"],
+    button[class*="bg-[#136F4A]"],
+    button[class*="bg-[#0D9488]"],
+    button[class*="bg-[#37C6A3]"],
+    button[class*="bg-[#1C2826]"],
+    button[class*="bg-[#FAF8F3]"],
+    button[class*="bg-emerald-6"],
+    button[class*="bg-emerald-7"],
+    button[class*="bg-emerald-8"],
+    button[class*="bg-emerald-9"],
+    button[class*="bg-teal-6"],
+    button[class*="bg-teal-7"],
+    button[class*="bg-teal-8"],
+    button[class*="bg-green-6"],
+    button[class*="bg-green-7"],
+    button[class*="bg-green-8"],
+    button[class*="bg-slate-900"],
+    button[class*="bg-slate-800"],
+    button[class*="bg-gray-900"],
+    button[class*="bg-zinc-900"],
+    button[class*="bg-blue-6"],
+    button[class*="bg-blue-7"],
+    button[class*="bg-indigo-6"],
+    button[class*="bg-indigo-7"],
+    button[class*="px-"][class*="bg-slate-100"],
+    button[class*="px-"][class*="bg-gray-100"],
+    button[class*="px-"][class*="border-slate-200"],
+    button[class*="px-"][class*="border-slate-300"],
+    button[class*="px-"][class*="border-[#E7E9EE]"],
+    button[class*="px-"][class*="border-[#E2E8F0]"],
+    button[class*="px-"][class*="border-emerald-"],
+    [role="dialog"] button[class*="px-"],
+    [role="alertdialog"] button[class*="px-"],
+    .fixed button[class*="px-"],
+    aside[aria-label*="Install"] button[class*="px-"],
+    [role="region"] button[class*="px-"],
+    main a[class*="px-"][class*="bg-[#0B3B2C]"],
+    main a[class*="px-"][class*="bg-[#0F172A]"],
+    main a[class*="px-"][class*="bg-emerald-6"],
+    main a[class*="px-"][class*="bg-emerald-7"],
+    main a[class*="px-"][class*="bg-teal-6"],
+    main a[class*="px-"][class*="bg-teal-7"],
+    main a[class*="px-"][class*="bg-slate-900"],
+    main a[class*="px-"][class*="bg-slate-800"],
+    main a[class*="px-"][class*="bg-blue-6"],
+    main a[class*="px-"][class*="bg-indigo-6"],
+    main label[class*="cursor-pointer"][class*="px-"][class*="bg-"]
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]):focus-visible {
+    outline: 2px solid #C99626 !important;
+    outline-offset: 2px !important;
+  }
+
+  .madrasa-admin-portal :is(
+    button[type="submit"],
+    button[class*="bg-[#0B3B2C]"],
+    button[class*="bg-[#07281D]"],
+    button[class*="bg-[#0F172A]"],
+    button[class*="bg-[#136F4A]"],
+    button[class*="bg-[#0D9488]"],
+    button[class*="bg-[#37C6A3]"],
+    button[class*="bg-[#1C2826]"],
+    button[class*="bg-[#FAF8F3]"],
+    button[class*="bg-emerald-6"],
+    button[class*="bg-emerald-7"],
+    button[class*="bg-emerald-8"],
+    button[class*="bg-emerald-9"],
+    button[class*="bg-teal-6"],
+    button[class*="bg-teal-7"],
+    button[class*="bg-teal-8"],
+    button[class*="bg-green-6"],
+    button[class*="bg-green-7"],
+    button[class*="bg-green-8"],
+    button[class*="bg-slate-900"],
+    button[class*="bg-slate-800"],
+    button[class*="bg-gray-900"],
+    button[class*="bg-zinc-900"],
+    button[class*="bg-blue-6"],
+    button[class*="bg-blue-7"],
+    button[class*="bg-indigo-6"],
+    button[class*="bg-indigo-7"],
+    button[class*="px-"][class*="bg-slate-100"],
+    button[class*="px-"][class*="bg-gray-100"],
+    button[class*="px-"][class*="border-slate-200"],
+    button[class*="px-"][class*="border-slate-300"],
+    button[class*="px-"][class*="border-[#E7E9EE]"],
+    button[class*="px-"][class*="border-[#E2E8F0]"],
+    button[class*="px-"][class*="border-emerald-"],
+    [role="dialog"] button[class*="px-"],
+    [role="alertdialog"] button[class*="px-"],
+    .fixed button[class*="px-"],
+    aside[aria-label*="Install"] button[class*="px-"],
+    [role="region"] button[class*="px-"],
+    main a[class*="px-"][class*="bg-[#0B3B2C]"],
+    main a[class*="px-"][class*="bg-[#0F172A]"],
+    main a[class*="px-"][class*="bg-emerald-6"],
+    main a[class*="px-"][class*="bg-emerald-7"],
+    main a[class*="px-"][class*="bg-teal-6"],
+    main a[class*="px-"][class*="bg-teal-7"],
+    main a[class*="px-"][class*="bg-slate-900"],
+    main a[class*="px-"][class*="bg-slate-800"],
+    main a[class*="px-"][class*="bg-blue-6"],
+    main a[class*="px-"][class*="bg-indigo-6"],
+    main label[class*="cursor-pointer"][class*="px-"][class*="bg-"]
+  ):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="border-red-"]):not([class*="border-rose-"]):not([class*="hover:bg-red-"]):not([class*="hover:bg-rose-"]):not([data-variant="danger"]):not([aria-label*="Close"]):not([aria-label*="Dismiss"]):not([aria-label*="Toggle"]):not([aria-label*="Menu"]):not([aria-label*="Theme"]):not([aria-label*="Notifications"]):not([aria-label*="AI"]):not([role="menuitem"]) :is(svg.lucide, .text-white, .text-\[\#DFC076\], .text-emerald-200, .text-slate-200, .text-slate-400, .text-slate-500) {
+    color: #1C1917 !important;
+  }
+
+  .madrasa-admin-portal button:disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .madrasa-admin-portal button,
+    .madrasa-admin-portal a {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
 
 

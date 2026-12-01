@@ -43,6 +43,34 @@ function checkPushSupport(): boolean {
   );
 }
 
+/**
+ * Resolves the active Service Worker registration safely on page load/refresh
+ * with a bounded timeout so the UI never hangs if SW registration is still settling.
+ */
+async function getActiveServiceWorkerRegistration(
+  timeoutMs = 2500
+): Promise<ServiceWorkerRegistration | undefined> {
+  if (!checkPushSupport()) return undefined;
+
+  try {
+    const existing = await navigator.serviceWorker.getRegistration();
+    if (existing) {
+      return existing;
+    }
+
+    const readyOrTimeout = await Promise.race<ServiceWorkerRegistration | undefined>([
+      navigator.serviceWorker.ready,
+      new Promise<undefined>((resolve) => {
+        window.setTimeout(() => resolve(undefined), timeoutMs);
+      }),
+    ]);
+
+    return readyOrTimeout;
+  } catch {
+    return undefined;
+  }
+}
+
 export function useLecturePushReminders(): LecturePushState {
   const [isSupported] = useState<boolean>(() => checkPushSupport());
   const [permission, setPermission] = useState<PushPermissionState>(() =>
@@ -62,29 +90,41 @@ export function useLecturePushReminders(): LecturePushState {
     setError(null);
     try {
       const supported = checkPushSupport();
-      setPermission(supported ? Notification.permission : 'unsupported');
+      const livePermission: PushPermissionState = supported
+        ? Notification.permission
+        : 'unsupported';
+      setPermission(livePermission);
 
       const vapidRes = await pushNotificationsApi.getVapidPublicKey();
-      setServerConfigured(Boolean(vapidRes?.configured && vapidRes?.publicKey));
+      const isConfigured = Boolean(vapidRes?.configured && vapidRes?.publicKey);
+      setServerConfigured(isConfigured);
       setVapidPublicKey(vapidRes?.publicKey || null);
 
       let currentEndpoint: string | undefined;
       if (supported) {
         try {
-          const registration = await navigator.serviceWorker.getRegistration();
+          const registration = await getActiveServiceWorkerRegistration();
           const existingSub = await registration?.pushManager?.getSubscription();
           if (existingSub?.endpoint) {
             currentEndpoint = existingSub.endpoint;
           }
         } catch {
-          // Non-blocking fallback when SW is not yet active
+          // Non-blocking fallback if pushManager is temporarily unavailable
         }
       }
 
       const statusRes = await pushNotificationsApi.getStatus(currentEndpoint);
       setServerConfigured(Boolean(statusRes?.configured && vapidRes?.publicKey));
       setActiveDeviceCount(statusRes?.activeDeviceCount ?? 0);
-      setIsSubscribed(Boolean(currentEndpoint && statusRes?.currentDeviceSubscribed));
+
+      // Device is active when browser permission is granted, SW holds an endpoint,
+      // and the tenant-scoped backend confirms this endpoint is active.
+      const deviceActive = Boolean(
+        livePermission === 'granted' &&
+          currentEndpoint &&
+          statusRes?.currentDeviceSubscribed
+      );
+      setIsSubscribed(deviceActive);
     } catch (err: any) {
       setError(err?.message || 'Unable to verify lecture push notification status.');
     } finally {
@@ -93,7 +133,20 @@ export function useLecturePushReminders(): LecturePushState {
   }, []);
 
   useEffect(() => {
-    refresh();
+    void refresh();
+
+    const handleVisibilityOrFocus = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        void refresh();
+      }
+    };
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
   }, [refresh]);
 
   const enableReminders = useCallback(async (): Promise<boolean> => {
@@ -102,7 +155,9 @@ export function useLecturePushReminders(): LecturePushState {
 
     if (!checkPushSupport()) {
       setPermission('unsupported');
-      setError('Push notifications are not supported in this browser. On iPhone/iPad, add this portal to your Home Screen first.');
+      setError(
+        'Push notifications are not supported in this browser. On iPhone/iPad, add this portal to your Home Screen first.'
+      );
       return false;
     }
 
@@ -121,11 +176,13 @@ export function useLecturePushReminders(): LecturePushState {
       setPermission(currentPermission);
 
       if (currentPermission !== 'granted') {
-        setError('Notifications were blocked. Please allow notifications in your browser or phone settings and try again.');
+        setError(
+          'Notifications were blocked. Please allow notifications in your browser or phone settings and refresh.'
+        );
         return false;
       }
 
-      // Ensure service worker is registered and ready
+      // Ensure service worker is registered and active
       let registration = await navigator.serviceWorker.getRegistration();
       if (!registration) {
         registration = await navigator.serviceWorker.register('/sw.js');
@@ -156,7 +213,7 @@ export function useLecturePushReminders(): LecturePushState {
 
       setIsSubscribed(true);
       setActiveDeviceCount(res?.activeDeviceCount ?? 1);
-      setSuccessMessage('15-minute lecture phone alerts enabled on this device.');
+      setSuccessMessage('15-minute lecture phone alerts are now active on this device.');
       return true;
     } catch (err: any) {
       setError(err?.message || 'Failed to enable phone lecture reminders.');
@@ -173,7 +230,7 @@ export function useLecturePushReminders(): LecturePushState {
     try {
       setBusy(true);
       if (checkPushSupport()) {
-        const registration = await navigator.serviceWorker.getRegistration();
+        const registration = await getActiveServiceWorkerRegistration();
         const subscription = await registration?.pushManager?.getSubscription();
 
         if (subscription?.endpoint) {
@@ -184,7 +241,7 @@ export function useLecturePushReminders(): LecturePushState {
       }
 
       setIsSubscribed(false);
-      setSuccessMessage('15-minute lecture phone alerts disabled on this device.');
+      setSuccessMessage('15-minute lecture phone alerts turned off on this device.');
       return true;
     } catch (err: any) {
       setError(err?.message || 'Failed to disable phone lecture reminders.');

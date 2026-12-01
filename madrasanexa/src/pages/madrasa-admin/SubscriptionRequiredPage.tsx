@@ -57,7 +57,7 @@ export default function SubscriptionRequiredPage() {
   const IconComponent = badge.icon;
 
   return (
-    <div className="min-h-screen bg-[#F7F6F1] text-[#0F172A] p-4 sm:p-6 md:p-8 flex flex-col justify-between">
+    <div className="madrasa-admin-portal min-h-screen bg-[#F7F6F1] text-[#0F172A] p-4 sm:p-6 md:p-8 flex flex-col justify-between">
       <div className="max-w-2xl mx-auto w-full space-y-6 pt-6 sm:pt-10">
         {/* Top Header Card */}
         <header className="bg-white rounded-2xl p-6 border border-[#E7E9EE] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
